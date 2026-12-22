@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -33,6 +35,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -105,34 +108,47 @@ fun CharacterCreationScreen(
             )
         },
         bottomBar = {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            Surface(
+                color = ScrollSlate,
+                tonalElevation = 4.dp
             ) {
-                if (state.stepIndex > 0) {
-                    OutlinedButton(
-                        onClick = { vm.previousStep() },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text("Back")
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .navigationBarsPadding()
+                        .imePadding()
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    if (state.stepIndex > 0) {
+                        OutlinedButton(
+                            onClick = { vm.previousStep() },
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp)
+                        ) {
+                            Text("Back")
+                        }
                     }
-                }
-                if (state.stepIndex < 3) {
-                    Button(
-                        onClick = { vm.nextStep() },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text("Continue")
-                    }
-                } else {
-                    Button(
-                        onClick = { vm.submitCharacter(onCharacterCreated) },
-                        enabled = !state.isSubmitting,
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text(if (state.isSubmitting) "Creating..." else "Begin Shinobi Life")
+                    if (state.stepIndex < 3) {
+                        Button(
+                            onClick = { vm.nextStep() },
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp)
+                        ) {
+                            Text("Continue")
+                        }
+                    } else {
+                        Button(
+                            onClick = { vm.submitCharacter(onCharacterCreated) },
+                            enabled = !state.isSubmitting,
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp)
+                        ) {
+                            Text(if (state.isSubmitting) "Creating..." else "Begin Shinobi Life")
+                        }
                     }
                 }
             }
