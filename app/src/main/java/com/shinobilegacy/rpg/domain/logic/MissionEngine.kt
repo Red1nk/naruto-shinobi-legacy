@@ -33,19 +33,21 @@ object MissionEngine {
         if (mission.requiredClanId != null && character.clanId != mission.requiredClanId) {
             return "Restricted to ${mission.requiredClanId} clan members."
         }
-        if (mission.storyArcId != null) {
-            // Story chapters are permanent: whether PASSED or FAILED, you live with the consequences and move forward!
-            val existingStatus = resolvedMissionOutcomes[mission.id]
-            if (existingStatus == MissionStatus.COMPLETED || existingStatus == MissionStatus.FAILED) {
-                return "Story chapter resolved (${existingStatus.displayName}) — your choices shaped the timeline."
+        // No mission (story, village, clan, rogue, or sandbox contract) may be repeated once resolved.
+        val existingStatus = resolvedMissionOutcomes[mission.id]
+        if (existingStatus == MissionStatus.COMPLETED || existingStatus == MissionStatus.FAILED) {
+            return if (mission.storyArcId != null) {
+                "Story chapter resolved (${existingStatus.displayName}) — your choices shaped the timeline."
+            } else {
+                "Contract already resolved (${existingStatus.displayName}) — cannot be repeated."
             }
-            if (mission.storyChapter > 1) {
-                val prevChapterId = "story_accord_ch${mission.storyChapter - 1}"
-                val prevStatus = resolvedMissionOutcomes[prevChapterId]
-                val prevResolved = prevStatus == MissionStatus.COMPLETED || prevStatus == MissionStatus.FAILED
-                if (!prevResolved) {
-                    return "Resolve Story Chapter ${mission.storyChapter - 1} first."
-                }
+        }
+        if (mission.storyArcId != null && mission.storyChapter > 1) {
+            val prevChapterId = "story_accord_ch${mission.storyChapter - 1}"
+            val prevStatus = resolvedMissionOutcomes[prevChapterId]
+            val prevResolved = prevStatus == MissionStatus.COMPLETED || prevStatus == MissionStatus.FAILED
+            if (!prevResolved) {
+                return "Resolve Story Chapter ${mission.storyChapter - 1} first."
             }
         }
         return null

@@ -102,6 +102,8 @@ fun NpcProfileScreen(
         val greeting = remember(state, memories, s.villageReputation) {
             NpcEngine.buildContextualGreeting(def, state, memories, s.villageReputation)
         }
+        val currentAbsDay = NpcEngine.absoluteDay(s.calendar.year, s.calendar.month, s.calendar.day)
+        val cdLeft = NpcEngine.cooldownDaysRemaining(state, currentAbsDay)
 
         LazyColumn(
             modifier = Modifier
@@ -177,11 +179,29 @@ fun NpcProfileScreen(
             }
 
             item {
-                Text("Dialogue & Interactions (1 Day)", style = MaterialTheme.typography.titleMedium, color = KonohaGold)
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Dialogue & Interactions (1 Day • 7-Day Cooldown)", style = MaterialTheme.typography.titleMedium, color = KonohaGold)
+                    Text(
+                        text = if (cdLeft > 0) {
+                            "${def.name} is busy on shinobi duties — available again in $cdLeft in-game day(s)."
+                        } else {
+                            "Available now. Outcomes scale with your Intelligence, Taijutsu, and Village Reputation."
+                        },
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (cdLeft > 0) CrimsonSeal else JadeStamina
+                    )
+                }
             }
 
             items(NpcInteractionType.entries) { action ->
                 val isHostileAction = action == NpcInteractionType.PROVOKE
+                val requirementHint = when (action) {
+                    NpcInteractionType.TALK_KINDLY -> "Cost: 25 Ryō • Check: Intelligence & Reputation"
+                    NpcInteractionType.RESPECTFUL_SPAR -> "Cost: 20 Stamina, +14% Fatigue • Check: Taijutsu vs. Rank"
+                    NpcInteractionType.DECLARE_RIVALRY -> "Requires: Respect 20+ • Check: Respect"
+                    NpcInteractionType.DEEPEN_BOND -> "Requires: Friendship 40+, Trust 35+, Hostility < 15, appropriate age"
+                    NpcInteractionType.PROVOKE -> "No cost • Permanently damages trust & adds insult memory"
+                }
                 Button(
                     onClick = {
                         scope.launch {
@@ -191,6 +211,7 @@ fun NpcProfileScreen(
                             }
                         }
                     },
+                    enabled = cdLeft == 0,
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = if (isHostileAction) CrimsonSeal else KonohaAmber
@@ -199,6 +220,7 @@ fun NpcProfileScreen(
                     Column(modifier = Modifier.fillMaxWidth()) {
                         Text(action.label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                         Text(action.description, style = MaterialTheme.typography.labelMedium)
+                        Text(requirementHint, style = MaterialTheme.typography.labelSmall)
                     }
                 }
             }

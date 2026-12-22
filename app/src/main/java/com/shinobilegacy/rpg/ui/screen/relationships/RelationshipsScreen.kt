@@ -105,6 +105,7 @@ fun RelationshipsScreen(
 
         val squadMembers = npcStates.filter { it.isTeammate || it.isTeamSensei }
         val avgSynergy = if (squadMembers.isNotEmpty()) squadMembers.map { it.teamSynergy }.average().toInt() else 0
+        val currentAbsDay = NpcEngine.absoluteDay(s.calendar.year, s.calendar.month, s.calendar.day)
 
         Column(
             modifier = Modifier
@@ -167,7 +168,8 @@ fun RelationshipsScreen(
                                     )
                                 }
                                 Text(
-                                    text = "${state.rank.displayName} • Age ${state.ageYears} • ${def.clanName} • ${def.currentLocationName}",
+                                    text = "${state.rank.displayName} • Age ${state.ageYears} • ${def.clanName} • ${def.currentLocationName}" +
+                                        NpcEngine.cooldownDaysRemaining(state, currentAbsDay).let { cd -> if (cd > 0) " • Busy (${cd}d)" else "" },
                                     style = MaterialTheme.typography.labelMedium,
                                     color = ChakraBlue
                                 )
@@ -203,7 +205,7 @@ fun RelationshipsScreen(
                             ) {
                                 Text("Three-Person Ninja Squad", style = MaterialTheme.typography.titleMedium, color = KonohaGold)
                                 Text(
-                                    text = "Traditional squads pair you with up to 2 teammates and 1 Jonin Sensei. Train together to raise Team Synergy.",
+                                    text = "Traditional squads pair you with up to 2 peer teammates (within ±${NpcEngine.MAX_TEAMMATE_AGE_GAP} yrs of your age ${s.ageYears}, Friendship/Trust 20+) and 1 Jonin Sensei (Respect/Trust 25+).",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -227,7 +229,7 @@ fun RelationshipsScreen(
                                     enabled = squadMembers.isNotEmpty(),
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
-                                    Text("Run Team Synergy Drill (1 Day)")
+                                    Text("Run Team Synergy Drill (2 Days • 25 Stamina)")
                                 }
                             }
                         }
@@ -235,6 +237,7 @@ fun RelationshipsScreen(
                     items(npcStates, key = { "team-${it.npcId}" }) { state ->
                         val def = npcDefs[state.npcId] ?: return@items
                         val inSquad = state.isTeammate || state.isTeamSensei
+                        val eligibilityErr = if (inSquad) null else NpcEngine.checkTeamRecruitEligibility(s.ageYears, def, state)
                         Card(
                             modifier = Modifier.fillMaxWidth(),
                             colors = CardDefaults.cardColors(containerColor = ScrollSlate),
@@ -246,13 +249,20 @@ fun RelationshipsScreen(
                                     .padding(12.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
-                                Column(modifier = Modifier.weight(1f)) {
+                                Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                                     Text(def.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                                     Text(
-                                        text = "${state.rank.displayName} • ${if (def.isJoninSensei && !def.isTeamEligible) "Jonin Leader" else "Squad Teammate"} • Synergy ${state.teamSynergy}",
+                                        text = "${state.rank.displayName} • Age ${state.ageYears} • ${if (def.isJoninSensei && !def.isTeamEligible) "Jonin Leader" else "Squad Teammate"} • Synergy ${state.teamSynergy}",
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
+                                    if (eligibilityErr != null) {
+                                        Text(
+                                            text = eligibilityErr,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = CrimsonSeal
+                                        )
+                                    }
                                 }
                                 OutlinedButton(
                                     onClick = {
@@ -262,7 +272,8 @@ fun RelationshipsScreen(
                                                 is OperationResult.Failure -> snackbarHostState.showSnackbar(res.message)
                                             }
                                         }
-                                    }
+                                    },
+                                    enabled = inSquad || eligibilityErr == null
                                 ) {
                                     Text(if (inSquad) "Leave" else "Recruit")
                                 }

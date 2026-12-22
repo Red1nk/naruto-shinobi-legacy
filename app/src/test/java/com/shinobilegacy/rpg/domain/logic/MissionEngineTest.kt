@@ -94,6 +94,11 @@ class MissionEngineTest {
         val rogueMission = storyCh2.copy(id = "rogue_1", storyArcId = null, storyChapter = 0, isRogueOnly = true)
         assertNotNull("Loyal shinobi cannot take rogue-only contract", MissionEngine.checkEligibility(rogueMission, genin, emptyMap()))
         assertNull("Rogue shinobi can take rogue-only contract", MissionEngine.checkEligibility(rogueMission, sampleGenin(isRogue = true), emptyMap()))
+
+        val regularMission = storyCh2.copy(id = "d_rank_patrol", storyArcId = null, storyChapter = 0, category = MissionCategory.ESCORT)
+        assertNull("Unresolved regular mission should be eligible", MissionEngine.checkEligibility(regularMission, genin, emptyMap()))
+        assertNotNull("Completed regular mission must NOT be repeatable", MissionEngine.checkEligibility(regularMission, genin, mapOf("d_rank_patrol" to MissionStatus.COMPLETED)))
+        assertNotNull("Failed regular mission must NOT be repeatable", MissionEngine.checkEligibility(regularMission, genin, mapOf("d_rank_patrol" to MissionStatus.FAILED)))
     }
 
     @Test

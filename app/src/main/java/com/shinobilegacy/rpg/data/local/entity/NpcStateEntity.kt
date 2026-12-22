@@ -1,5 +1,6 @@
 package com.shinobilegacy.rpg.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
@@ -33,5 +34,7 @@ data class NpcStateEntity(
     val hostility: Int = 0,
     val isTeammate: Boolean = false,
     val isTeamSensei: Boolean = false,
-    val teamSynergy: Int = 0
+    val teamSynergy: Int = 0,
+    @ColumnInfo(defaultValue = "-999")
+    val lastInteractedAbsDay: Int = -999
 )

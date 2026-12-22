@@ -1469,10 +1469,40 @@ class SaveRepository(
         val currentState = npcDao.getState(world.worldStateId, npcId)
             ?: NpcStateEntity(world.worldStateId, def.id, def.startingAge, def.startingRank)
 
-        val (updatedNpc, memorySummary, outcome) = NpcEngine.applyInteraction(def, currentState, interaction)
+        val currentAbsDay = NpcEngine.absoluteDay(world.currentYear, world.currentMonth, world.currentDay)
+        val validation = NpcEngine.validateInteraction(
+            playerAge = character.ageYears,
+            playerRyo = character.ryo,
+            playerStamina = character.currentStamina,
+            playerFatigue = progression.fatigue,
+            def = def,
+            state = currentState,
+            interaction = interaction,
+            currentAbsDay = currentAbsDay
+        )
+        if (validation.errorMessage != null) {
+            return@withContext OperationResult.Failure(validation.errorMessage)
+        }
+
+        val (updatedNpc, memorySummary, outcome) = NpcEngine.applyInteraction(
+            def = def,
+            state = currentState,
+            interaction = interaction,
+            currentAbsDay = currentAbsDay,
+            playerIntelligence = progression.intelligence,
+            playerTaijutsu = progression.taijutsu,
+            playerReputation = character.villageReputation
+        )
         val (updatedWorld, yearsPassed) = ProgressionEngine.advanceCalendar(world, 1)
-        val agedChar = character.copy(ageYears = character.ageYears + yearsPassed)
-        val (leveledChar, leveledProg, _) = ProgressionEngine.applyExperience(agedChar, progression, outcome.xpGained)
+        val agedChar = character.copy(
+            ageYears = character.ageYears + yearsPassed,
+            ryo = (character.ryo - validation.ryoCost).coerceAtLeast(0L),
+            currentStamina = (character.currentStamina - validation.staminaCost).coerceAtLeast(0)
+        )
+        val updatedProg = progression.copy(
+            fatigue = (progression.fatigue + validation.fatigueCost).coerceAtMost(100)
+        )
+        val (leveledChar, leveledProg, _) = ProgressionEngine.applyExperience(agedChar, updatedProg, outcome.xpGained)
         val now = System.currentTimeMillis()
         val dateText = WorldCalendar(updatedWorld.currentYear, updatedWorld.currentMonth, updatedWorld.currentDay, updatedWorld.season).formatted()
 
@@ -1515,6 +1545,8 @@ class SaveRepository(
     ): OperationResult<String> = withContext(Dispatchers.IO) {
         val slot = saveSlotDao.getById(slotId)
             ?: return@withContext OperationResult.Failure("Save slot not found.")
+        val character = characterDao.getById(slot.characterId)
+            ?: return@withContext OperationResult.Failure("Character not found.")
         val world = worldStateDao.getById(slot.worldStateId)
             ?: return@withContext OperationResult.Failure("World state not found.")
         val def = findNpcById(npcId)
@@ -1525,8 +1557,12 @@ class SaveRepository(
         val target = allStates.firstOrNull { it.npcId == npcId }
             ?: return@withContext OperationResult.Failure("NPC state missing.")
 
-        if (target.hostility >= 35) {
-            return@withContext OperationResult.Failure("${def.name} is hostile toward you and refuses to serve on the same squad.")
+        val currentlyInSquad = target.isTeammate || target.isTeamSensei
+        if (!currentlyInSquad) {
+            val eligibilityError = NpcEngine.checkTeamRecruitEligibility(character.ageYears, def, target)
+            if (eligibilityError != null) {
+                return@withContext OperationResult.Failure(eligibilityError)
+            }
         }
 
         val now = System.currentTimeMillis()
@@ -1582,12 +1618,19 @@ class SaveRepository(
         if (squad.isEmpty()) {
             return@withContext OperationResult.Failure("Recruit at least one teammate or Jonin Sensei before running a Team Drill.")
         }
+        if (character.currentStamina < 25 || progression.fatigue >= 80) {
+            return@withContext OperationResult.Failure("Too exhausted for a Team Synergy Drill (requires 25+ Stamina and <80% Fatigue).")
+        }
 
-        val (updatedWorld, yearsPassed) = ProgressionEngine.advanceCalendar(world, 1)
+        val (updatedWorld, yearsPassed) = ProgressionEngine.advanceCalendar(world, 2)
         val xpGain = (45L + squad.size * 15L)
         val (leveledChar, leveledProg, _) = ProgressionEngine.applyExperience(
-            character.copy(ageYears = character.ageYears + yearsPassed, currentActivity = "Completed Team Synergy Drill"),
-            progression.copy(fatigue = (progression.fatigue + 14).coerceAtMost(100)),
+            character.copy(
+                ageYears = character.ageYears + yearsPassed,
+                currentStamina = (character.currentStamina - 25).coerceAtLeast(0),
+                currentActivity = "Completed Team Synergy Drill"
+            ),
+            progression.copy(fatigue = (progression.fatigue + 20).coerceAtMost(100)),
             xpGain
         )
         val now = System.currentTimeMillis()
@@ -1601,10 +1644,10 @@ class SaveRepository(
                 val aged = NpcEngine.simulateNpcAging(member, yearsPassed)
                 npcDao.upsertState(
                     aged.copy(
-                        friendship = (aged.friendship + 6).coerceAtMost(100),
-                        trust = (aged.trust + 7).coerceAtMost(100),
-                        respect = (aged.respect + 5).coerceAtMost(100),
-                        teamSynergy = (aged.teamSynergy + 12).coerceAtMost(100)
+                        friendship = (aged.friendship + 3).coerceAtMost(100),
+                        trust = (aged.trust + 4).coerceAtMost(100),
+                        respect = (aged.respect + 3).coerceAtMost(100),
+                        teamSynergy = (aged.teamSynergy + 8).coerceAtMost(100)
                     )
                 )
                 npcDao.insertMemory(
@@ -1621,7 +1664,7 @@ class SaveRepository(
             }
             saveSlotDao.touchLastSaved(slotId, now)
         }
-        OperationResult.Success("Team Synergy Drill complete (+$xpGain XP, +12 Team Synergy across ${squad.size} squad member(s))!")
+        OperationResult.Success("Team Synergy Drill complete (2 days, -25 Stamina, +$xpGain XP, +8 Team Synergy across ${squad.size} squad member(s))!")
     }
 
     suspend fun ensureWorldSimulationSeeded(worldStateId: String) = withContext(Dispatchers.IO) {

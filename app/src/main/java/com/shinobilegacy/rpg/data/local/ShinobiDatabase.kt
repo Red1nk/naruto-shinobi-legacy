@@ -76,7 +76,7 @@ abstract class ShinobiDatabase : RoomDatabase() {
     abstract fun journalDao(): JournalDao
 
     companion object {
-        const val SCHEMA_VERSION = 10
+        const val SCHEMA_VERSION = 11
         private const val DATABASE_NAME = "shinobi_legacy.db"
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -384,6 +384,12 @@ abstract class ShinobiDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_10_11 = object : Migration(10, 11) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `npc_states` ADD COLUMN `lastInteractedAbsDay` INTEGER NOT NULL DEFAULT -999")
+            }
+        }
+
         fun build(context: Context): ShinobiDatabase {
             return Room.databaseBuilder(
                 context.applicationContext,
@@ -392,7 +398,8 @@ abstract class ShinobiDatabase : RoomDatabase() {
             )
                 .addMigrations(
                     MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5,
-                    MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10
+                    MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9,
+                    MIGRATION_9_10, MIGRATION_10_11
                 )
                 .build()
         }
