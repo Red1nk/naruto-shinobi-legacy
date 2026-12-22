@@ -73,6 +73,7 @@ import com.shinobilegacy.rpg.domain.model.TrainingType
 import com.shinobilegacy.rpg.domain.model.TravelOrExploreOutcome
 import com.shinobilegacy.rpg.domain.model.TravelPreview
 import com.shinobilegacy.rpg.domain.model.WorldCalendar
+import com.shinobilegacy.rpg.domain.model.WorldEventCategory
 import com.shinobilegacy.rpg.domain.model.WorldLocationDefinition
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -1281,13 +1282,17 @@ class SaveRepository(
         if (!character.isAlive) {
             return@withContext OperationResult.Failure("Deceased characters cannot accept missions.")
         }
-        val completedIds = missionRecordDao.getCompletedMissionIds(character.characterId).toSet()
-        val eligibilityError = MissionEngine.checkEligibility(mission, character, completedIds)
+        val allRecords = missionRecordDao.getForCharacter(character.characterId)
+        val resolvedOutcomes = allRecords
+            .filter { it.status == MissionStatus.COMPLETED || it.status == MissionStatus.FAILED }
+            .associate { it.missionId to it.status }
+        val eligibilityError = MissionEngine.checkEligibility(mission, character, resolvedOutcomes)
         if (eligibilityError != null) {
             return@withContext OperationResult.Failure(eligibilityError)
         }
 
-        val result = MissionEngine.resolveChoice(mission, choice, character, progression)
+        val (branchDiffMod, _) = MissionEngine.storyBranchModifier(mission, resolvedOutcomes)
+        val result = MissionEngine.resolveChoice(mission, choice, character, progression, difficultyModifier = branchDiffMod)
         val (updatedWorld, yearsPassed) = ProgressionEngine.advanceCalendar(world, result.daysElapsed)
         val baseChar = character.copy(
             ageYears = character.ageYears + yearsPassed,
@@ -1307,6 +1312,11 @@ class SaveRepository(
         val now = System.currentTimeMillis()
         val dateText = WorldCalendar(updatedWorld.currentYear, updatedWorld.currentMonth, updatedWorld.currentDay, updatedWorld.season).formatted()
 
+        // Apply real geopolitical world consequences for Story Arc outcomes (both Success and Failure!)
+        ensureWorldSimulationSeeded(world.worldStateId)
+        val villages = worldSimDao.getVillages(world.worldStateId)
+        val homeVillageState = villages.firstOrNull { it.villageId == character.villageId } ?: villages.firstOrNull()
+
         database.withTransaction {
             worldStateDao.upsert(updatedWorld)
             characterDao.upsert(leveledChar)
@@ -1325,6 +1335,37 @@ class SaveRepository(
                     recordedAtEpochMs = now
                 )
             )
+            if (mission.storyArcId != null && homeVillageState != null) {
+                val tensionShift = when {
+                    result.status == MissionStatus.FAILED && mission.storyChapter == 1 -> 12
+                    result.status == MissionStatus.FAILED && mission.storyChapter == 2 -> 15
+                    result.status == MissionStatus.FAILED && mission.storyChapter == 3 -> 20
+                    result.status == MissionStatus.COMPLETED && mission.storyChapter == 3 -> -15
+                    else -> -5
+                }
+                val securityShift = if (result.status == MissionStatus.FAILED) -10 else 5
+                val newTension = (homeVillageState.politicalTension + tensionShift).coerceIn(0, 100)
+                worldSimDao.upsertVillage(
+                    homeVillageState.copy(
+                        politicalTension = newTension,
+                        securityLevel = (homeVillageState.securityLevel + securityShift).coerceIn(10, 100),
+                        allianceStatus = WorldSimulationEngine.allianceStatusForTension(newTension)
+                    )
+                )
+                worldSimDao.insertEvent(
+                    WorldEventRecordEntity(
+                        recordId = "wevt-${UUID.randomUUID()}",
+                        worldStateId = world.worldStateId,
+                        templateId = "story_${mission.id}_${result.status.name.lowercase()}",
+                        title = "${mission.title} — ${if (result.status == MissionStatus.COMPLETED) "Contained" else "Fallout"}",
+                        category = if (result.status == MissionStatus.FAILED) WorldEventCategory.BORDER_CONFLICT else WorldEventCategory.POLITICAL_TENSION,
+                        affectedVillageName = homeVillageState.villageName,
+                        description = result.narrative,
+                        inGameDate = dateText,
+                        recordedAtEpochMs = now
+                    )
+                )
+            }
             journalDao.insert(
                 JournalEntryEntity(
                     entryId = "journal-${UUID.randomUUID()}",

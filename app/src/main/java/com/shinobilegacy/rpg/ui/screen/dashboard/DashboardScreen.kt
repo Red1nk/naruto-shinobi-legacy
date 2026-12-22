@@ -58,6 +58,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.shinobilegacy.rpg.domain.model.ActiveSessionState
+import com.shinobilegacy.rpg.domain.model.MissionStatus
 import com.shinobilegacy.rpg.domain.model.NinjaRank
 import com.shinobilegacy.rpg.domain.repository.SaveRepository
 import com.shinobilegacy.rpg.ui.theme.ChakraBlue
@@ -93,7 +94,7 @@ fun DashboardScreen(
     val session by vm.session.collectAsState()
     val journal by vm.journalEntries.collectAsState()
     val progression by vm.progression.collectAsState()
-    val completedMissionIds by vm.completedMissionIds.collectAsState()
+    val resolvedStoryOutcomes by vm.resolvedStoryOutcomes.collectAsState()
     val feedback by vm.feedback.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
     var showNoteDialog by remember { mutableStateOf(false) }
@@ -150,7 +151,7 @@ fun DashboardScreen(
                 StoryGuideCard(
                     session = current,
                     affinityDiscovered = progression?.affinityDiscovered ?: false,
-                    completedMissionIds = completedMissionIds,
+                    resolvedStoryOutcomes = resolvedStoryOutcomes,
                     onOpenMissions = onOpenMissions,
                     onOpenTraining = onOpenTraining,
                     onOpenStats = onOpenStats,
@@ -446,26 +447,30 @@ private fun CharacterStatusCard(session: ActiveSessionState) {
 private fun StoryGuideCard(
     session: ActiveSessionState,
     affinityDiscovered: Boolean,
-    completedMissionIds: Set<String>,
+    resolvedStoryOutcomes: Map<String, MissionStatus>,
     onOpenMissions: () -> Unit,
     onOpenTraining: () -> Unit,
     onOpenStats: () -> Unit,
     onOpenWorldMap: () -> Unit
 ) {
-    val ch1Done = "story_accord_ch1" in completedMissionIds
-    val ch2Done = "story_accord_ch2" in completedMissionIds
-    val ch3Done = "story_accord_ch3" in completedMissionIds
+    val ch1Status = resolvedStoryOutcomes["story_accord_ch1"]
+    val ch2Status = resolvedStoryOutcomes["story_accord_ch2"]
+    val ch3Status = resolvedStoryOutcomes["story_accord_ch3"]
 
     val (stepTitle, guidance, ctaLabel, ctaAction) = when {
-        !ch1Done -> QuadGuide(
+        ch1Status == null -> QuadGuide(
             "Story Guide — Begin Chapter 1",
-            "Start the alternate-timeline storyline by opening Missions and selecting '[Story Ch.1] Whispers at Kannabi Crossing', or train at the Training Grounds first to boost your stats.",
+            "Start the alternate-timeline storyline by opening Missions and selecting '[Story Ch.1] Whispers at Kannabi Crossing'. Both success and failure permanently shape the world!",
             "Start Story Chapter 1",
             onOpenMissions
         )
         session.level < 2 -> QuadGuide(
             "Next Step — Academy Training",
-            "Visit the Training Grounds to build your attributes, reach Level 2, and unlock your Elemental Chakra Affinity Test.",
+            if (ch1Status == MissionStatus.FAILED) {
+                "The Ash-Vow Syndicate escaped Kannabi Crossing with the forged seals! Train at the Training Grounds to grow stronger before Chapter 2."
+            } else {
+                "You exposed Kurogami's ink signature at Kannabi Crossing! Train at the Training Grounds to reach Level 2 and unlock your Chakra Affinity Test."
+            },
             "Go to Training Grounds",
             onOpenTraining
         )
@@ -477,25 +482,37 @@ private fun StoryGuideCard(
         )
         session.rank == NinjaRank.ACADEMY_STUDENT && !session.isRogue -> QuadGuide(
             "Next Step — Graduate to Genin",
-            "Train to Level 3+ (5 training sessions, Ninjutsu 14+, Chakra Control 14+, Taijutsu 12+), then open Stats & Rank to take the Academy Graduation Exam.",
+            "Train to Level 3+ (5 training sessions, Ninjutsu 14+, Chakra Control 14+, Taijutsu 12+), then open Stats & Rank to pass the Academy Graduation Exam.",
             "Check Graduation Exam",
             onOpenStats
         )
-        !ch2Done -> QuadGuide(
+        ch2Status == null -> QuadGuide(
             "Story Guide — Chapter 2: Missing Envoy",
-            "Reach Level 5+ as a Genin and open Missions to launch '[Story Ch.2] The Missing Envoy of Iron' in the Land of Iron.",
+            if (ch1Status == MissionStatus.FAILED) {
+                "Because the Syndicate escaped Chapter 1, security at Three-Wolves Summit is heightened (+2 Difficulty). Reach Level 5+ as a Genin to launch Chapter 2!"
+            } else {
+                "Your Chapter 1 intel gives you an edge (-1 Difficulty) at Three-Wolves Summit. Reach Level 5+ as a Genin to launch Chapter 2!"
+            },
             "Open Mission Board",
             onOpenMissions
         )
-        !ch3Done -> QuadGuide(
+        ch3Status == null -> QuadGuide(
             "Story Guide — Chapter 3: Ultimatum at the Valley",
-            "Reach Level 8+ and open Missions to confront Kurogami in '[Story Ch.3] Ultimatum at the Valley' and decide the fate of the Shattered Accord.",
+            if (ch2Status == MissionStatus.FAILED) {
+                "Peace talks collapsed after Chapter 2! Kurogami's barrier-breaker is nearly charged at the Valley of the End. Reach Level 8+ to confront him!"
+            } else {
+                "Mediator Takeshi warned the Kage! Reach Level 8+ and open Missions to confront Kurogami in '[Story Ch.3] Ultimatum at the Valley'."
+            },
             "Open Mission Board",
             onOpenMissions
         )
         else -> QuadGuide(
-            "Open Shinobi Legacy — Chart Your Own Path",
-            "The Shattered Accord arc is complete! Pursue Chunin/Jonin/Kage promotions, join ANBU or Akatsuki, explore secret ruins on the World Map, or start a family legacy.",
+            if (ch3Status == MissionStatus.FAILED) "The Fractured Peace — Open Sandbox" else "Guardian of the Accord — Open Sandbox",
+            if (ch3Status == MissionStatus.FAILED) {
+                "Kurogami's partial detonation reshaped border politics. Survive the fallout, rise in rank, join ANBU or Akatsuki, or build your generational legacy."
+            } else {
+                "The Shattered Accord arc is complete! Pursue Chunin/Jonin/Kage promotions, explore secret ruins on the World Map, or start a family legacy."
+            },
             "Explore World Map",
             onOpenWorldMap
         )

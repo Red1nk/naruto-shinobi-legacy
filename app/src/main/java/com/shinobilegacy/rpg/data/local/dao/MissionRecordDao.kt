@@ -12,6 +12,9 @@ interface MissionRecordDao {
     @Query("SELECT * FROM mission_records WHERE characterId = :characterId ORDER BY recordedAtEpochMs DESC")
     fun observeForCharacter(characterId: String): Flow<List<MissionRecordEntity>>
 
+    @Query("SELECT * FROM mission_records WHERE characterId = :characterId ORDER BY recordedAtEpochMs DESC")
+    suspend fun getForCharacter(characterId: String): List<MissionRecordEntity>
+
     @Query("SELECT missionId FROM mission_records WHERE characterId = :characterId AND status = 'COMPLETED'")
     suspend fun getCompletedMissionIds(characterId: String): List<String>
 

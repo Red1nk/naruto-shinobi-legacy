@@ -77,21 +77,30 @@ class MissionEngineTest {
     )
 
     @Test
-    fun checkEligibility_enforcesStoryOrderAndRogueRestrictions() {
+    fun checkEligibility_enforcesStoryOrderAndAllowsProgressAfterFailure() {
         val genin = sampleGenin(isRogue = false)
-        assertNotNull("Chapter 2 must require Chapter 1 first", MissionEngine.checkEligibility(storyCh2, genin, emptySet()))
-        assertNull("Chapter 2 should unlock after Chapter 1", MissionEngine.checkEligibility(storyCh2, genin, setOf("story_accord_ch1")))
+        assertNotNull("Chapter 2 must require Chapter 1 first", MissionEngine.checkEligibility(storyCh2, genin, emptyMap()))
+        assertNull("Chapter 2 should unlock after Chapter 1 COMPLETED", MissionEngine.checkEligibility(storyCh2, genin, mapOf("story_accord_ch1" to MissionStatus.COMPLETED)))
+        assertNull("Chapter 2 should also unlock after Chapter 1 FAILED (no repeating!)", MissionEngine.checkEligibility(storyCh2, genin, mapOf("story_accord_ch1" to MissionStatus.FAILED)))
+        assertNotNull("Failed story chapter cannot be repeated", MissionEngine.checkEligibility(storyCh2, genin, mapOf("story_accord_ch2" to MissionStatus.FAILED)))
+
+        val (failMod, failNote) = MissionEngine.storyBranchModifier(storyCh2, mapOf("story_accord_ch1" to MissionStatus.FAILED))
+        assertEquals(2, failMod)
+        assertTrue(failNote!!.contains("escaped Kannabi Crossing"))
+
+        val (passMod, _) = MissionEngine.storyBranchModifier(storyCh2, mapOf("story_accord_ch1" to MissionStatus.COMPLETED))
+        assertEquals(-1, passMod)
 
         val rogueMission = storyCh2.copy(id = "rogue_1", storyArcId = null, storyChapter = 0, isRogueOnly = true)
-        assertNotNull("Loyal shinobi cannot take rogue-only contract", MissionEngine.checkEligibility(rogueMission, genin, emptySet()))
-        assertNull("Rogue shinobi can take rogue-only contract", MissionEngine.checkEligibility(rogueMission, sampleGenin(isRogue = true), emptySet()))
+        assertNotNull("Loyal shinobi cannot take rogue-only contract", MissionEngine.checkEligibility(rogueMission, genin, emptyMap()))
+        assertNull("Rogue shinobi can take rogue-only contract", MissionEngine.checkEligibility(rogueMission, sampleGenin(isRogue = true), emptyMap()))
     }
 
     @Test
     fun resolveChoice_appliesStatCheckAndRewards() {
         val genin = sampleGenin()
         val fastProg = CharacterProgressionEntity(characterId = genin.characterId, speed = 22)
-        val res = MissionEngine.resolveChoice(storyCh2, storyCh2.choices.first(), genin, fastProg, Random(10))
+        val res = MissionEngine.resolveChoice(storyCh2, storyCh2.choices.first(), genin, fastProg, random = Random(10))
         assertEquals(MissionStatus.COMPLETED, res.status)
         assertEquals(500L, res.ryoDelta)
         assertEquals(18, res.reputationDelta)

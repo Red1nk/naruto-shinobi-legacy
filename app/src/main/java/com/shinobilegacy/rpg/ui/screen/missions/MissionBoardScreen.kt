@@ -109,6 +109,7 @@ fun MissionBoardScreen(
 
         val currentBriefing = activeMission
         if (currentBriefing != null) {
+            val (branchMod, branchNote) = vm.storyBranchInfo(currentBriefing, records)
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
@@ -136,6 +137,13 @@ fun MissionBoardScreen(
                             )
                             Text(currentBriefing.title, style = MaterialTheme.typography.headlineSmall)
                             Text(currentBriefing.description, style = MaterialTheme.typography.bodyMedium)
+                            if (branchNote != null) {
+                                Text(
+                                    text = branchNote,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = if (branchMod > 0) CrimsonSeal else JadeStamina
+                                )
+                            }
                             Text("Objective: ${currentBriefing.objectives}", style = MaterialTheme.typography.bodyMedium, color = ChakraBlue)
                             Text(
                                 text = "Location: ${currentBriefing.locationName} • Duration: ${currentBriefing.daysRequired}d • Risk: ${currentBriefing.riskLevel}",
@@ -158,6 +166,7 @@ fun MissionBoardScreen(
                     )
                 }
                 items(currentBriefing.choices, key = { it.id }) { choice ->
+                    val effectiveDiff = (choice.difficulty + branchMod).coerceAtLeast(8)
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
@@ -170,7 +179,8 @@ fun MissionBoardScreen(
                         ) {
                             Text(choice.label, style = MaterialTheme.typography.titleMedium)
                             Text(
-                                text = "Check: ${choice.statCheck} (Difficulty ${choice.difficulty})",
+                                text = "Check: ${choice.statCheck} (Difficulty $effectiveDiff" +
+                                    (if (branchMod != 0) ", ${if (branchMod > 0) "+$branchMod" else "$branchMod"} from prior story" else "") + ")",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = KonohaGold
                             )

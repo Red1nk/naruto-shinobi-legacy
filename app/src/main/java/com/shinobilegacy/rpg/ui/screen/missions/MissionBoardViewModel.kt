@@ -61,12 +61,22 @@ class MissionBoardViewModel(
         )
     }
 
+    fun resolvedOutcomeMap(records: List<MissionRecordEntity>): Map<String, MissionStatus> {
+        return records
+            .filter { it.status == MissionStatus.COMPLETED || it.status == MissionStatus.FAILED }
+            .associate { it.missionId to it.status }
+    }
+
+    fun storyBranchInfo(mission: MissionDefinition, records: List<MissionRecordEntity>): Pair<Int, String?> {
+        return MissionEngine.storyBranchModifier(mission, resolvedOutcomeMap(records))
+    }
+
     fun eligibilityError(
         mission: MissionDefinition,
         s: ActiveSessionState,
         records: List<MissionRecordEntity>
     ): String? {
-        val completedIds = records.filter { it.status == MissionStatus.COMPLETED }.map { it.missionId }.toSet()
+        val resolved = resolvedOutcomeMap(records)
         val tempChar = CharacterEntity(
             characterId = s.characterId,
             worldStateId = s.worldStateId,
@@ -95,7 +105,7 @@ class MissionBoardViewModel(
             isAlive = s.isAlive,
             currentActivity = s.currentActivity
         )
-        return MissionEngine.checkEligibility(mission, tempChar, completedIds)
+        return MissionEngine.checkEligibility(mission, tempChar, resolved)
     }
 
     fun acceptMission(mission: MissionDefinition) {

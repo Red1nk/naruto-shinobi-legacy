@@ -16,7 +16,7 @@ object MissionEngine {
     fun checkEligibility(
         mission: MissionDefinition,
         character: CharacterEntity,
-        completedMissionIds: Set<String>
+        resolvedMissionOutcomes: Map<String, MissionStatus>
     ): String? {
         if (mission.isRogueOnly && !character.isRogue) {
             return "Available only to Rogue Ninja."
@@ -33,17 +33,51 @@ object MissionEngine {
         if (mission.requiredClanId != null && character.clanId != mission.requiredClanId) {
             return "Restricted to ${mission.requiredClanId} clan members."
         }
-        if (mission.storyArcId != null && mission.storyChapter > 1) {
-            val prevChapterId = "${mission.storyArcId}_ch${mission.storyChapter - 1}"
-            val hasPrev = completedMissionIds.any { it.contains("ch${mission.storyChapter - 1}") }
-            if (!hasPrev && prevChapterId !in completedMissionIds) {
-                return "Complete Story Chapter ${mission.storyChapter - 1} first."
+        if (mission.storyArcId != null) {
+            // Story chapters are permanent: whether PASSED or FAILED, you live with the consequences and move forward!
+            val existingStatus = resolvedMissionOutcomes[mission.id]
+            if (existingStatus == MissionStatus.COMPLETED || existingStatus == MissionStatus.FAILED) {
+                return "Story chapter resolved (${existingStatus.displayName}) — your choices shaped the timeline."
+            }
+            if (mission.storyChapter > 1) {
+                val prevChapterId = "story_accord_ch${mission.storyChapter - 1}"
+                val prevStatus = resolvedMissionOutcomes[prevChapterId]
+                val prevResolved = prevStatus == MissionStatus.COMPLETED || prevStatus == MissionStatus.FAILED
+                if (!prevResolved) {
+                    return "Resolve Story Chapter ${mission.storyChapter - 1} first."
+                }
             }
         }
-        if (mission.storyArcId != null && mission.id in completedMissionIds) {
-            return "Story chapter already completed."
-        }
         return null
+    }
+
+    /**
+     * Computes how earlier story chapter outcomes dynamically reshape the difficulty and briefing
+     * of later chapters (both success AND failure carry lasting consequences).
+     */
+    fun storyBranchModifier(
+        mission: MissionDefinition,
+        resolvedMissionOutcomes: Map<String, MissionStatus>
+    ): Pair<Int, String?> {
+        if (mission.storyArcId != "shattered_accord") return 0 to null
+        return when (mission.storyChapter) {
+            2 -> when (resolvedMissionOutcomes["story_accord_ch1"]) {
+                MissionStatus.FAILED -> 2 to "Consequence of Ch.1 Failure: The Ash-Vow Syndicate escaped Kannabi Crossing with the forged seals. Guards at Three-Wolves Summit are heavily reinforced (+2 Difficulty)."
+                MissionStatus.COMPLETED -> -1 to "Consequence of Ch.1 Success: Your Kannabi Crossing intel exposed Kurogami's courier routes, giving you a tactical edge (-1 Difficulty)."
+                else -> 0 to null
+            }
+            3 -> {
+                val ch1Failed = resolvedMissionOutcomes["story_accord_ch1"] == MissionStatus.FAILED
+                val ch2Failed = resolvedMissionOutcomes["story_accord_ch2"] == MissionStatus.FAILED
+                when {
+                    ch1Failed && ch2Failed -> 3 to "Dire Timeline Consequence: Both the forged seals and the Iron peace talks were lost. Kurogami's barrier-breaker is nearly fully charged (+3 Difficulty)!"
+                    ch2Failed -> 2 to "Consequence of Ch.2 Failure: Peace talks collapsed after the botched extraction. Kurogami holds the high ground at the Valley (+2 Difficulty)."
+                    !ch1Failed && !ch2Failed -> -2 to "Consequence of Ch.1 & Ch.2 Success: Allied scouts and Mediator Takeshi's warning disrupted Kurogami's preparations (-2 Difficulty)."
+                    else -> 0 to "Mixed Timeline Consequence: Kurogami awaits at the Valley of the End amid fragile border tensions."
+                }
+            }
+            else -> 0 to null
+        }
     }
 
     fun resolveChoice(
@@ -51,12 +85,14 @@ object MissionEngine {
         choice: MissionDecisionChoice,
         character: CharacterEntity,
         progression: CharacterProgressionEntity,
+        difficultyModifier: Int = 0,
         random: Random = Random.Default
     ): MissionResolutionResult {
         val statValue = readStat(progression, choice.statCheck)
         val roll = random.nextInt(1, 21)
         val total = statValue + (roll / 2) + (character.level / 3)
-        val succeeded = total >= choice.difficulty
+        val effectiveDifficulty = (choice.difficulty + difficultyModifier).coerceAtLeast(8)
+        val succeeded = total >= effectiveDifficulty
 
         return if (succeeded) {
             MissionResolutionResult(
@@ -72,17 +108,25 @@ object MissionEngine {
                 narrative = choice.successNarrative
             )
         } else {
+            val consequenceSuffix = if (mission.storyArcId != null) {
+                when (mission.storyChapter) {
+                    1 -> " The Ash-Vow Syndicate escapes with the forged seals—border tensions spike, and the story moves forward into a more dangerous Chapter 2!"
+                    2 -> " Peace talks at the Land of Iron collapse—Kurogami gains precious time at the Valley of the End as the story advances to Chapter 3!"
+                    3 -> " Kurogami's barrier-breaker partially detonates, shaking village defenses and plunging the border into a lasting crisis. The Shattered Accord ends on a dark note."
+                    else -> ""
+                }
+            } else ""
             MissionResolutionResult(
                 missionTitle = mission.title,
                 status = MissionStatus.FAILED,
                 chosenLabel = choice.label,
-                xpGained = (mission.xpReward / 3).coerceAtLeast(15L),
+                xpGained = (mission.xpReward / 2).coerceAtLeast(25L),
                 ryoDelta = 0L,
-                reputationDelta = -3,
+                reputationDelta = if (mission.storyChapter == 3) -10 else -4,
                 bountyDelta = 0L,
                 healthDelta = choice.healthDeltaOnFail,
                 daysElapsed = mission.daysRequired,
-                narrative = choice.failureNarrative
+                narrative = choice.failureNarrative + consequenceSuffix
             )
         }
     }

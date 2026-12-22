@@ -55,18 +55,22 @@ class DashboardViewModel(
             initialValue = null
         )
 
-    val completedMissionIds: StateFlow<Set<String>> = session
+    val resolvedStoryOutcomes: StateFlow<Map<String, MissionStatus>> = session
         .flatMapLatest { state ->
             if (state == null) flowOf(emptyList<MissionRecordEntity>())
             else saveRepository.observeMissionRecords(state.characterId)
         }
         .flatMapLatest { records ->
-            flowOf(records.filter { it.status == MissionStatus.COMPLETED }.map { it.missionId }.toSet())
+            flowOf(
+                records
+                    .filter { it.status == MissionStatus.COMPLETED || it.status == MissionStatus.FAILED }
+                    .associate { it.missionId to it.status }
+            )
         }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = emptySet()
+            initialValue = emptyMap()
         )
 
     private val _feedback = MutableStateFlow<String?>(null)
