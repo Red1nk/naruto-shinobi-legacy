@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "timelineName": "Alternate Shinobi Era — Shattered Accord",
+  "startingYear": 102,
+  "startingVillages": [
+    {
+      "id": "konohagakure",
+      "name": "Hidden Leaf Village",
+      "nation": "Land of Fire",
+      "startingLocation": "Konoha Academy Courtyard",
+      "summary": "A bustling forest village rebuilt after border tensions, home to proud historic clans and a strict academy."
+    },
+    {
+      "id": "sunagakure",
+      "name": "Hidden Sand Village",
+      "nation": "Land of Wind",
+      "startingLocation": "Suna Wind-Wall Plaza",
+      "summary": "A resilient desert fortress forged by harsh winds, scarce resources, and disciplined shinobi traditions."
+    },
+    {
+      "id": "kirigakure",
+      "name": "Hidden Mist Village",
+      "nation": "Land of Water",
+      "startingLocation": "Kiri Harbor District",
+      "summary": "A fog-shrouded island village navigating political reform and old clan rivalries."
+    },
+    {
+      "id": "kumogakure",
+      "name": "Hidden Cloud Village",
+      "nation": "Land of Lightning",
+      "startingLocation": "Kumo High-Ridge Barracks",
+      "summary": "A mountain stronghold prized for relentless physical training and lightning-style discipline."
+    },
+    {
+      "id": "iwagakure",
+      "name": "Hidden Stone Village",
+      "nation": "Land of Earth",
+      "startingLocation": "Iwa Quarry Terrace",
+      "summary": "A fortified canyon village known for unyielding resolve and earth-shaping fortifications."
+    }
+  ]
+}

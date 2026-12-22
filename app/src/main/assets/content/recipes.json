@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "recipes": [
+    {
+      "id": "craft_herbal_salve",
+      "outputItemId": "med_herbal_salve",
+      "outputQuantity": 1,
+      "ingredients": {
+        "mat_silver_herb": 2
+      },
+      "requiredStatName": "medicalNinjutsu",
+      "requiredStatValue": 6,
+      "daysRequired": 1,
+      "description": "Distill 2 Silver-Leaf Medicinal Herbs into a Restorative Herbal Salve."
+    },
+    {
+      "id": "craft_soldier_pill",
+      "outputItemId": "cons_soldier_pill",
+      "outputQuantity": 1,
+      "ingredients": {
+        "mat_silver_herb": 1,
+        "mat_chakra_paper": 1
+      },
+      "requiredStatName": "chakraControl",
+      "requiredStatValue": 10,
+      "daysRequired": 1,
+      "description": "Infuse medicinal herb extract with chakra-charged wrap into a Military Ration Pill."
+    },
+    {
+      "id": "craft_smoke_bomb",
+      "outputItemId": "tool_smoke_bomb",
+      "outputQuantity": 2,
+      "ingredients": {
+        "mat_chakra_paper": 2
+      },
+      "requiredStatName": "dexterity",
+      "requiredStatValue": 10,
+      "daysRequired": 1,
+      "description": "Pack 2 Chakra-Reactive Papers into 2 Tactical Smoke Bombs."
+    }
+  ]
+}

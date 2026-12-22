@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "bloodlines": [
+    {
+      "id": "sharingan",
+      "name": "Sharingan",
+      "clanId": "uchiha",
+      "category": "Dojutsu",
+      "startingState": "DORMANT",
+      "description": "The fabled Copy Wheel Eye of the Uchiha clan, granting acute kinetic perception, chakra sight, and potent genjutsu once awakened.",
+      "awakeningRequirements": "Requires intense emotional crisis or life-threatening combat stress (Level 8+ and an Awakening Event). Never active at Academy enrollment.",
+      "advancedEvolution": {
+        "name": "Mangekyo Sharingan",
+        "requirements": "Extraordinary narrative prerequisite: witnessing the permanent loss of a deeply bonded ally or kin, plus Master-tier Chakra Control and Level 35+. Cannot be unlocked through routine training."
+      }
+    },
+    {
+      "id": "byakugan",
+      "name": "Byakugan",
+      "clanId": "hyuga",
+      "category": "Dojutsu",
+      "startingState": "LATENT",
+      "description": "The All-Seeing White Eye of the Hyuga clan, enabling near-360-degree vision, telescopic sight, and perception of the chakra pathway system.",
+      "awakeningRequirements": "Latent in Hyuga blood; requires formal Gentle Fist basics and Chakra Control training (Level 5+ and Clan Initiation) to actively sustain in combat.",
+      "advancedEvolution": {
+        "name": "Mastered Tenketsu Sight",
+        "requirements": "Requires Jonin-tier Gentle Fist mastery, 64-Palms instruction from a Hyuga Elder, and Level 30+."
+      }
+    },
+    {
+      "id": "uzumaki_vitality",
+      "name": "Uzumaki Life-Force & Sealing Affinity",
+      "clanId": "uzumaki",
+      "category": "Hereditary Trait",
+      "startingState": "DORMANT",
+      "description": "Exceptionally resilient vitality and dense chakra reserves inherited from the fallen Land of Eddies, paired with an innate aptitude for Fūinjutsu.",
+      "awakeningRequirements": "Modest vitality growth begins naturally; active Adamantine Sealing Chains require Level 25+, Fūinjutsu mastery, and rare Uzushio scroll discovery.",
+      "advancedEvolution": {
+        "name": "Adamantine Sealing Chains",
+        "requirements": "Requires uncovering surviving Uzushio sealing texts, high Chakra Control, and Level 30+."
+      }
+    },
+    {
+      "id": "wood_release_potential",
+      "name": "Latent Wood Release (Mokuton)",
+      "clanId": "senju",
+      "category": "Kekkei Genkai",
+      "startingState": "DORMANT",
+      "description": "An exceedingly rare fusion of Earth and Water nature transformations rumored to surface only once in generations among Senju descendants.",
+      "awakeningRequirements": "Almost all Senju never awaken Wood Release. Requires mastering both Earth and Water affinities, Level 35+, and an extraordinary mythic trial.",
+      "advancedEvolution": {
+        "name": "Sage-Infused Deep Forest Emergence",
+        "requirements": "Requires awakened Wood Release, Senjutsu training, and Kage-tier chakra reserves (Level 60+)."
+      }
+    },
+    {
+      "id": "hydrification",
+      "name": "Hydrification Technique",
+      "clanId": "hozuki",
+      "category": "Hiden / Clan Physiology",
+      "startingState": "DORMANT",
+      "description": "The Hozuki clan's signature ability to liquefy portions of the body at will to slip past physical strikes.",
+      "awakeningRequirements": "Requires Water nature proficiency, Level 10+, and Hozuki clan conditioning; leaves the user vulnerable to Lightning attacks.",
+      "advancedEvolution": {
+        "name": "Full-Body Water Transformation",
+        "requirements": "Requires high Water mastery, specialized hydration discipline, and Level 28+."
+      }
+    },
+    {
+      "id": "magnet_release_sand",
+      "name": "Magnet Release (Iron & Gold Dust Potential)",
+      "clanId": "sabaku",
+      "category": "Kekkei Genkai",
+      "startingState": "DORMANT",
+      "description": "A rare desert lineage bloodline capable of manipulating metallic grains and mineral sands through magnetic chakra fields.",
+      "awakeningRequirements": "Dormant in early years; requires Wind and Earth conditioning, Level 20+, and Suna elder instruction.",
+      "advancedEvolution": {
+        "name": "Sovereign Iron Sand",
+        "requirements": "Requires Level 40+, mastery of Magnet Release, and survival of a desert trial."
+      }
+    },
+    {
+      "id": "custom_dormant_trait",
+      "name": "Dormant Hereditary Resonance",
+      "clanId": "custom",
+      "category": "Original Lineage",
+      "startingState": "DORMANT",
+      "description": "A subtle, unawakened chakra resonance passed down through your custom clan's founding ancestors.",
+      "awakeningRequirements": "Remains dormant during Academy and early Genin years; requires Level 15+ and a personal discovery event to shape and awaken.",
+      "advancedEvolution": {
+        "name": "Perfected Clan Secret Art",
+        "requirements": "Requires Level 35+, mastery of a primary chakra nature, and completing your clan's legacy arc."
+      }
+    }
+  ]
+}

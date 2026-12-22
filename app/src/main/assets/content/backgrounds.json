@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "backgrounds": [
+    {
+      "id": "clan_heir",
+      "name": "Clan Heir",
+      "summary": "Raised with strict expectations to uphold your family's name, etiquette, and secret arts.",
+      "familyHistoryTemplate": "Grew up under the watchful eyes of clan elders, balancing pride in family traditions with the pressure to prove yourself worthy.",
+      "startingRyoModifier": 200,
+      "reputationModifier": 15,
+      "healthModifier": 0,
+      "chakraModifier": 5,
+      "staminaModifier": 0,
+      "relationshipTendency": "Respected by traditionalists; draws quiet jealousy from rivals.",
+      "narrativeHook": "Clan elders expect steady progress and will test your loyalty when village and clan interests collide."
+    },
+    {
+      "id": "ordinary_civilian",
+      "name": "Ordinary Civilian Family",
+      "summary": "Born to shopkeepers or artisans with no shinobi pedigree—everything you achieve is earned by grit.",
+      "familyHistoryTemplate": "Your parents run a modest household and worried deeply when you enrolled at the Academy, yet they scraped together enough for your first kit.",
+      "startingRyoModifier": 50,
+      "reputationModifier": 0,
+      "healthModifier": 0,
+      "chakraModifier": 0,
+      "staminaModifier": 5,
+      "relationshipTendency": "Approachable and grounded; earns genuine trust from civilians and pragmatic mentors.",
+      "narrativeHook": "Without aristocratic backing, you must distinguish yourself through discipline, versatility, and reliable results."
+    },
+    {
+      "id": "orphan",
+      "name": "Orphan",
+      "summary": "Raised in a village ward after losing your parents young, learning self-reliance early.",
+      "familyHistoryTemplate": "You barely remember your parents' voices. A small village stipend kept a roof over your head, and the training grounds became your true home.",
+      "startingRyoModifier": -100,
+      "reputationModifier": -5,
+      "healthModifier": 5,
+      "chakraModifier": 0,
+      "staminaModifier": 10,
+      "relationshipTendency": "Guarded at first, but forms fiercely loyal bonds once trust is earned.",
+      "narrativeHook": "You have no clan safety net—and no clan chains holding you back from forging an independent path."
+    },
+    {
+      "id": "war_survivor",
+      "name": "War Survivor",
+      "summary": "Your childhood was shaped by a border skirmish that taught you how fragile peace truly is.",
+      "familyHistoryTemplate": "When rival shinobi raided the outer border settlements, you survived by hiding in the smoke until village reinforcements arrived.",
+      "startingRyoModifier": -50,
+      "reputationModifier": 5,
+      "healthModifier": 5,
+      "chakraModifier": 0,
+      "staminaModifier": 5,
+      "relationshipTendency": "Sober and observant; respected by veteran Jonin who recognize battle-hardened resolve.",
+      "narrativeHook": "You carry sharp instincts for danger and a personal stake in preventing—or surviving—the next great conflict."
+    },
+    {
+      "id": "displaced_family",
+      "name": "Displaced Family",
+      "summary": "Your family fled political upheaval in another land and settled as outsiders in your current village.",
+      "familyHistoryTemplate": "Your relatives crossed borders with little more than heirlooms and stories of a lost homeland, swearing loyalty to a new hidden village.",
+      "startingRyoModifier": 0,
+      "reputationModifier": -10,
+      "healthModifier": 0,
+      "chakraModifier": 5,
+      "staminaModifier": 5,
+      "relationshipTendency": "Viewed cautiously by village hawks; easily relates to travelers and foreign shinobi.",
+      "narrativeHook": "Proving your allegiance opens doors, while old ties beyond the border may resurface unexpectedly."
+    },
+    {
+      "id": "respected_ninja_child",
+      "name": "Child of a Respected Ninja",
+      "summary": "Your parent earned renown on dangerous missions, casting both opportunity and a long shadow.",
+      "familyHistoryTemplate": "Neighbors still speak of your parent's service to the village. Instructors expect you to inherit their composure and skill.",
+      "startingRyoModifier": 150,
+      "reputationModifier": 20,
+      "healthModifier": 0,
+      "chakraModifier": 5,
+      "staminaModifier": 0,
+      "relationshipTendency": "Quickly noticed by Jonin mentors; pressured to live up to a famous surname.",
+      "narrativeHook": "Your family name grants early introductions—and draws enemies who remember your parent from past conflicts."
+    },
+    {
+      "id": "rogue_ninja_child",
+      "name": "Child of a Rogue Ninja",
+      "summary": "A parent defected from the village, leaving you under quiet surveillance and heavy suspicion.",
+      "familyHistoryTemplate": "After your parent vanished from the village roster, whispers followed you everywhere. Only the Kage's decree allowed you into the Academy.",
+      "startingRyoModifier": -50,
+      "reputationModifier": -25,
+      "healthModifier": 5,
+      "chakraModifier": 5,
+      "staminaModifier": 0,
+      "relationshipTendency": "Distrusted by officials and ANBU watchers; respected by outcasts and rebels.",
+      "narrativeHook": "Will you redeem your family's honor in the village's eyes, or uncover the truth behind your parent's defection?"
+    },
+    {
+      "id": "unknown_ancestry",
+      "name": "Unknown Ancestry",
+      "summary": "Found as a young child near a remote shrine or road with only a weathered talisman and no records.",
+      "familyHistoryTemplate": "No village registry lists your birth. You were taken in by a local caretaker who kept the unmarked iron charm found in your blanket.",
+      "startingRyoModifier": 0,
+      "reputationModifier": 0,
+      "healthModifier": 5,
+      "chakraModifier": 5,
+      "staminaModifier": 0,
+      "relationshipTendency": "An enigma to elders and sensors alike; judged purely by your actions.",
+      "narrativeHook": "Clues scattered across the Five Great Nations may one day reveal who left you behind—and why."
+    }
+  ]
+}

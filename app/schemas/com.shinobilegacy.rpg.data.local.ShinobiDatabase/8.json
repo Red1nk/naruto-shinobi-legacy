@@ -1,0 +1,1549 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 8,
+    "identityHash": "9c8f494a6fc00faff89f00bdb147c49c",
+    "entities": [
+      {
+        "tableName": "world_states",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`worldStateId` TEXT NOT NULL, `worldSeed` INTEGER NOT NULL, `timelineName` TEXT NOT NULL, `currentYear` INTEGER NOT NULL, `currentMonth` INTEGER NOT NULL, `currentDay` INTEGER NOT NULL, `season` TEXT NOT NULL, `generationNumber` INTEGER NOT NULL, `createdAtEpochMs` INTEGER NOT NULL, PRIMARY KEY(`worldStateId`))",
+        "fields": [
+          {
+            "fieldPath": "worldStateId",
+            "columnName": "worldStateId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "worldSeed",
+            "columnName": "worldSeed",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timelineName",
+            "columnName": "timelineName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currentYear",
+            "columnName": "currentYear",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currentMonth",
+            "columnName": "currentMonth",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currentDay",
+            "columnName": "currentDay",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "season",
+            "columnName": "season",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "generationNumber",
+            "columnName": "generationNumber",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtEpochMs",
+            "columnName": "createdAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "worldStateId"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "characters",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`characterId` TEXT NOT NULL, `worldStateId` TEXT NOT NULL, `firstName` TEXT NOT NULL, `surname` TEXT NOT NULL, `gender` TEXT NOT NULL DEFAULT 'Unspecified', `appearanceDescription` TEXT NOT NULL DEFAULT '', `personality` TEXT NOT NULL DEFAULT 'Determined', `birthplace` TEXT NOT NULL DEFAULT '', `clanId` TEXT NOT NULL, `clanName` TEXT NOT NULL, `isCustomClan` INTEGER NOT NULL DEFAULT 0, `customClanTradition` TEXT NOT NULL DEFAULT '', `backgroundId` TEXT NOT NULL DEFAULT 'ordinary_civilian', `backgroundName` TEXT NOT NULL DEFAULT 'Ordinary Civilian Family', `familyHistory` TEXT NOT NULL DEFAULT '', `bloodlineId` TEXT, `bloodlineStatus` TEXT NOT NULL DEFAULT 'NONE', `villageId` TEXT NOT NULL, `villageName` TEXT NOT NULL, `villageReputation` INTEGER NOT NULL DEFAULT 0, `currentLocationId` TEXT NOT NULL DEFAULT 'konohagakure', `currentLocation` TEXT NOT NULL, `isRogue` INTEGER NOT NULL DEFAULT 0, `bountyRyo` INTEGER NOT NULL DEFAULT 0, `wantedLevel` INTEGER NOT NULL DEFAULT 0, `ageYears` INTEGER NOT NULL, `rank` TEXT NOT NULL, `level` INTEGER NOT NULL, `experience` INTEGER NOT NULL, `currentHealth` INTEGER NOT NULL, `maxHealth` INTEGER NOT NULL, `currentChakra` INTEGER NOT NULL, `maxChakra` INTEGER NOT NULL, `currentStamina` INTEGER NOT NULL, `maxStamina` INTEGER NOT NULL, `ryo` INTEGER NOT NULL, `isAlive` INTEGER NOT NULL, `currentActivity` TEXT NOT NULL, PRIMARY KEY(`characterId`), FOREIGN KEY(`worldStateId`) REFERENCES `world_states`(`worldStateId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "characterId",
+            "columnName": "characterId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "worldStateId",
+            "columnName": "worldStateId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "firstName",
+            "columnName": "firstName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "surname",
+            "columnName": "surname",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gender",
+            "columnName": "gender",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'Unspecified'"
+          },
+          {
+            "fieldPath": "appearanceDescription",
+            "columnName": "appearanceDescription",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "personality",
+            "columnName": "personality",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'Determined'"
+          },
+          {
+            "fieldPath": "birthplace",
+            "columnName": "birthplace",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "clanId",
+            "columnName": "clanId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "clanName",
+            "columnName": "clanName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isCustomClan",
+            "columnName": "isCustomClan",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "customClanTradition",
+            "columnName": "customClanTradition",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "backgroundId",
+            "columnName": "backgroundId",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'ordinary_civilian'"
+          },
+          {
+            "fieldPath": "backgroundName",
+            "columnName": "backgroundName",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'Ordinary Civilian Family'"
+          },
+          {
+            "fieldPath": "familyHistory",
+            "columnName": "familyHistory",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "bloodlineId",
+            "columnName": "bloodlineId",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "bloodlineStatus",
+            "columnName": "bloodlineStatus",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'NONE'"
+          },
+          {
+            "fieldPath": "villageId",
+            "columnName": "villageId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "villageName",
+            "columnName": "villageName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "villageReputation",
+            "columnName": "villageReputation",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "currentLocationId",
+            "columnName": "currentLocationId",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'konohagakure'"
+          },
+          {
+            "fieldPath": "currentLocation",
+            "columnName": "currentLocation",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isRogue",
+            "columnName": "isRogue",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "bountyRyo",
+            "columnName": "bountyRyo",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "wantedLevel",
+            "columnName": "wantedLevel",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "ageYears",
+            "columnName": "ageYears",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rank",
+            "columnName": "rank",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "level",
+            "columnName": "level",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "experience",
+            "columnName": "experience",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currentHealth",
+            "columnName": "currentHealth",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "maxHealth",
+            "columnName": "maxHealth",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currentChakra",
+            "columnName": "currentChakra",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "maxChakra",
+            "columnName": "maxChakra",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currentStamina",
+            "columnName": "currentStamina",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "maxStamina",
+            "columnName": "maxStamina",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ryo",
+            "columnName": "ryo",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isAlive",
+            "columnName": "isAlive",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currentActivity",
+            "columnName": "currentActivity",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "characterId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_characters_worldStateId",
+            "unique": false,
+            "columnNames": [
+              "worldStateId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_characters_worldStateId` ON `${TABLE_NAME}` (`worldStateId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "world_states",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "worldStateId"
+            ],
+            "referencedColumns": [
+              "worldStateId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "character_progression",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`characterId` TEXT NOT NULL, `strength` INTEGER NOT NULL, `speed` INTEGER NOT NULL, `intelligence` INTEGER NOT NULL, `perception` INTEGER NOT NULL, `endurance` INTEGER NOT NULL, `dexterity` INTEGER NOT NULL, `chakraControl` INTEGER NOT NULL, `ninjutsu` INTEGER NOT NULL, `genjutsu` INTEGER NOT NULL, `taijutsu` INTEGER NOT NULL, `kenjutsu` INTEGER NOT NULL, `shurikenjutsu` INTEGER NOT NULL, `medicalNinjutsu` INTEGER NOT NULL, `fuinjutsu` INTEGER NOT NULL, `sensory` INTEGER NOT NULL, `unspentAttributePoints` INTEGER NOT NULL, `fatigue` INTEGER NOT NULL, `injurySeverity` TEXT NOT NULL, `recoveryDaysRemaining` INTEGER NOT NULL, `primaryElement` TEXT, `secondaryElement` TEXT, `affinityDiscovered` INTEGER NOT NULL, `activeMentorId` TEXT, `mentorRelationship` INTEGER NOT NULL, `totalTrainingSessions` INTEGER NOT NULL, `lastTrainingType` TEXT, `consecutiveSameTrainingCount` INTEGER NOT NULL, `completedMissionsCount` INTEGER NOT NULL, `academyGraduated` INTEGER NOT NULL, PRIMARY KEY(`characterId`), FOREIGN KEY(`characterId`) REFERENCES `characters`(`characterId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "characterId",
+            "columnName": "characterId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "strength",
+            "columnName": "strength",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "speed",
+            "columnName": "speed",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "intelligence",
+            "columnName": "intelligence",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "perception",
+            "columnName": "perception",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endurance",
+            "columnName": "endurance",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dexterity",
+            "columnName": "dexterity",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "chakraControl",
+            "columnName": "chakraControl",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ninjutsu",
+            "columnName": "ninjutsu",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "genjutsu",
+            "columnName": "genjutsu",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "taijutsu",
+            "columnName": "taijutsu",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kenjutsu",
+            "columnName": "kenjutsu",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "shurikenjutsu",
+            "columnName": "shurikenjutsu",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "medicalNinjutsu",
+            "columnName": "medicalNinjutsu",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fuinjutsu",
+            "columnName": "fuinjutsu",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sensory",
+            "columnName": "sensory",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "unspentAttributePoints",
+            "columnName": "unspentAttributePoints",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fatigue",
+            "columnName": "fatigue",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "injurySeverity",
+            "columnName": "injurySeverity",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "recoveryDaysRemaining",
+            "columnName": "recoveryDaysRemaining",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "primaryElement",
+            "columnName": "primaryElement",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "secondaryElement",
+            "columnName": "secondaryElement",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "affinityDiscovered",
+            "columnName": "affinityDiscovered",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "activeMentorId",
+            "columnName": "activeMentorId",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "mentorRelationship",
+            "columnName": "mentorRelationship",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalTrainingSessions",
+            "columnName": "totalTrainingSessions",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastTrainingType",
+            "columnName": "lastTrainingType",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "consecutiveSameTrainingCount",
+            "columnName": "consecutiveSameTrainingCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "completedMissionsCount",
+            "columnName": "completedMissionsCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "academyGraduated",
+            "columnName": "academyGraduated",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "characterId"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": [
+          {
+            "table": "characters",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "characterId"
+            ],
+            "referencedColumns": [
+              "characterId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "known_jutsu",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`characterId` TEXT NOT NULL, `jutsuId` TEXT NOT NULL, `masteryLevel` INTEGER NOT NULL, `learnedAtEpochMs` INTEGER NOT NULL, PRIMARY KEY(`characterId`, `jutsuId`), FOREIGN KEY(`characterId`) REFERENCES `characters`(`characterId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "characterId",
+            "columnName": "characterId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jutsuId",
+            "columnName": "jutsuId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "masteryLevel",
+            "columnName": "masteryLevel",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "learnedAtEpochMs",
+            "columnName": "learnedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "characterId",
+            "jutsuId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_known_jutsu_characterId",
+            "unique": false,
+            "columnNames": [
+              "characterId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_known_jutsu_characterId` ON `${TABLE_NAME}` (`characterId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "characters",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "characterId"
+            ],
+            "referencedColumns": [
+              "characterId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "discovered_locations",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`worldStateId` TEXT NOT NULL, `locationId` TEXT NOT NULL, `discoveredAtEpochMs` INTEGER NOT NULL, PRIMARY KEY(`worldStateId`, `locationId`), FOREIGN KEY(`worldStateId`) REFERENCES `world_states`(`worldStateId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "worldStateId",
+            "columnName": "worldStateId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "locationId",
+            "columnName": "locationId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "discoveredAtEpochMs",
+            "columnName": "discoveredAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "worldStateId",
+            "locationId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_discovered_locations_worldStateId",
+            "unique": false,
+            "columnNames": [
+              "worldStateId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_discovered_locations_worldStateId` ON `${TABLE_NAME}` (`worldStateId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "world_states",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "worldStateId"
+            ],
+            "referencedColumns": [
+              "worldStateId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "mission_records",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`recordId` TEXT NOT NULL, `characterId` TEXT NOT NULL, `missionId` TEXT NOT NULL, `missionTitle` TEXT NOT NULL, `rank` TEXT NOT NULL, `status` TEXT NOT NULL, `decisionTaken` TEXT NOT NULL, `outcomeSummary` TEXT NOT NULL, `inGameDate` TEXT NOT NULL, `recordedAtEpochMs` INTEGER NOT NULL, PRIMARY KEY(`recordId`), FOREIGN KEY(`characterId`) REFERENCES `characters`(`characterId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "recordId",
+            "columnName": "recordId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "characterId",
+            "columnName": "characterId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "missionId",
+            "columnName": "missionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "missionTitle",
+            "columnName": "missionTitle",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rank",
+            "columnName": "rank",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "decisionTaken",
+            "columnName": "decisionTaken",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "outcomeSummary",
+            "columnName": "outcomeSummary",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inGameDate",
+            "columnName": "inGameDate",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "recordedAtEpochMs",
+            "columnName": "recordedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "recordId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_mission_records_characterId",
+            "unique": false,
+            "columnNames": [
+              "characterId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_mission_records_characterId` ON `${TABLE_NAME}` (`characterId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "characters",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "characterId"
+            ],
+            "referencedColumns": [
+              "characterId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "npc_states",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`worldStateId` TEXT NOT NULL, `npcId` TEXT NOT NULL, `ageYears` INTEGER NOT NULL, `rank` TEXT NOT NULL, `isAlive` INTEGER NOT NULL, `statusNote` TEXT NOT NULL, `friendship` INTEGER NOT NULL, `trust` INTEGER NOT NULL, `respect` INTEGER NOT NULL, `rivalry` INTEGER NOT NULL, `romance` INTEGER NOT NULL, `hostility` INTEGER NOT NULL, `isTeammate` INTEGER NOT NULL, `isTeamSensei` INTEGER NOT NULL, `teamSynergy` INTEGER NOT NULL, PRIMARY KEY(`worldStateId`, `npcId`), FOREIGN KEY(`worldStateId`) REFERENCES `world_states`(`worldStateId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "worldStateId",
+            "columnName": "worldStateId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "npcId",
+            "columnName": "npcId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ageYears",
+            "columnName": "ageYears",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rank",
+            "columnName": "rank",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isAlive",
+            "columnName": "isAlive",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "statusNote",
+            "columnName": "statusNote",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "friendship",
+            "columnName": "friendship",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "trust",
+            "columnName": "trust",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "respect",
+            "columnName": "respect",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rivalry",
+            "columnName": "rivalry",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "romance",
+            "columnName": "romance",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hostility",
+            "columnName": "hostility",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isTeammate",
+            "columnName": "isTeammate",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isTeamSensei",
+            "columnName": "isTeamSensei",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "teamSynergy",
+            "columnName": "teamSynergy",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "worldStateId",
+            "npcId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_npc_states_worldStateId",
+            "unique": false,
+            "columnNames": [
+              "worldStateId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_npc_states_worldStateId` ON `${TABLE_NAME}` (`worldStateId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "world_states",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "worldStateId"
+            ],
+            "referencedColumns": [
+              "worldStateId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "npc_memories",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`memoryId` TEXT NOT NULL, `worldStateId` TEXT NOT NULL, `npcId` TEXT NOT NULL, `memoryType` TEXT NOT NULL, `summary` TEXT NOT NULL, `inGameDate` TEXT NOT NULL, `recordedAtEpochMs` INTEGER NOT NULL, PRIMARY KEY(`memoryId`), FOREIGN KEY(`worldStateId`) REFERENCES `world_states`(`worldStateId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "memoryId",
+            "columnName": "memoryId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "worldStateId",
+            "columnName": "worldStateId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "npcId",
+            "columnName": "npcId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "memoryType",
+            "columnName": "memoryType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "summary",
+            "columnName": "summary",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inGameDate",
+            "columnName": "inGameDate",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "recordedAtEpochMs",
+            "columnName": "recordedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "memoryId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_npc_memories_worldStateId",
+            "unique": false,
+            "columnNames": [
+              "worldStateId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_npc_memories_worldStateId` ON `${TABLE_NAME}` (`worldStateId`)"
+          },
+          {
+            "name": "index_npc_memories_npcId",
+            "unique": false,
+            "columnNames": [
+              "npcId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_npc_memories_npcId` ON `${TABLE_NAME}` (`npcId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "world_states",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "worldStateId"
+            ],
+            "referencedColumns": [
+              "worldStateId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "village_states",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`worldStateId` TEXT NOT NULL, `villageId` TEXT NOT NULL, `villageName` TEXT NOT NULL, `leaderTitle` TEXT NOT NULL, `politicalTension` INTEGER NOT NULL, `militaryStrength` INTEGER NOT NULL, `resources` INTEGER NOT NULL, `securityLevel` INTEGER NOT NULL, `allianceStatus` TEXT NOT NULL, PRIMARY KEY(`worldStateId`, `villageId`), FOREIGN KEY(`worldStateId`) REFERENCES `world_states`(`worldStateId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "worldStateId",
+            "columnName": "worldStateId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "villageId",
+            "columnName": "villageId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "villageName",
+            "columnName": "villageName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "leaderTitle",
+            "columnName": "leaderTitle",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "politicalTension",
+            "columnName": "politicalTension",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "militaryStrength",
+            "columnName": "militaryStrength",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "resources",
+            "columnName": "resources",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "securityLevel",
+            "columnName": "securityLevel",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "allianceStatus",
+            "columnName": "allianceStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "worldStateId",
+            "villageId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_village_states_worldStateId",
+            "unique": false,
+            "columnNames": [
+              "worldStateId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_village_states_worldStateId` ON `${TABLE_NAME}` (`worldStateId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "world_states",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "worldStateId"
+            ],
+            "referencedColumns": [
+              "worldStateId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "world_event_records",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`recordId` TEXT NOT NULL, `worldStateId` TEXT NOT NULL, `templateId` TEXT NOT NULL, `title` TEXT NOT NULL, `category` TEXT NOT NULL, `affectedVillageName` TEXT NOT NULL, `description` TEXT NOT NULL, `inGameDate` TEXT NOT NULL, `recordedAtEpochMs` INTEGER NOT NULL, PRIMARY KEY(`recordId`), FOREIGN KEY(`worldStateId`) REFERENCES `world_states`(`worldStateId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "recordId",
+            "columnName": "recordId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "worldStateId",
+            "columnName": "worldStateId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "templateId",
+            "columnName": "templateId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "affectedVillageName",
+            "columnName": "affectedVillageName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inGameDate",
+            "columnName": "inGameDate",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "recordedAtEpochMs",
+            "columnName": "recordedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "recordId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_world_event_records_worldStateId",
+            "unique": false,
+            "columnNames": [
+              "worldStateId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_world_event_records_worldStateId` ON `${TABLE_NAME}` (`worldStateId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "world_states",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "worldStateId"
+            ],
+            "referencedColumns": [
+              "worldStateId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "character_organizations",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`characterId` TEXT NOT NULL, `organizationId` TEXT NOT NULL, `joinedAtInGameDate` TEXT NOT NULL, `joinedAtEpochMs` INTEGER NOT NULL, PRIMARY KEY(`characterId`, `organizationId`), FOREIGN KEY(`characterId`) REFERENCES `characters`(`characterId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "characterId",
+            "columnName": "characterId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "organizationId",
+            "columnName": "organizationId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "joinedAtInGameDate",
+            "columnName": "joinedAtInGameDate",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "joinedAtEpochMs",
+            "columnName": "joinedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "characterId",
+            "organizationId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_character_organizations_characterId",
+            "unique": false,
+            "columnNames": [
+              "characterId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_character_organizations_characterId` ON `${TABLE_NAME}` (`characterId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "characters",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "characterId"
+            ],
+            "referencedColumns": [
+              "characterId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "save_slots",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`slotId` TEXT NOT NULL, `slotName` TEXT NOT NULL, `worldStateId` TEXT NOT NULL, `characterId` TEXT NOT NULL, `status` TEXT NOT NULL, `createdAtEpochMs` INTEGER NOT NULL, `lastSavedAtEpochMs` INTEGER NOT NULL, `schemaVersion` INTEGER NOT NULL, `deathSealed` INTEGER NOT NULL, PRIMARY KEY(`slotId`), FOREIGN KEY(`worldStateId`) REFERENCES `world_states`(`worldStateId`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`characterId`) REFERENCES `characters`(`characterId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "slotId",
+            "columnName": "slotId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "slotName",
+            "columnName": "slotName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "worldStateId",
+            "columnName": "worldStateId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "characterId",
+            "columnName": "characterId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtEpochMs",
+            "columnName": "createdAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastSavedAtEpochMs",
+            "columnName": "lastSavedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "schemaVersion",
+            "columnName": "schemaVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deathSealed",
+            "columnName": "deathSealed",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "slotId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_save_slots_worldStateId",
+            "unique": false,
+            "columnNames": [
+              "worldStateId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_save_slots_worldStateId` ON `${TABLE_NAME}` (`worldStateId`)"
+          },
+          {
+            "name": "index_save_slots_characterId",
+            "unique": true,
+            "columnNames": [
+              "characterId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_save_slots_characterId` ON `${TABLE_NAME}` (`characterId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "world_states",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "worldStateId"
+            ],
+            "referencedColumns": [
+              "worldStateId"
+            ]
+          },
+          {
+            "table": "characters",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "characterId"
+            ],
+            "referencedColumns": [
+              "characterId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "death_records",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`recordId` TEXT NOT NULL, `worldStateId` TEXT NOT NULL, `characterId` TEXT NOT NULL, `fullName` TEXT NOT NULL, `ageAtDeath` INTEGER NOT NULL, `clanName` TEXT NOT NULL, `villageName` TEXT NOT NULL, `rankAtDeath` TEXT NOT NULL, `causeOfDeath` TEXT NOT NULL, `accomplishmentsSummary` TEXT NOT NULL, `legacyNote` TEXT NOT NULL, `inGameDateOfDeath` TEXT NOT NULL, `recordedAtEpochMs` INTEGER NOT NULL, PRIMARY KEY(`recordId`))",
+        "fields": [
+          {
+            "fieldPath": "recordId",
+            "columnName": "recordId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "worldStateId",
+            "columnName": "worldStateId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "characterId",
+            "columnName": "characterId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fullName",
+            "columnName": "fullName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ageAtDeath",
+            "columnName": "ageAtDeath",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "clanName",
+            "columnName": "clanName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "villageName",
+            "columnName": "villageName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rankAtDeath",
+            "columnName": "rankAtDeath",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "causeOfDeath",
+            "columnName": "causeOfDeath",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "accomplishmentsSummary",
+            "columnName": "accomplishmentsSummary",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "legacyNote",
+            "columnName": "legacyNote",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inGameDateOfDeath",
+            "columnName": "inGameDateOfDeath",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "recordedAtEpochMs",
+            "columnName": "recordedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "recordId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_death_records_characterId",
+            "unique": true,
+            "columnNames": [
+              "characterId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_death_records_characterId` ON `${TABLE_NAME}` (`characterId`)"
+          },
+          {
+            "name": "index_death_records_worldStateId",
+            "unique": false,
+            "columnNames": [
+              "worldStateId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_death_records_worldStateId` ON `${TABLE_NAME}` (`worldStateId`)"
+          }
+        ],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "journal_entries",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`entryId` TEXT NOT NULL, `worldStateId` TEXT NOT NULL, `characterId` TEXT NOT NULL, `category` TEXT NOT NULL, `title` TEXT NOT NULL, `body` TEXT NOT NULL, `inGameDate` TEXT NOT NULL, `createdAtEpochMs` INTEGER NOT NULL, PRIMARY KEY(`entryId`), FOREIGN KEY(`characterId`) REFERENCES `characters`(`characterId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "entryId",
+            "columnName": "entryId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "worldStateId",
+            "columnName": "worldStateId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "characterId",
+            "columnName": "characterId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "body",
+            "columnName": "body",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inGameDate",
+            "columnName": "inGameDate",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtEpochMs",
+            "columnName": "createdAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "entryId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_journal_entries_characterId",
+            "unique": false,
+            "columnNames": [
+              "characterId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_journal_entries_characterId` ON `${TABLE_NAME}` (`characterId`)"
+          },
+          {
+            "name": "index_journal_entries_worldStateId",
+            "unique": false,
+            "columnNames": [
+              "worldStateId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_journal_entries_worldStateId` ON `${TABLE_NAME}` (`worldStateId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "characters",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "characterId"
+            ],
+            "referencedColumns": [
+              "characterId"
+            ]
+          }
+        ]
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '9c8f494a6fc00faff89f00bdb147c49c')"
+    ]
+  }
+}

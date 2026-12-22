@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "organizations": [
+    {
+      "id": "org_anbu",
+      "name": "ANBU Black Ops",
+      "category": "Covert Village Division",
+      "requiresRogue": false,
+      "minRank": "CHUNIN",
+      "minLevel": 10,
+      "minReputation": 15,
+      "requiredStatName": "speed",
+      "requiredStatValue": 18,
+      "perkSummary": "Direct covert authority under the Kage; heightened infiltration and assassination standing.",
+      "consequences": "Strict secrecy oath; enemies of your village mark you as a priority target.",
+      "description": "Masked elite operatives answering solely to the Kage for high-risk covert operations."
+    },
+    {
+      "id": "org_medical_division",
+      "name": "Village Medical Division",
+      "category": "Support & Triage Corps",
+      "requiresRogue": false,
+      "minRank": "GENIN",
+      "minLevel": 3,
+      "minReputation": 0,
+      "requiredStatName": "medicalNinjutsu",
+      "requiredStatValue": 10,
+      "perkSummary": "Priority hospital access and field-medic prestige across allied nations.",
+      "consequences": "Bound by the Four Rules of Medical Ninja—must prioritize squad survival.",
+      "description": "Trained combat medics and hospital researchers preserving shinobi lives in war and peace."
+    },
+    {
+      "id": "org_intelligence_division",
+      "name": "Village Intelligence Division",
+      "category": "Espionage & Cipher Corps",
+      "requiresRogue": false,
+      "minRank": "GENIN",
+      "minLevel": 4,
+      "minReputation": 5,
+      "requiredStatName": "intelligence",
+      "requiredStatValue": 14,
+      "perkSummary": "Early border dispatches, cipher analysis authority, and counter-espionage backing.",
+      "consequences": "Foreign spy networks actively track your movements.",
+      "description": "Analysts, sensors, and interrogators safeguarding village secrets."
+    },
+    {
+      "id": "org_hunter_nin",
+      "name": "Hunter-nin Tracking Corps",
+      "category": "Missing-Nin Pursuit Unit",
+      "requiresRogue": false,
+      "minRank": "GENIN",
+      "minLevel": 6,
+      "minReputation": 10,
+      "requiredStatName": "perception",
+      "requiredStatValue": 16,
+      "perkSummary": "Authorized to hunt Bingo Book targets and recover stolen bloodline secrets.",
+      "consequences": "Rogue syndicates treat Hunter-nin as kill-on-sight adversaries.",
+      "description": "Relentless trackers tasked with neutralizing rogue ninja and erasing sensitive remains."
+    },
+    {
+      "id": "org_akatsuki",
+      "name": "Akatsuki (S-Rank Rogue Circle)",
+      "category": "Criminal S-Rank Organization",
+      "requiresRogue": true,
+      "minRank": "ACADEMY_STUDENT",
+      "minLevel": 15,
+      "minReputation": -100,
+      "requiredStatName": "ninjutsu",
+      "requiredStatValue": 26,
+      "perkSummary": "Access to S-rank black-market intelligence and feared notoriety across all Five Great Nations.",
+      "consequences": "Immediate maximum Bingo Book bounty surge (+1500 Ryō) and relentless Great Village pursuit.",
+      "description": "A shadowed cabal of elite missing-nin pursuing world-altering power from the margins."
+    },
+    {
+      "id": "org_ash_vow",
+      "name": "Ash-Vow Syndicate",
+      "category": "Original Rogue Faction",
+      "requiresRogue": true,
+      "minRank": "ACADEMY_STUDENT",
+      "minLevel": 5,
+      "minReputation": -100,
+      "requiredStatName": "dexterity",
+      "requiredStatValue": 13,
+      "perkSummary": "Access to covert border smuggling routes and Whispering Cavern safe houses.",
+      "consequences": "Increases Wanted Level and draws Land of Iron & Konoha scrutiny.",
+      "description": "An original alternate-timeline mercenary syndicate profiting from forged treaties and border instability."
+    }
+  ]
+}
