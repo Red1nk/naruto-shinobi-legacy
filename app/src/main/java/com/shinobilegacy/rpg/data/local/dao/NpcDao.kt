@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Upsert
 import com.shinobilegacy.rpg.data.local.entity.NpcMemoryEntity
 import com.shinobilegacy.rpg.data.local.entity.NpcStateEntity
 import kotlinx.coroutines.flow.Flow
@@ -22,7 +23,7 @@ interface NpcDao {
     @Query("SELECT * FROM npc_states WHERE worldStateId = :worldStateId AND npcId = :npcId LIMIT 1")
     fun observeState(worldStateId: String, npcId: String): Flow<NpcStateEntity?>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertState(state: NpcStateEntity)
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)

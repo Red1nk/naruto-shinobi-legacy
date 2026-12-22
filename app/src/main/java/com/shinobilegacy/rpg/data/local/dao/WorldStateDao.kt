@@ -1,10 +1,9 @@
 package com.shinobilegacy.rpg.data.local.dao
 
 import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import androidx.room.Upsert
 import com.shinobilegacy.rpg.data.local.entity.WorldStateEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -19,7 +18,7 @@ interface WorldStateDao {
     @Query("SELECT * FROM world_states ORDER BY createdAtEpochMs DESC")
     fun observeAll(): Flow<List<WorldStateEntity>>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsert(worldState: WorldStateEntity)
 
     @Update

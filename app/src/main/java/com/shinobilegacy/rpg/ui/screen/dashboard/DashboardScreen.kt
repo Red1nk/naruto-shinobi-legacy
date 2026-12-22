@@ -58,6 +58,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.shinobilegacy.rpg.domain.model.ActiveSessionState
+import com.shinobilegacy.rpg.domain.model.NinjaRank
 import com.shinobilegacy.rpg.domain.repository.SaveRepository
 import com.shinobilegacy.rpg.ui.theme.ChakraBlue
 import com.shinobilegacy.rpg.ui.theme.CrimsonSeal
@@ -91,6 +92,8 @@ fun DashboardScreen(
     )
     val session by vm.session.collectAsState()
     val journal by vm.journalEntries.collectAsState()
+    val progression by vm.progression.collectAsState()
+    val completedMissionIds by vm.completedMissionIds.collectAsState()
     val feedback by vm.feedback.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
     var showNoteDialog by remember { mutableStateOf(false) }
@@ -141,6 +144,18 @@ fun DashboardScreen(
         ) {
             item {
                 CharacterStatusCard(session = current)
+            }
+
+            item {
+                StoryGuideCard(
+                    session = current,
+                    affinityDiscovered = progression?.affinityDiscovered ?: false,
+                    completedMissionIds = completedMissionIds,
+                    onOpenMissions = onOpenMissions,
+                    onOpenTraining = onOpenTraining,
+                    onOpenStats = onOpenStats,
+                    onOpenWorldMap = onOpenWorldMap
+                )
             }
 
             item {
@@ -426,6 +441,102 @@ private fun CharacterStatusCard(session: ActiveSessionState) {
         }
     }
 }
+
+@Composable
+private fun StoryGuideCard(
+    session: ActiveSessionState,
+    affinityDiscovered: Boolean,
+    completedMissionIds: Set<String>,
+    onOpenMissions: () -> Unit,
+    onOpenTraining: () -> Unit,
+    onOpenStats: () -> Unit,
+    onOpenWorldMap: () -> Unit
+) {
+    val ch1Done = "story_accord_ch1" in completedMissionIds
+    val ch2Done = "story_accord_ch2" in completedMissionIds
+    val ch3Done = "story_accord_ch3" in completedMissionIds
+
+    val (stepTitle, guidance, ctaLabel, ctaAction) = when {
+        !ch1Done -> QuadGuide(
+            "Story Guide — Begin Chapter 1",
+            "Start the alternate-timeline storyline by opening Missions and selecting '[Story Ch.1] Whispers at Kannabi Crossing', or train at the Training Grounds first to boost your stats.",
+            "Start Story Chapter 1",
+            onOpenMissions
+        )
+        session.level < 2 -> QuadGuide(
+            "Next Step — Academy Training",
+            "Visit the Training Grounds to build your attributes, reach Level 2, and unlock your Elemental Chakra Affinity Test.",
+            "Go to Training Grounds",
+            onOpenTraining
+        )
+        !affinityDiscovered -> QuadGuide(
+            "Next Step — Discover Your Chakra Nature",
+            "You're ready for Chakra Induction Paper! Open Stats & Rank to reveal your primary elemental affinity (Fire, Wind, Lightning, Earth, or Water).",
+            "Take Affinity Test",
+            onOpenStats
+        )
+        session.rank == NinjaRank.ACADEMY_STUDENT && !session.isRogue -> QuadGuide(
+            "Next Step — Graduate to Genin",
+            "Train to Level 3+ (5 training sessions, Ninjutsu 14+, Chakra Control 14+, Taijutsu 12+), then open Stats & Rank to take the Academy Graduation Exam.",
+            "Check Graduation Exam",
+            onOpenStats
+        )
+        !ch2Done -> QuadGuide(
+            "Story Guide — Chapter 2: Missing Envoy",
+            "Reach Level 5+ as a Genin and open Missions to launch '[Story Ch.2] The Missing Envoy of Iron' in the Land of Iron.",
+            "Open Mission Board",
+            onOpenMissions
+        )
+        !ch3Done -> QuadGuide(
+            "Story Guide — Chapter 3: Ultimatum at the Valley",
+            "Reach Level 8+ and open Missions to confront Kurogami in '[Story Ch.3] Ultimatum at the Valley' and decide the fate of the Shattered Accord.",
+            "Open Mission Board",
+            onOpenMissions
+        )
+        else -> QuadGuide(
+            "Open Shinobi Legacy — Chart Your Own Path",
+            "The Shattered Accord arc is complete! Pursue Chunin/Jonin/Kage promotions, join ANBU or Akatsuki, explore secret ruins on the World Map, or start a family legacy.",
+            "Explore World Map",
+            onOpenWorldMap
+        )
+    }
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(14.dp),
+        colors = CardDefaults.cardColors(containerColor = ScrollSlate),
+        border = BorderStroke(1.5.dp, KonohaGold)
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Text(
+                text = stepTitle,
+                style = MaterialTheme.typography.titleMedium,
+                color = KonohaGold,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                text = guidance,
+                style = MaterialTheme.typography.bodyMedium
+            )
+            Button(
+                onClick = ctaAction,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(ctaLabel)
+            }
+        }
+    }
+}
+
+private data class QuadGuide(
+    val title: String,
+    val body: String,
+    val buttonLabel: String,
+    val action: () -> Unit
+)
 
 @Composable
 private fun WorldContextCard(session: ActiveSessionState) {

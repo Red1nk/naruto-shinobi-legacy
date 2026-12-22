@@ -1,10 +1,9 @@
 package com.shinobilegacy.rpg.data.local.dao
 
 import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import androidx.room.Upsert
 import com.shinobilegacy.rpg.data.local.entity.CharacterEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -19,7 +18,7 @@ interface CharacterDao {
     @Query("SELECT * FROM characters")
     fun observeAll(): Flow<List<CharacterEntity>>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsert(character: CharacterEntity)
 
     @Update

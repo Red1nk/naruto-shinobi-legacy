@@ -84,7 +84,9 @@ fun MissionBoardScreen(
             TopAppBar(
                 title = { Text(activeMission?.title ?: "Mission Board & Story") },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = {
+                        if (activeMission != null) vm.dismissBriefing() else onBack()
+                    }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
                 }
@@ -198,6 +200,13 @@ fun MissionBoardScreen(
         val sandboxMissions = remember(s.worldSeed, s.calendar, s.rank, s.isRogue, s.currentLocation) {
             vm.generateSandboxContracts(s)
         }
+        val sortedAuthored = remember(vm.authoredMissions) {
+            vm.authoredMissions.sortedWith(
+                compareByDescending<MissionDefinition> { it.category == MissionCategory.MAIN_STORY }
+                    .thenBy { it.storyChapter }
+                    .thenBy { it.minLevel }
+            )
+        }
 
         Column(
             modifier = Modifier
@@ -258,7 +267,7 @@ fun MissionBoardScreen(
                                 modifier = Modifier.padding(top = 8.dp)
                             )
                         }
-                        items(vm.authoredMissions, key = { it.id }) { mission ->
+                        items(sortedAuthored, key = { it.id }) { mission ->
                             val err = vm.eligibilityError(mission, s, records)
                             MissionBoardCard(
                                 mission = mission,

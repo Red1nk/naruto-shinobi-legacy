@@ -103,6 +103,10 @@ class MissionBoardViewModel(
         _activeMission.value = mission
     }
 
+    fun dismissBriefing() {
+        _activeMission.value = null
+    }
+
     fun chooseApproach(choice: MissionDecisionChoice) {
         val mission = _activeMission.value ?: return
         viewModelScope.launch {

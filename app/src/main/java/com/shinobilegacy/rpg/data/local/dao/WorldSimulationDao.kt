@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Upsert
 import com.shinobilegacy.rpg.data.local.entity.CharacterOrganizationEntity
 import com.shinobilegacy.rpg.data.local.entity.VillageStateEntity
 import com.shinobilegacy.rpg.data.local.entity.WorldEventRecordEntity
@@ -17,10 +18,10 @@ interface WorldSimulationDao {
     @Query("SELECT * FROM village_states WHERE worldStateId = :worldStateId")
     suspend fun getVillages(worldStateId: String): List<VillageStateEntity>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertVillages(villages: List<VillageStateEntity>)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertVillage(village: VillageStateEntity)
 
     @Query("SELECT * FROM world_event_records WHERE worldStateId = :worldStateId ORDER BY recordedAtEpochMs DESC")

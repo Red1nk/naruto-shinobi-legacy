@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Upsert
 import com.shinobilegacy.rpg.data.local.entity.InventoryItemEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -18,7 +19,7 @@ interface InventoryDao {
     @Query("SELECT * FROM inventory_items WHERE characterId = :characterId AND itemId = :itemId LIMIT 1")
     suspend fun getItem(characterId: String, itemId: String): InventoryItemEntity?
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsert(item: InventoryItemEntity)
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)

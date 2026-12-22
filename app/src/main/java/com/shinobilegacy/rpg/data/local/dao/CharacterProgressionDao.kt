@@ -1,10 +1,9 @@
 package com.shinobilegacy.rpg.data.local.dao
 
 import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import androidx.room.Upsert
 import com.shinobilegacy.rpg.data.local.entity.CharacterProgressionEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -16,7 +15,7 @@ interface CharacterProgressionDao {
     @Query("SELECT * FROM character_progression WHERE characterId = :characterId LIMIT 1")
     fun observeByCharacterId(characterId: String): Flow<CharacterProgressionEntity?>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsert(progression: CharacterProgressionEntity)
 
     @Update

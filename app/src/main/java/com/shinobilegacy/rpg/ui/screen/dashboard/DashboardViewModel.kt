@@ -3,8 +3,11 @@ package com.shinobilegacy.rpg.ui.screen.dashboard
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.shinobilegacy.rpg.data.local.entity.CharacterProgressionEntity
 import com.shinobilegacy.rpg.data.local.entity.JournalEntryEntity
+import com.shinobilegacy.rpg.data.local.entity.MissionRecordEntity
 import com.shinobilegacy.rpg.domain.model.ActiveSessionState
+import com.shinobilegacy.rpg.domain.model.MissionStatus
 import com.shinobilegacy.rpg.domain.repository.OperationResult
 import com.shinobilegacy.rpg.domain.repository.SaveRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -39,6 +42,31 @@ class DashboardViewModel(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue = emptyList()
+        )
+
+    val progression: StateFlow<CharacterProgressionEntity?> = session
+        .flatMapLatest { state ->
+            if (state == null) flowOf(null)
+            else saveRepository.observeProgression(state.characterId)
+        }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = null
+        )
+
+    val completedMissionIds: StateFlow<Set<String>> = session
+        .flatMapLatest { state ->
+            if (state == null) flowOf(emptyList<MissionRecordEntity>())
+            else saveRepository.observeMissionRecords(state.characterId)
+        }
+        .flatMapLatest { records ->
+            flowOf(records.filter { it.status == MissionStatus.COMPLETED }.map { it.missionId }.toSet())
+        }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptySet()
         )
 
     private val _feedback = MutableStateFlow<String?>(null)

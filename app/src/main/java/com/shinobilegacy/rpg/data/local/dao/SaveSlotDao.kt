@@ -1,10 +1,9 @@
 package com.shinobilegacy.rpg.data.local.dao
 
 import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import androidx.room.Upsert
 import com.shinobilegacy.rpg.data.local.entity.SaveSlotEntity
 import com.shinobilegacy.rpg.domain.model.SaveSlotStatus
 import kotlinx.coroutines.flow.Flow
@@ -23,7 +22,7 @@ interface SaveSlotDao {
     @Query("SELECT * FROM save_slots WHERE slotId = :slotId LIMIT 1")
     fun observeById(slotId: String): Flow<SaveSlotEntity?>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsert(slot: SaveSlotEntity)
 
     @Update
