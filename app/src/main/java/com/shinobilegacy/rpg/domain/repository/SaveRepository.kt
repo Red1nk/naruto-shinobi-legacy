@@ -495,6 +495,11 @@ class SaveRepository(
                 "You have a Serious Injury (${progression.recoveryDaysRemaining} recovery day(s) remaining). Rest or Meditate before resuming physical training."
             )
         }
+        if (progression.fatigue >= ProgressionEngine.MAX_TRAINING_FATIGUE && trainingType != TrainingType.MEDITATION) {
+            return@withContext OperationResult.Failure(
+                "Too exhausted to train (${progression.fatigue}% Fatigue, max ${ProgressionEngine.MAX_TRAINING_FATIGUE}%). Rest or Meditate to recover."
+            )
+        }
         val activeMentor = findMentorById(progression.activeMentorId)
         if (trainingType.requiresMentor && activeMentor == null) {
             return@withContext OperationResult.Failure(
@@ -569,21 +574,25 @@ class SaveRepository(
         val progression = progressionDao.getByCharacterId(slot.characterId)
             ?: CharacterProgressionEntity(characterId = slot.characterId)
 
+        val lodgingCost = ProgressionEngine.DAILY_REST_COST_RYO * days
+        val paidFullRest = character.ryo >= lodgingCost
         val (updatedWorld, yearsPassed) = ProgressionEngine.advanceCalendar(world, days)
         val remainingRecovery = (progression.recoveryDaysRemaining - days).coerceAtLeast(0)
         val clearedInjury = progression.injurySeverity != InjurySeverity.NONE && remainingRecovery == 0
+        val fatigueCleared = if (paidFullRest) 35 * days else 18 * days
         val updatedProg = progression.copy(
-            fatigue = (progression.fatigue - (38 * days)).coerceAtLeast(0),
+            fatigue = (progression.fatigue - fatigueCleared).coerceAtLeast(0),
             recoveryDaysRemaining = remainingRecovery,
             injurySeverity = if (remainingRecovery == 0) InjurySeverity.NONE else progression.injurySeverity,
             consecutiveSameTrainingCount = 0
         )
         val updatedChar = character.copy(
             ageYears = character.ageYears + yearsPassed,
-            currentHealth = (character.currentHealth + 35 * days).coerceAtMost(character.maxHealth),
-            currentChakra = character.maxChakra,
-            currentStamina = character.maxStamina,
-            currentActivity = "Rested and recovered"
+            ryo = if (paidFullRest) (character.ryo - lodgingCost).coerceAtLeast(0L) else character.ryo,
+            currentHealth = (character.currentHealth + (if (paidFullRest) 30 else 15) * days).coerceAtMost(character.maxHealth),
+            currentChakra = if (paidFullRest) character.maxChakra else (character.currentChakra + (character.maxChakra * 0.5).toInt()).coerceAtMost(character.maxChakra),
+            currentStamina = if (paidFullRest) character.maxStamina else (character.currentStamina + (character.maxStamina * 0.5).toInt()).coerceAtMost(character.maxStamina),
+            currentActivity = if (paidFullRest) "Rested and recovered" else "Camped in basic barracks"
         )
         val now = System.currentTimeMillis()
         database.withTransaction {
@@ -593,7 +602,11 @@ class SaveRepository(
             saveSlotDao.touchLastSaved(slotId, now)
         }
         val msg = buildString {
-            append("Rested for $days day${if (days > 1) "s" else ""}. Fatigue dropped to ${updatedProg.fatigue}% and vitals recovered.")
+            if (paidFullRest) {
+                append("Rested for $days day${if (days > 1) "s" else ""} (-$lodgingCost Ryō for meals & lodging). Fatigue dropped to ${updatedProg.fatigue}% and vitals fully recovered.")
+            } else {
+                append("Low on Ryō — camped in basic barracks for $days day${if (days > 1) "s" else ""} (free). Partial recovery: Fatigue ${updatedProg.fatigue}%.")
+            }
             if (clearedInjury) append(" Your injury has fully healed!")
             else if (remainingRecovery > 0) append(" $remainingRecovery recovery day(s) remaining.")
         }

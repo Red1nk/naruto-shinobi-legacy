@@ -392,6 +392,32 @@
       "startingRyoBonus": 25
     },
     {
+      "id": "ikari",
+      "name": "Ikari Clan",
+      "defaultSurname": "Ikari",
+      "nativeVillageId": "konohagakure",
+      "isEstablished": true,
+      "bloodlineId": null,
+      "history": "An unyielding Konoha frontline lineage forged in the border wars, famed for standing unbroken at the vanguard while wreathed in blazing Fire Release chakra.",
+      "culture": "Steadfast, protective, and indomitable—the Ikari measure honor by the comrades who survive behind their shield.",
+      "familyTraditions": "Endurance tempering beneath blazing braziers, stance-anchoring drills against rushing currents, and maintaining flame-hardened vanguard gear.",
+      "startingAdvantages": "Ironclad physical constitution and natural Fire Release aptitude (+10 Health, +5 Stamina).",
+      "specialAbilities": "Vanguard Flame-Tempering Hiden (combines fortified defensive stances with searing close-range Fire Release arts).",
+      "clanTechniques": [
+        "Fire Style: Cinder Bulwark (C-Rank, unlockable via clan training)",
+        "Fire Style: Furnace Breaker (B-Rank, requires Endurance & Fire Release mastery)",
+        "Fire Style: Unbroken Pyre Bastion (A-Rank, requires senior Ikari instruction)"
+      ],
+      "uniqueProgressionPaths": "Frontline Vanguard Commander, Siege Guardian, Flame-Tempered Protector, or Village Shield.",
+      "potentialMentors": ["Ikari Tetsuo (Vanguard Jonin)", "Senior Fire-Style Jonin"],
+      "clanRelationships": "Deep respect from the Akimichi and Sarutobi clans; formidable rivals to Hidden Stone's earth-wall units.",
+      "specialStoryOpportunities": "Holding narrow mountain passes against overwhelming odds and mastering the ancient Furnace Stance.",
+      "healthBonus": 10,
+      "chakraBonus": 0,
+      "staminaBonus": 5,
+      "startingRyoBonus": 25
+    },
+    {
       "id": "clanless",
       "name": "Clanless (Independent)",
       "defaultSurname": "",

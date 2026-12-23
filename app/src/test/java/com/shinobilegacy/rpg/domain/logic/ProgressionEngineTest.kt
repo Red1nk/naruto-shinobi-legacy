@@ -128,4 +128,28 @@ class ProgressionEngineTest {
         val readyGate = ProgressionEngine.evaluateRankRoadmap(readyChar, readyProg).first()
         assertTrue(readyGate.isEligibleNow)
     }
+
+    @Test
+    fun trainingStatCaps_andIkariClanTraining_enforceBalancedProgression() {
+        val academyIkari = sampleCharacter(level = 2).copy(
+            clanId = "ikari",
+            clanName = "Ikari Clan",
+            rank = NinjaRank.ACADEMY_STUDENT
+        )
+        assertEquals(18, ProgressionEngine.trainingStatCapFor(NinjaRank.ACADEMY_STUDENT, hasMatchingMentor = false))
+        assertEquals(22, ProgressionEngine.trainingStatCapFor(NinjaRank.ACADEMY_STUDENT, hasMatchingMentor = true))
+        assertEquals(30, ProgressionEngine.trainingStatCapFor(NinjaRank.GENIN, hasMatchingMentor = false))
+
+        // At Academy cap (18), solo clan training should NOT push endurance above 18
+        val cappedProg = CharacterProgressionEntity(characterId = academyIkari.characterId, endurance = 18, ninjutsu = 18)
+        val (_, afterCapped, _) = ProgressionEngine.executeTraining(academyIkari, cappedProg, TrainingType.CLAN, null, Random(42))
+        assertEquals(18, afterCapped.endurance)
+        assertEquals(18, afterCapped.ninjutsu)
+
+        // Below cap, Ikari clan training builds Endurance, Ninjutsu, and Max HP
+        val freshProg = CharacterProgressionEntity(characterId = academyIkari.characterId, endurance = 10, ninjutsu = 10)
+        val (afterChar, afterFresh, _) = ProgressionEngine.executeTraining(academyIkari, freshProg, TrainingType.CLAN, null, Random(42))
+        assertTrue(afterFresh.endurance > freshProg.endurance)
+        assertTrue(afterChar.maxHealth > academyIkari.maxHealth)
+    }
 }

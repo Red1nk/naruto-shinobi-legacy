@@ -18,15 +18,68 @@ import kotlin.random.Random
 object ProgressionEngine {
     const val MAX_LEVEL = 100
     const val ATTRIBUTE_POINTS_PER_LEVEL = 2
+    const val MAX_TRAINING_FATIGUE = 85
+    const val DAILY_REST_COST_RYO = 10L
 
     /**
      * Gradual RPG level curve from Level 1 to 100.
-     * Level 1 -> 2: 120 XP, Level 10 -> 11: 930 XP, Level 50 -> 51: 14,550 XP.
+     * Level 1 -> 2: 195 XP, Level 2 -> 3: 270 XP, Level 10 -> 11: 1,590 XP, Level 50 -> 51: 27,390 XP.
      */
     fun xpRequiredForNextLevel(currentLevel: Int): Long {
         if (currentLevel >= MAX_LEVEL) return Long.MAX_VALUE
         val lvl = currentLevel.coerceAtLeast(1).toLong()
-        return 100L + (lvl * 25L) + (lvl * lvl * 5L)
+        return 140L + (lvl * 45L) + (lvl * lvl * 10L)
+    }
+
+    /**
+     * Soft ceiling for solo/mentor training drills by Ninja Rank.
+     * Level-up attribute points can always exceed this cap, encouraging real missions & rank exams.
+     */
+    fun trainingStatCapFor(rank: NinjaRank, hasMatchingMentor: Boolean): Int {
+        val baseCap = when (rank) {
+            NinjaRank.ACADEMY_STUDENT -> 18
+            NinjaRank.GENIN -> 30
+            NinjaRank.CHUNIN -> 48
+            NinjaRank.SPECIAL_JONIN -> 60
+            NinjaRank.JONIN -> 72
+            NinjaRank.ANBU -> 76
+            NinjaRank.ELITE_JONIN -> 88
+            NinjaRank.KAGE -> 100
+        }
+        val mentorBonus = if (hasMatchingMentor) {
+            if (rank == NinjaRank.ACADEMY_STUDENT) 4 else 8
+        } else {
+            0
+        }
+        return (baseCap + mentorBonus).coerceAtMost(100)
+    }
+
+    private fun rollTrainingGain(
+        currentStat: Int,
+        cap: Int,
+        isMajor: Boolean,
+        totalMult: Float,
+        random: Random
+    ): Int {
+        if (currentStat >= cap) return 0
+        val gain = when {
+            currentStat < 18 -> {
+                if (isMajor) {
+                    if (totalMult >= 1.15f && currentStat + 2 <= cap) 2 else 1
+                } else {
+                    if (totalMult >= 0.70f || random.nextFloat() < 0.65f) 1 else 0
+                }
+            }
+            currentStat < 35 -> {
+                val chance = if (isMajor) (0.85f * totalMult).coerceIn(0.35f, 1.0f) else (0.45f * totalMult).coerceIn(0.15f, 0.85f)
+                if (random.nextFloat() < chance) 1 else 0
+            }
+            else -> {
+                val chance = if (isMajor) (0.55f * totalMult).coerceIn(0.20f, 0.90f) else (0.25f * totalMult).coerceIn(0.10f, 0.60f)
+                if (random.nextFloat() < chance) 1 else 0
+            }
+        }
+        return gain.coerceAtMost((cap - currentStat).coerceAtLeast(0))
     }
 
     fun calculateDerivedMaxHealth(baseHealth: Int, endurance: Int, level: Int): Int {
@@ -50,7 +103,7 @@ object ProgressionEngine {
      */
     fun determinePrimaryElement(clanId: String, seedHash: Long): ChakraElement {
         val preferred = when (clanId) {
-            "uchiha", "sarutobi" -> ChakraElement.FIRE
+            "uchiha", "sarutobi", "ikari" -> ChakraElement.FIRE
             "sabaku" -> ChakraElement.WIND
             "yotsuki", "hatake" -> ChakraElement.LIGHTNING
             "kamizuru" -> ChakraElement.EARTH
@@ -202,94 +255,191 @@ object ProgressionEngine {
         val intelligenceMult = 1.0f + ((progression.intelligence - 10).coerceAtLeast(0) * 0.01f).coerceAtMost(0.25f)
         val totalMult = drMult * fatiguePenalty * mentorMult * intelligenceMult
 
-        val xpGained = (trainingType.baseXp * totalMult).roundToInt().coerceAtLeast(10).toLong()
-        val gainMajor = (2 * totalMult).roundToInt().coerceAtLeast(1)
-        val gainMinor = (1 * totalMult).roundToInt().coerceAtLeast(1)
+        val xpGained = (trainingType.baseXp * 0.60f * totalMult).roundToInt().coerceAtLeast(8).toLong()
+        val statCap = trainingStatCapFor(character.rank, mentorMatches)
+
+        fun gainMaj(cur: Int): Int = rollTrainingGain(cur, statCap, isMajor = true, totalMult = totalMult, random = random)
+        fun gainMin(cur: Int): Int = rollTrainingGain(cur, statCap, isMajor = false, totalMult = totalMult, random = random)
 
         var p = progression
         var c = character
         val gains = mutableListOf<String>()
 
+        fun recordGain(label: String, delta: Int) {
+            if (delta > 0) gains += "$label +$delta"
+        }
+
         when (trainingType) {
             TrainingType.PHYSICAL -> {
-                p = p.copy(strength = p.strength + gainMinor, endurance = p.endurance + gainMinor)
-                c = c.copy(maxHealth = c.maxHealth + 4, maxStamina = c.maxStamina + 4)
-                gains += "Strength +$gainMinor, Endurance +$gainMinor, Max HP/Stamina +4"
+                val dStr = gainMin(p.strength)
+                val dEnd = gainMaj(p.endurance)
+                p = p.copy(strength = p.strength + dStr, endurance = p.endurance + dEnd)
+                if (dEnd > 0 || dStr > 0) {
+                    c = c.copy(maxHealth = c.maxHealth + 2, maxStamina = c.maxStamina + 2)
+                    recordGain("Strength", dStr)
+                    recordGain("Endurance", dEnd)
+                    gains += "Max HP/Stamina +2"
+                }
             }
             TrainingType.CHAKRA_CONTROL -> {
-                p = p.copy(chakraControl = p.chakraControl + gainMajor)
-                c = c.copy(maxChakra = c.maxChakra + 4)
-                gains += "Chakra Control +$gainMajor, Max Chakra +4"
+                val dCc = gainMaj(p.chakraControl)
+                p = p.copy(chakraControl = p.chakraControl + dCc)
+                if (dCc > 0) {
+                    c = c.copy(maxChakra = c.maxChakra + 2)
+                    recordGain("Chakra Control", dCc)
+                    gains += "Max Chakra +2"
+                }
             }
             TrainingType.NINJUTSU -> {
-                p = p.copy(ninjutsu = p.ninjutsu + gainMajor, chakraControl = p.chakraControl + gainMinor)
-                gains += "Ninjutsu +$gainMajor, Chakra Control +$gainMinor"
+                val dNin = gainMaj(p.ninjutsu)
+                val dCc = gainMin(p.chakraControl)
+                p = p.copy(ninjutsu = p.ninjutsu + dNin, chakraControl = p.chakraControl + dCc)
+                recordGain("Ninjutsu", dNin)
+                recordGain("Chakra Control", dCc)
             }
             TrainingType.GENJUTSU -> {
-                p = p.copy(genjutsu = p.genjutsu + gainMajor, intelligence = p.intelligence + gainMinor, perception = p.perception + gainMinor)
-                gains += "Genjutsu +$gainMajor, Intelligence +$gainMinor, Perception +$gainMinor"
+                val dGen = gainMaj(p.genjutsu)
+                val dInt = gainMin(p.intelligence)
+                val dPer = gainMin(p.perception)
+                p = p.copy(genjutsu = p.genjutsu + dGen, intelligence = p.intelligence + dInt, perception = p.perception + dPer)
+                recordGain("Genjutsu", dGen)
+                recordGain("Intelligence", dInt)
+                recordGain("Perception", dPer)
             }
             TrainingType.TAIJUTSU -> {
-                p = p.copy(taijutsu = p.taijutsu + gainMajor, speed = p.speed + gainMinor, strength = p.strength + gainMinor)
-                gains += "Taijutsu +$gainMajor, Speed +$gainMinor, Strength +$gainMinor"
+                val dTai = gainMaj(p.taijutsu)
+                val dSpd = gainMin(p.speed)
+                val dStr = gainMin(p.strength)
+                p = p.copy(taijutsu = p.taijutsu + dTai, speed = p.speed + dSpd, strength = p.strength + dStr)
+                recordGain("Taijutsu", dTai)
+                recordGain("Speed", dSpd)
+                recordGain("Strength", dStr)
             }
             TrainingType.WEAPON -> {
-                p = p.copy(kenjutsu = p.kenjutsu + gainMinor, shurikenjutsu = p.shurikenjutsu + gainMajor, dexterity = p.dexterity + gainMinor)
-                gains += "Shurikenjutsu +$gainMajor, Kenjutsu +$gainMinor, Dexterity +$gainMinor"
+                val dShur = gainMaj(p.shurikenjutsu)
+                val dKen = gainMin(p.kenjutsu)
+                val dDex = gainMin(p.dexterity)
+                p = p.copy(kenjutsu = p.kenjutsu + dKen, shurikenjutsu = p.shurikenjutsu + dShur, dexterity = p.dexterity + dDex)
+                recordGain("Shurikenjutsu", dShur)
+                recordGain("Kenjutsu", dKen)
+                recordGain("Dexterity", dDex)
             }
             TrainingType.MEDITATION -> {
-                p = p.copy(chakraControl = p.chakraControl + gainMinor, sensory = p.sensory + gainMinor)
+                val dCc = gainMin(p.chakraControl)
+                val dSen = gainMin(p.sensory)
+                p = p.copy(chakraControl = p.chakraControl + dCc, sensory = p.sensory + dSen)
                 c = c.copy(currentChakra = (c.currentChakra + 30).coerceAtMost(c.maxChakra))
-                gains += "Chakra Control +$gainMinor, Sensory +$gainMinor, Chakra Restored"
+                recordGain("Chakra Control", dCc)
+                recordGain("Sensory", dSen)
+                gains += "Chakra Restored"
             }
             TrainingType.SPARRING -> {
-                p = p.copy(taijutsu = p.taijutsu + gainMajor, speed = p.speed + gainMinor, perception = p.perception + gainMinor)
-                gains += "Taijutsu +$gainMajor, Speed +$gainMinor, Perception +$gainMinor"
+                val dTai = gainMaj(p.taijutsu)
+                val dSpd = gainMin(p.speed)
+                val dPer = gainMin(p.perception)
+                p = p.copy(taijutsu = p.taijutsu + dTai, speed = p.speed + dSpd, perception = p.perception + dPer)
+                recordGain("Taijutsu", dTai)
+                recordGain("Speed", dSpd)
+                recordGain("Perception", dPer)
             }
             TrainingType.CLAN -> {
                 when (character.clanId) {
                     "uchiha" -> {
-                        p = p.copy(ninjutsu = p.ninjutsu + gainMajor, shurikenjutsu = p.shurikenjutsu + gainMajor)
-                        gains += "Ninjutsu +$gainMajor, Shurikenjutsu +$gainMajor"
+                        val dNin = gainMaj(p.ninjutsu)
+                        val dShur = gainMin(p.shurikenjutsu)
+                        p = p.copy(ninjutsu = p.ninjutsu + dNin, shurikenjutsu = p.shurikenjutsu + dShur)
+                        recordGain("Ninjutsu", dNin)
+                        recordGain("Shurikenjutsu", dShur)
+                    }
+                    "ikari" -> {
+                        val dEnd = gainMaj(p.endurance)
+                        val dNin = gainMin(p.ninjutsu)
+                        p = p.copy(endurance = p.endurance + dEnd, ninjutsu = p.ninjutsu + dNin)
+                        if (dEnd > 0) c = c.copy(maxHealth = c.maxHealth + 3)
+                        recordGain("Endurance", dEnd)
+                        recordGain("Ninjutsu", dNin)
+                        if (dEnd > 0) gains += "Max HP +3"
                     }
                     "hyuga" -> {
-                        p = p.copy(taijutsu = p.taijutsu + gainMajor, chakraControl = p.chakraControl + gainMajor)
-                        gains += "Taijutsu +$gainMajor, Chakra Control +$gainMajor"
+                        val dTai = gainMaj(p.taijutsu)
+                        val dCc = gainMin(p.chakraControl)
+                        p = p.copy(taijutsu = p.taijutsu + dTai, chakraControl = p.chakraControl + dCc)
+                        recordGain("Taijutsu", dTai)
+                        recordGain("Chakra Control", dCc)
                     }
                     "uzumaki" -> {
-                        p = p.copy(fuinjutsu = p.fuinjutsu + gainMajor, endurance = p.endurance + gainMinor)
-                        gains += "Fūinjutsu +$gainMajor, Endurance +$gainMinor"
+                        val dFui = gainMaj(p.fuinjutsu)
+                        val dEnd = gainMin(p.endurance)
+                        p = p.copy(fuinjutsu = p.fuinjutsu + dFui, endurance = p.endurance + dEnd)
+                        recordGain("Fūinjutsu", dFui)
+                        recordGain("Endurance", dEnd)
                     }
                     "nara", "yamanaka" -> {
-                        p = p.copy(intelligence = p.intelligence + gainMinor, genjutsu = p.genjutsu + gainMajor, sensory = p.sensory + gainMinor)
-                        gains += "Genjutsu +$gainMajor, Intelligence +$gainMinor, Sensory +$gainMinor"
+                        val dGen = gainMaj(p.genjutsu)
+                        val dInt = gainMin(p.intelligence)
+                        val dSen = gainMin(p.sensory)
+                        p = p.copy(intelligence = p.intelligence + dInt, genjutsu = p.genjutsu + dGen, sensory = p.sensory + dSen)
+                        recordGain("Genjutsu", dGen)
+                        recordGain("Intelligence", dInt)
+                        recordGain("Sensory", dSen)
                     }
                     "hatake", "hozuki" -> {
-                        p = p.copy(kenjutsu = p.kenjutsu + gainMajor, speed = p.speed + gainMinor)
-                        gains += "Kenjutsu +$gainMajor, Speed +$gainMinor"
+                        val dKen = gainMaj(p.kenjutsu)
+                        val dSpd = gainMin(p.speed)
+                        p = p.copy(kenjutsu = p.kenjutsu + dKen, speed = p.speed + dSpd)
+                        recordGain("Kenjutsu", dKen)
+                        recordGain("Speed", dSpd)
                     }
                     else -> {
-                        p = p.copy(ninjutsu = p.ninjutsu + gainMinor, taijutsu = p.taijutsu + gainMinor, chakraControl = p.chakraControl + gainMinor)
-                        gains += "Ninjutsu +$gainMinor, Taijutsu +$gainMinor, Chakra Control +$gainMinor"
+                        val dNin = gainMin(p.ninjutsu)
+                        val dTai = gainMin(p.taijutsu)
+                        val dCc = gainMin(p.chakraControl)
+                        p = p.copy(ninjutsu = p.ninjutsu + dNin, taijutsu = p.taijutsu + dTai, chakraControl = p.chakraControl + dCc)
+                        recordGain("Ninjutsu", dNin)
+                        recordGain("Taijutsu", dTai)
+                        recordGain("Chakra Control", dCc)
                     }
                 }
             }
             TrainingType.SPECIALIZED -> {
                 when (activeMentor?.id) {
                     "mentor_hana_archivist" -> {
-                        p = p.copy(fuinjutsu = p.fuinjutsu + gainMajor + 1, chakraControl = p.chakraControl + gainMinor)
-                        gains += "Fūinjutsu +${gainMajor + 1}, Chakra Control +$gainMinor"
+                        val dFui = gainMaj(p.fuinjutsu)
+                        val dCc = gainMin(p.chakraControl)
+                        p = p.copy(fuinjutsu = p.fuinjutsu + dFui, chakraControl = p.chakraControl + dCc)
+                        recordGain("Fūinjutsu", dFui)
+                        recordGain("Chakra Control", dCc)
                     }
                     "mentor_renji_medic" -> {
-                        p = p.copy(medicalNinjutsu = p.medicalNinjutsu + gainMajor + 1, chakraControl = p.chakraControl + gainMinor)
-                        gains += "Medical Ninjutsu +${gainMajor + 1}, Chakra Control +$gainMinor"
+                        val dMed = gainMaj(p.medicalNinjutsu)
+                        val dCc = gainMin(p.chakraControl)
+                        p = p.copy(medicalNinjutsu = p.medicalNinjutsu + dMed, chakraControl = p.chakraControl + dCc)
+                        recordGain("Medical Ninjutsu", dMed)
+                        recordGain("Chakra Control", dCc)
+                    }
+                    "mentor_tetsuo_ikari" -> {
+                        val dEnd = gainMaj(p.endurance)
+                        val dNin = gainMin(p.ninjutsu)
+                        p = p.copy(endurance = p.endurance + dEnd, ninjutsu = p.ninjutsu + dNin)
+                        if (dEnd > 0) c = c.copy(maxHealth = c.maxHealth + 3)
+                        recordGain("Endurance", dEnd)
+                        recordGain("Ninjutsu", dNin)
+                        if (dEnd > 0) gains += "Max HP +3"
                     }
                     else -> {
-                        p = p.copy(sensory = p.sensory + gainMajor, medicalNinjutsu = p.medicalNinjutsu + gainMinor, fuinjutsu = p.fuinjutsu + gainMinor)
-                        gains += "Sensory +$gainMajor, Medical +$gainMinor, Fūinjutsu +$gainMinor"
+                        val dSen = gainMaj(p.sensory)
+                        val dMed = gainMin(p.medicalNinjutsu)
+                        val dFui = gainMin(p.fuinjutsu)
+                        p = p.copy(sensory = p.sensory + dSen, medicalNinjutsu = p.medicalNinjutsu + dMed, fuinjutsu = p.fuinjutsu + dFui)
+                        recordGain("Sensory", dSen)
+                        recordGain("Medical", dMed)
+                        recordGain("Fūinjutsu", dFui)
                     }
                 }
             }
+        }
+        if (gains.isEmpty()) {
+            gains += "Drills refined form (reached ${character.rank.displayName} solo cap of $statCap or needed deeper breakthrough)"
         }
 
         val newFatigue = (p.fatigue + trainingType.baseFatigueCost).coerceIn(0, 100)

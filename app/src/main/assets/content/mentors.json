@@ -153,6 +153,23 @@
       "trainingBonusPercent": 20,
       "signatureTechniques": ["Stone-Skin Guard", "Quarry Trap Net"],
       "description": "Trains shinobi to hold ground like bedrock and turn canyon terrain into a weapon."
+    },
+    {
+      "id": "mentor_tetsuo_ikari",
+      "name": "Ikari Tetsuo",
+      "villageId": "konohagakure",
+      "clanId": "ikari",
+      "rank": "JONIN",
+      "specialization": "Vanguard Endurance & Fire Release",
+      "trainingFocus": "PHYSICAL",
+      "personality": "Steadfast, booming, fiercely protective of every student who refuses to yield.",
+      "availability": "Available at the Ikari Brazier Courtyard",
+      "minLevel": 1,
+      "minChakraControl": 10,
+      "minReputation": -10,
+      "trainingBonusPercent": 20,
+      "signatureTechniques": ["Fire Style: Cinder Bulwark", "Fire Style: Furnace Breaker"],
+      "description": "A scarred frontline Jonin who tempers Ikari shinobi to endure punishing blows and answer with blazing Fire Release."
     }
   ]
 }

@@ -105,7 +105,7 @@ class ContentDatabaseIntegrityTest {
         val requiredClans = listOf(
             "uchiha", "hyuga", "uzumaki", "senju", "nara",
             "akimichi", "yamanaka", "aburame", "inuzuka",
-            "sarutobi", "hatake", "clanless"
+            "sarutobi", "hatake", "ikari", "clanless"
         )
         requiredClans.forEach { id ->
             assertTrue("Missing required clan: $id", id in clanIds)

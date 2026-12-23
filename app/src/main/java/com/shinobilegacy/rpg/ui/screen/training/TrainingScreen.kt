@@ -43,6 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.shinobilegacy.rpg.domain.logic.ProgressionEngine
 import com.shinobilegacy.rpg.domain.model.InjurySeverity
 import com.shinobilegacy.rpg.domain.model.TrainingType
 import com.shinobilegacy.rpg.domain.repository.SaveRepository
@@ -146,9 +147,15 @@ fun TrainingScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text("Fatigue: ${p.fatigue}%", style = MaterialTheme.typography.bodyMedium)
+                        Text("Fatigue: ${p.fatigue}% / ${ProgressionEngine.MAX_TRAINING_FATIGUE}% max", style = MaterialTheme.typography.bodyMedium)
                         Text(
-                            text = if (p.fatigue >= 75) "High injury risk!" else "Mentor: ${activeMentor?.name ?: "None"}",
+                            text = if (p.fatigue >= ProgressionEngine.MAX_TRAINING_FATIGUE) {
+                                "Too exhausted — Rest/Meditate!"
+                            } else if (p.fatigue >= 75) {
+                                "High injury risk!"
+                            } else {
+                                "Solo Cap: ${ProgressionEngine.trainingStatCapFor(s.rank, false)} • Mentor: ${activeMentor?.name ?: "None"}"
+                            },
                             style = MaterialTheme.typography.labelMedium,
                             color = if (p.fatigue >= 75) CrimsonSeal else ChakraBlue
                         )
@@ -168,9 +175,9 @@ fun TrainingScreen(
                         Spacer(modifier = Modifier.padding(4.dp))
                         Text(
                             if (p.recoveryDaysRemaining > 0) {
-                                "Rest & Recover (1 Day — ${p.recoveryDaysRemaining} injury day(s) left)"
+                                "Rest & Recover (1 Day • ${ProgressionEngine.DAILY_REST_COST_RYO} Ryō — ${p.recoveryDaysRemaining} injury day(s) left)"
                             } else {
-                                "Rest & Recover (1 Day — Clears Fatigue & Restores Vitals)"
+                                "Rest & Recover (1 Day • ${ProgressionEngine.DAILY_REST_COST_RYO} Ryō meals/lodging)"
                             }
                         )
                     }
