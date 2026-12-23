@@ -53,6 +53,7 @@ import com.shinobilegacy.rpg.domain.model.JutsuDefinition
 import com.shinobilegacy.rpg.domain.model.MentorDefinition
 import com.shinobilegacy.rpg.domain.model.MissionDecisionChoice
 import com.shinobilegacy.rpg.domain.model.MissionDefinition
+import com.shinobilegacy.rpg.domain.model.MissionPreludeChoice
 import com.shinobilegacy.rpg.domain.model.MissionResolutionResult
 import com.shinobilegacy.rpg.domain.model.MissionStatus
 import com.shinobilegacy.rpg.domain.model.NinjaRank
@@ -500,6 +501,11 @@ class SaveRepository(
                 "Too exhausted to train (${progression.fatigue}% Fatigue, max ${ProgressionEngine.MAX_TRAINING_FATIGUE}%). Rest or Meditate to recover."
             )
         }
+        if (progression.trainingAllowance <= 0 && trainingType != TrainingType.MEDITATION) {
+            return@withContext OperationResult.Failure(
+                "Training drills depleted (0/${ProgressionEngine.MAX_TRAINING_ALLOWANCE}). Complete a Mission or Combat encounter to unlock +${ProgressionEngine.FIELD_DRILLS_EARNED} new drills!"
+            )
+        }
         val activeMentor = findMentorById(progression.activeMentorId)
         if (trainingType.requiresMentor && activeMentor == null) {
             return@withContext OperationResult.Failure(
@@ -755,7 +761,8 @@ class SaveRepository(
         )
         val updatedProg = progression.copy(
             academyGraduated = true,
-            unspentAttributePoints = progression.unspentAttributePoints + 2
+            unspentAttributePoints = progression.unspentAttributePoints + 2,
+            trainingAllowance = (progression.trainingAllowance + ProgressionEngine.FIELD_DRILLS_EARNED).coerceAtMost(ProgressionEngine.MAX_TRAINING_ALLOWANCE)
         )
         val now = System.currentTimeMillis()
         val dateText = WorldCalendar(updatedWorld.currentYear, updatedWorld.currentMonth, updatedWorld.currentDay, updatedWorld.season).formatted()
@@ -914,7 +921,8 @@ class SaveRepository(
                     currentActivity = "Victorious against ${battle.encounter.enemyName}"
                 )
                 val baseProg = progression.copy(
-                    fatigue = (progression.fatigue + 18).coerceAtMost(100)
+                    fatigue = (progression.fatigue + 18).coerceAtMost(100),
+                    trainingAllowance = (progression.trainingAllowance + ProgressionEngine.FIELD_DRILLS_EARNED).coerceAtMost(ProgressionEngine.MAX_TRAINING_ALLOWANCE)
                 )
                 val (leveledChar, leveledProg, levelsGained) = ProgressionEngine.applyExperience(
                     baseChar, baseProg, battle.encounter.xpReward
@@ -1281,7 +1289,8 @@ class SaveRepository(
     suspend fun executeMissionChoice(
         slotId: String,
         mission: MissionDefinition,
-        choice: MissionDecisionChoice
+        choice: MissionDecisionChoice,
+        preludeChoice: MissionPreludeChoice? = null
     ): OperationResult<MissionResolutionResult> = withContext(Dispatchers.IO) {
         val slot = saveSlotDao.getById(slotId)
             ?: return@withContext OperationResult.Failure("Save slot not found.")
@@ -1305,7 +1314,14 @@ class SaveRepository(
         }
 
         val (branchDiffMod, _) = MissionEngine.storyBranchModifier(mission, resolvedOutcomes)
-        val result = MissionEngine.resolveChoice(mission, choice, character, progression, difficultyModifier = branchDiffMod)
+        val result = MissionEngine.resolveChoice(
+            mission = mission,
+            choice = choice,
+            character = character,
+            progression = progression,
+            difficultyModifier = branchDiffMod,
+            preludeChoice = preludeChoice
+        )
         val (updatedWorld, yearsPassed) = ProgressionEngine.advanceCalendar(world, result.daysElapsed)
         val baseChar = character.copy(
             ageYears = character.ageYears + yearsPassed,
@@ -1319,7 +1335,8 @@ class SaveRepository(
         )
         val baseProg = progression.copy(
             fatigue = (progression.fatigue + 16).coerceAtMost(100),
-            completedMissionsCount = progression.completedMissionsCount + if (result.status == MissionStatus.COMPLETED) 1 else 0
+            completedMissionsCount = progression.completedMissionsCount + if (result.status == MissionStatus.COMPLETED) 1 else 0,
+            trainingAllowance = (progression.trainingAllowance + ProgressionEngine.FIELD_DRILLS_EARNED).coerceAtMost(ProgressionEngine.MAX_TRAINING_ALLOWANCE)
         )
         val (leveledChar, leveledProg, _) = ProgressionEngine.applyExperience(baseChar, baseProg, result.xpGained)
         val now = System.currentTimeMillis()

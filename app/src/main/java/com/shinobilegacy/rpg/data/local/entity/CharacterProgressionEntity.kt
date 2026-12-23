@@ -1,5 +1,6 @@
 package com.shinobilegacy.rpg.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
@@ -51,5 +52,7 @@ data class CharacterProgressionEntity(
     val lastTrainingType: TrainingType? = null,
     val consecutiveSameTrainingCount: Int = 0,
     val completedMissionsCount: Int = 0,
-    val academyGraduated: Boolean = false
+    val academyGraduated: Boolean = false,
+    @ColumnInfo(defaultValue = "6")
+    val trainingAllowance: Int = 6
 )

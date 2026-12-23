@@ -9,6 +9,7 @@ import com.shinobilegacy.rpg.domain.logic.MissionEngine
 import com.shinobilegacy.rpg.domain.model.ActiveSessionState
 import com.shinobilegacy.rpg.domain.model.MissionDecisionChoice
 import com.shinobilegacy.rpg.domain.model.MissionDefinition
+import com.shinobilegacy.rpg.domain.model.MissionPreludeChoice
 import com.shinobilegacy.rpg.domain.model.MissionResolutionResult
 import com.shinobilegacy.rpg.domain.model.MissionStatus
 import com.shinobilegacy.rpg.domain.repository.OperationResult
@@ -42,6 +43,9 @@ class MissionBoardViewModel(
 
     private val _activeMission = MutableStateFlow<MissionDefinition?>(null)
     val activeMission: StateFlow<MissionDefinition?> = _activeMission.asStateFlow()
+
+    private val _selectedPrelude = MutableStateFlow<MissionPreludeChoice?>(null)
+    val selectedPrelude: StateFlow<MissionPreludeChoice?> = _selectedPrelude.asStateFlow()
 
     private val _lastResolution = MutableStateFlow<MissionResolutionResult?>(null)
     val lastResolution: StateFlow<MissionResolutionResult?> = _lastResolution.asStateFlow()
@@ -110,19 +114,27 @@ class MissionBoardViewModel(
 
     fun acceptMission(mission: MissionDefinition) {
         _lastResolution.value = null
+        _selectedPrelude.value = null
         _activeMission.value = mission
     }
 
+    fun selectPreludeChoice(choice: MissionPreludeChoice) {
+        _selectedPrelude.value = choice
+    }
+
     fun dismissBriefing() {
+        _selectedPrelude.value = null
         _activeMission.value = null
     }
 
     fun chooseApproach(choice: MissionDecisionChoice) {
         val mission = _activeMission.value ?: return
+        val prelude = _selectedPrelude.value
         viewModelScope.launch {
-            when (val res = saveRepository.executeMissionChoice(slotId, mission, choice)) {
+            when (val res = saveRepository.executeMissionChoice(slotId, mission, choice, prelude)) {
                 is OperationResult.Success -> {
                     _lastResolution.value = res.value
+                    _selectedPrelude.value = null
                     _activeMission.value = null
                 }
                 is OperationResult.Failure -> _feedback.value = res.message
@@ -136,6 +148,7 @@ class MissionBoardViewModel(
             when (val res = saveRepository.abandonMission(slotId, mission)) {
                 is OperationResult.Success -> {
                     _feedback.value = res.value
+                    _selectedPrelude.value = null
                     _activeMission.value = null
                 }
                 is OperationResult.Failure -> _feedback.value = res.message

@@ -54,7 +54,8 @@ class ContentDatabaseIntegrityTest {
 
         assertTrue("Expected at least 5 starting villages", manifest.startingVillages.size >= 5)
         assertTrue("Expected at least 26 distinct jutsu after Phase 12 expansion", jutsu.size >= 26)
-        assertTrue("Expected at least 14 distinct missions after Phase 12 expansion", missions.size >= 14)
+        assertTrue("Expected at least 30 distinct authored missions across all ranks", missions.size >= 30)
+        assertTrue("Every authored mission should include a multi-stage preludeScene with dialogue", missions.all { it.preludeScene != null && it.preludeScene.choices.size >= 2 })
         assertTrue("Expected at least 22 distinct items after Phase 12 expansion", items.size >= 22)
         assertTrue("Expected at least 12 distinct NPCs after Phase 12 expansion", npcs.size >= 12)
         val itemMap = items.associateBy { it.id }

@@ -20,6 +20,8 @@ object ProgressionEngine {
     const val ATTRIBUTE_POINTS_PER_LEVEL = 2
     const val MAX_TRAINING_FATIGUE = 85
     const val DAILY_REST_COST_RYO = 10L
+    const val MAX_TRAINING_ALLOWANCE = 6
+    const val FIELD_DRILLS_EARNED = 2
 
     /**
      * Gradual RPG level curve from Level 1 to 100.
@@ -325,12 +327,14 @@ object ProgressionEngine {
                 recordGain("Dexterity", dDex)
             }
             TrainingType.MEDITATION -> {
-                val dCc = gainMin(p.chakraControl)
-                val dSen = gainMin(p.sensory)
-                p = p.copy(chakraControl = p.chakraControl + dCc, sensory = p.sensory + dSen)
+                if (p.trainingAllowance > 0) {
+                    val dCc = gainMin(p.chakraControl)
+                    val dSen = gainMin(p.sensory)
+                    p = p.copy(chakraControl = p.chakraControl + dCc, sensory = p.sensory + dSen)
+                    recordGain("Chakra Control", dCc)
+                    recordGain("Sensory", dSen)
+                }
                 c = c.copy(currentChakra = (c.currentChakra + 30).coerceAtMost(c.maxChakra))
-                recordGain("Chakra Control", dCc)
-                recordGain("Sensory", dSen)
                 gains += "Chakra Restored"
             }
             TrainingType.SPARRING -> {
@@ -464,6 +468,11 @@ object ProgressionEngine {
             (c.currentStamina - trainingType.baseFatigueCost.coerceAtLeast(8)).coerceAtLeast(10)
         }
 
+        val nextAllowance = if (trainingType == TrainingType.MEDITATION) {
+            p.trainingAllowance
+        } else {
+            (p.trainingAllowance - 1).coerceAtLeast(0)
+        }
         p = p.copy(
             fatigue = newFatigue,
             injurySeverity = newInjury,
@@ -471,7 +480,8 @@ object ProgressionEngine {
             mentorRelationship = if (mentorMatches) (p.mentorRelationship + 2).coerceAtMost(100) else p.mentorRelationship,
             totalTrainingSessions = p.totalTrainingSessions + 1,
             lastTrainingType = trainingType,
-            consecutiveSameTrainingCount = consecutive
+            consecutiveSameTrainingCount = consecutive,
+            trainingAllowance = nextAllowance
         )
         c = c.copy(
             currentStamina = updatedStamina,

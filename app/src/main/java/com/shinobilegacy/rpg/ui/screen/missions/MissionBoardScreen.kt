@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -19,6 +20,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -41,8 +43,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.shinobilegacy.rpg.domain.logic.MissionEngine
 import com.shinobilegacy.rpg.domain.model.MissionCategory
 import com.shinobilegacy.rpg.domain.model.MissionDefinition
+import com.shinobilegacy.rpg.domain.model.MissionRank
 import com.shinobilegacy.rpg.domain.model.MissionStatus
 import com.shinobilegacy.rpg.domain.repository.SaveRepository
 import com.shinobilegacy.rpg.ui.theme.ChakraBlue
@@ -67,10 +71,12 @@ fun MissionBoardScreen(
     val session by vm.session.collectAsState()
     val records by vm.missionRecords.collectAsState()
     val activeMission by vm.activeMission.collectAsState()
+    val selectedPrelude by vm.selectedPrelude.collectAsState()
     val lastResolution by vm.lastResolution.collectAsState()
     val feedback by vm.feedback.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
     var selectedTab by remember { mutableIntStateOf(0) }
+    var rankFilter by remember { androidx.compose.runtime.mutableStateOf("ALL") }
 
     LaunchedEffect(feedback) {
         feedback?.let {
@@ -110,6 +116,8 @@ fun MissionBoardScreen(
         val currentBriefing = activeMission
         if (currentBriefing != null) {
             val (branchMod, branchNote) = vm.storyBranchInfo(currentBriefing, records)
+            val preludeScene = remember(currentBriefing.id) { MissionEngine.getPreludeScene(currentBriefing) }
+            val chosenPrelude = selectedPrelude
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
@@ -131,12 +139,12 @@ fun MissionBoardScreen(
                             verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Text(
-                                text = "${currentBriefing.rank.displayName} • ${currentBriefing.category.displayName}",
+                                text = "${currentBriefing.rank.displayName} • ${currentBriefing.category.displayName} • ${if (chosenPrelude == null) "Stage 1: Dialogue & Approach" else "Stage 2: Decisive Climax"}",
                                 style = MaterialTheme.typography.labelLarge,
                                 color = KonohaGold
                             )
                             Text(currentBriefing.title, style = MaterialTheme.typography.headlineSmall)
-                            Text(currentBriefing.description, style = MaterialTheme.typography.bodyMedium)
+                            Text(preludeScene.settingText, style = MaterialTheme.typography.bodyMedium)
                             if (branchNote != null) {
                                 Text(
                                     text = branchNote,
@@ -146,49 +154,125 @@ fun MissionBoardScreen(
                             }
                             Text("Objective: ${currentBriefing.objectives}", style = MaterialTheme.typography.bodyMedium, color = ChakraBlue)
                             Text(
-                                text = "Location: ${currentBriefing.locationName} • Duration: ${currentBriefing.daysRequired}d • Risk: ${currentBriefing.riskLevel}",
+                                text = "Location: ${currentBriefing.locationName} • Duration: ${currentBriefing.daysRequired}d • Risk: ${currentBriefing.riskLevel} • Base: +${currentBriefing.xpReward} XP, +${currentBriefing.ryoReward} Ryō",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            Text(
-                                text = "Base Rewards: +${currentBriefing.xpReward} XP • +${currentBriefing.ryoReward} Ryō",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = JadeStamina
                             )
                         }
                     }
                 }
-                item {
-                    Text(
-                        text = "Choose Your Tactical & Moral Approach",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = KonohaGold
-                    )
-                }
-                items(currentBriefing.choices, key = { it.id }) { choice ->
-                    val effectiveDiff = (choice.difficulty + branchMod).coerceAtLeast(8)
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
-                        colors = CardDefaults.cardColors(containerColor = ScrollSlate),
-                        border = BorderStroke(1.dp, ScrollBorder)
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(14.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
+
+                if (chosenPrelude == null) {
+                    item {
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp),
+                            colors = CardDefaults.cardColors(containerColor = ScrollSlate),
+                            border = BorderStroke(1.dp, ChakraBlue)
                         ) {
-                            Text(choice.label, style = MaterialTheme.typography.titleMedium)
-                            Text(
-                                text = "Check: ${choice.statCheck} (Difficulty $effectiveDiff" +
-                                    (if (branchMod != 0) ", ${if (branchMod > 0) "+$branchMod" else "$branchMod"} from prior story" else "") + ")",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = KonohaGold
-                            )
-                            Button(
-                                onClick = { vm.chooseApproach(choice) },
-                                modifier = Modifier.fillMaxWidth()
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                Text("Execute Decision")
+                                Text(
+                                    text = "${preludeScene.speakerName} (${preludeScene.speakerRole})",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = KonohaGold
+                                )
+                                Text(preludeScene.openingDialogue, style = MaterialTheme.typography.bodyLarge)
+                            }
+                        }
+                    }
+                    item {
+                        Text(
+                            text = "Choose Your Response",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = KonohaGold
+                        )
+                    }
+                    items(preludeScene.choices, key = { it.id }) { pChoice ->
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp),
+                            colors = CardDefaults.cardColors(containerColor = ScrollSlate),
+                            border = BorderStroke(1.dp, ScrollBorder)
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Text(pChoice.dialogueOption, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                                Button(
+                                    onClick = { vm.selectPreludeChoice(pChoice) },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text("Respond & Advance Scene")
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    item {
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp),
+                            colors = CardDefaults.cardColors(containerColor = ScrollSlate),
+                            border = BorderStroke(1.dp, JadeStamina)
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Text(
+                                    text = "You said: ${chosenPrelude.dialogueOption}",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Text(
+                                    text = "${preludeScene.speakerName}: ${chosenPrelude.responseDialogue}",
+                                    style = MaterialTheme.typography.bodyLarge
+                                )
+                                Text(
+                                    text = chosenPrelude.sceneTwist,
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = KonohaGold
+                                )
+                            }
+                        }
+                    }
+                    item {
+                        Text(
+                            text = "Stage 2: Commit Your Decisive Action",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = KonohaGold
+                        )
+                    }
+                    items(currentBriefing.choices, key = { it.id }) { choice ->
+                        val totalMod = branchMod + chosenPrelude.climaxDifficultyDelta
+                        val effectiveDiff = (choice.difficulty + totalMod).coerceAtLeast(8)
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp),
+                            colors = CardDefaults.cardColors(containerColor = ScrollSlate),
+                            border = BorderStroke(1.dp, ScrollBorder)
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Text(choice.label, style = MaterialTheme.typography.titleMedium)
+                                Text(
+                                    text = "Check: ${choice.statCheck} (Difficulty $effectiveDiff" +
+                                        (if (totalMod != 0) ", ${if (totalMod > 0) "+$totalMod" else "$totalMod"} scene/story mod" else "") + ")",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = KonohaGold
+                                )
+                                Button(
+                                    onClick = { vm.chooseApproach(choice) },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text("Execute Decision")
+                                }
                             }
                         }
                     }
@@ -269,15 +353,38 @@ fun MissionBoardScreen(
 
                 when (selectedTab) {
                     0 -> {
-                        item {
-                            Text(
-                                text = "Authored Village, Rogue & Shattered Accord Storyline",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = KonohaGold,
-                                modifier = Modifier.padding(top = 8.dp)
-                            )
+                        val filteredAuthored = sortedAuthored.filter { m ->
+                            when (rankFilter) {
+                                "STORY" -> m.category == MissionCategory.MAIN_STORY
+                                "D" -> m.rank == MissionRank.D && m.category != MissionCategory.MAIN_STORY
+                                "C" -> m.rank == MissionRank.C && m.category != MissionCategory.MAIN_STORY
+                                "B" -> m.rank == MissionRank.B && m.category != MissionCategory.MAIN_STORY
+                                "A" -> m.rank == MissionRank.A && m.category != MissionCategory.MAIN_STORY
+                                "S" -> m.rank == MissionRank.S && m.category != MissionCategory.MAIN_STORY
+                                else -> true
+                            }
                         }
-                        items(sortedAuthored, key = { it.id }) { mission ->
+                        item {
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text(
+                                    text = "Storyline & Rank Contracts (${filteredAuthored.size} shown)",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = KonohaGold,
+                                    modifier = Modifier.padding(top = 8.dp)
+                                )
+                                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    val filters = listOf("ALL" to "All", "STORY" to "Story", "D" to "D-Rank", "C" to "C-Rank", "B" to "B-Rank", "A" to "A-Rank", "S" to "S-Rank")
+                                    items(filters) { (key, label) ->
+                                        FilterChip(
+                                            selected = rankFilter == key,
+                                            onClick = { rankFilter = key },
+                                            label = { Text(label) }
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                        items(filteredAuthored, key = { it.id }) { mission ->
                             val err = vm.eligibilityError(mission, s, records)
                             MissionBoardCard(
                                 mission = mission,

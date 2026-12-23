@@ -146,10 +146,11 @@ class ProgressionEngineTest {
         assertEquals(18, afterCapped.endurance)
         assertEquals(18, afterCapped.ninjutsu)
 
-        // Below cap, Ikari clan training builds Endurance, Ninjutsu, and Max HP
-        val freshProg = CharacterProgressionEntity(characterId = academyIkari.characterId, endurance = 10, ninjutsu = 10)
+        // Below cap, Ikari clan training builds Endurance, Ninjutsu, and Max HP and consumes 1 training drill
+        val freshProg = CharacterProgressionEntity(characterId = academyIkari.characterId, endurance = 10, ninjutsu = 10, trainingAllowance = 4)
         val (afterChar, afterFresh, _) = ProgressionEngine.executeTraining(academyIkari, freshProg, TrainingType.CLAN, null, Random(42))
         assertTrue(afterFresh.endurance > freshProg.endurance)
         assertTrue(afterChar.maxHealth > academyIkari.maxHealth)
+        assertEquals(3, afterFresh.trainingAllowance)
     }
 }

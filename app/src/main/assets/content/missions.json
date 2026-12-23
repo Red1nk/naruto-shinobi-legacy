@@ -1,253 +1,6 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "missions": [
-    {
-      "id": "d_perimeter_errand",
-      "title": "Outer Wall Seal Inspection",
-      "description": "Walk the village perimeter walls and inspect weather-worn barrier tags for moisture damage.",
-      "objectives": "Inspect all 4 barrier towers and report anomalies to the Barrier Corps.",
-      "rank": "D",
-      "category": "TRAINING",
-      "minRank": "ACADEMY_STUDENT",
-      "minLevel": 1,
-      "locationName": "Village Perimeter",
-      "participants": "Solo or Academy Pair",
-      "ryoReward": 90,
-      "xpReward": 55,
-      "reputationReward": 3,
-      "riskLevel": "Low",
-      "daysRequired": 1,
-      "isRogueOnly": false,
-      "requiredClanId": null,
-      "storyArcId": null,
-      "storyChapter": 0,
-      "choices": [
-        {
-          "id": "thorough_check",
-          "label": "Inspect every tag carefully using chakra sensing",
-          "statCheck": "perception",
-          "difficulty": 10,
-          "successNarrative": "You spot two subtly tampered barrier tags near the east gate and report them immediately. The Barrier Corps commends your vigilance.",
-          "failureNarrative": "You finish the rounds safely, though a cracked tag slips past your notice until a senior chunin corrects it.",
-          "bonusRyo": 35,
-          "reputationDelta": 4,
-          "bountyDelta": 0,
-          "healthDeltaOnFail": 0
-        },
-        {
-          "id": "fast_sprint",
-          "label": "Sprint the perimeter to finish ahead of schedule",
-          "statCheck": "speed",
-          "difficulty": 11,
-          "successNarrative": "You complete the circuit in record time with crisp reports, earning praise for your conditioning.",
-          "failureNarrative": "Moving too fast, you slip on wet stone and scrape your knee before finishing the patrol.",
-          "bonusRyo": 15,
-          "reputationDelta": 1,
-          "bountyDelta": 0,
-          "healthDeltaOnFail": -8
-        }
-      ]
-    },
-    {
-      "id": "d_herb_gathering",
-      "title": "Medicinal Herb Harvest",
-      "description": "The village hospital needs fresh silver-leaf roots from the outer woodland before dusk.",
-      "objectives": "Gather 12 intact roots without disturbing territorial beasts.",
-      "rank": "D",
-      "category": "SURVIVAL",
-      "minRank": "GENIN",
-      "minLevel": 2,
-      "locationName": "Outer Woodland",
-      "participants": "Genin Squad",
-      "ryoReward": 130,
-      "xpReward": 75,
-      "reputationReward": 4,
-      "riskLevel": "Low",
-      "daysRequired": 1,
-      "isRogueOnly": false,
-      "requiredClanId": null,
-      "storyArcId": null,
-      "storyChapter": 0,
-      "choices": [
-        {
-          "id": "careful_harvest",
-          "label": "Extract roots delicately with Chakra Control",
-          "statCheck": "chakraControl",
-          "difficulty": 13,
-          "successNarrative": "Every root arrives pristine. The medical chief pays a bonus for the high potency.",
-          "failureNarrative": "Several roots bruise during extraction, reducing the hospital's gratitude.",
-          "bonusRyo": 45,
-          "reputationDelta": 3,
-          "bountyDelta": 0,
-          "healthDeltaOnFail": 0
-        },
-        {
-          "id": "rescue_woodcutter",
-          "label": "Detour to rescue a trapped woodcutter from a wild boar",
-          "statCheck": "taijutsu",
-          "difficulty": 13,
-          "successNarrative": "You drive off the beast and escort the grateful woodcutter home along with the herbs!",
-          "failureNarrative": "The boar clips your ribs before fleeing, though the woodcutter escapes unharmed.",
-          "bonusRyo": 20,
-          "reputationDelta": 8,
-          "bountyDelta": 0,
-          "healthDeltaOnFail": -14
-        }
-      ]
-    },
-    {
-      "id": "c_caravan_escort",
-      "title": "Merchant Caravan Escort to Border Post",
-      "description": "Escort a silk and steel merchant convoy along a bandit-plagued trade highway.",
-      "objectives": "Deliver the caravan and its cargo intact to the border checkpoint.",
-      "rank": "C",
-      "category": "ESCORT",
-      "minRank": "GENIN",
-      "minLevel": 4,
-      "locationName": "Border Trade Highway",
-      "participants": "Genin / Chunin Escort",
-      "ryoReward": 260,
-      "xpReward": 135,
-      "reputationReward": 6,
-      "riskLevel": "Moderate",
-      "daysRequired": 2,
-      "isRogueOnly": false,
-      "requiredClanId": null,
-      "storyArcId": null,
-      "storyChapter": 0,
-      "choices": [
-        {
-          "id": "scout_ambush",
-          "label": "Scout the ridge ahead to spring a counter-ambush",
-          "statCheck": "perception",
-          "difficulty": 16,
-          "successNarrative": "You spot hired highwaymen crouched above the pass and scatter them before a single wagon is scratched.",
-          "failureNarrative": "A hidden lookout spots you first; you fight through a messy skirmish to protect the wagons.",
-          "bonusRyo": 80,
-          "reputationDelta": 5,
-          "bountyDelta": 0,
-          "healthDeltaOnFail": -18
-        },
-        {
-          "id": "inspect_contraband",
-          "label": "Investigate suspicious crates—disobeying the merchant's order not to look",
-          "statCheck": "intelligence",
-          "difficulty": 15,
-          "successNarrative": "You uncover smuggled chakra-conductive ore bound for rogue buyers and turn the evidence over to village intelligence!",
-          "failureNarrative": "The merchant catches you prying and files a formal complaint, docking your pay.",
-          "bonusRyo": -40,
-          "reputationDelta": 12,
-          "bountyDelta": 0,
-          "healthDeltaOnFail": 0
-        },
-        {
-          "id": "take_bribe",
-          "label": "Accept a secret hush-fee from the merchant to ignore a hidden passenger",
-          "statCheck": "dexterity",
-          "difficulty": 12,
-          "successNarrative": "You pocket extra coin and keep quiet—though rumors of compromised integrity quietly circulate.",
-          "failureNarrative": "Border guards discover the stowaway anyway and report your negligence to the Mission Desk.",
-          "bonusRyo": 180,
-          "reputationDelta": -12,
-          "bountyDelta": 0,
-          "healthDeltaOnFail": 0
-        }
-      ]
-    },
-    {
-      "id": "b_intel_extraction",
-      "title": "Intercept Cipher Courier in Rain Marshes",
-      "description": "A foreign intelligence runner carries encrypted troop movements across the Weeping Border Marshes.",
-      "objectives": "Recover the cipher scroll without triggering a diplomatic incident.",
-      "rank": "B",
-      "category": "INTELLIGENCE",
-      "minRank": "CHUNIN",
-      "minLevel": 9,
-      "locationName": "Weeping Border Marshes",
-      "participants": "Chunin Specialist",
-      "ryoReward": 520,
-      "xpReward": 260,
-      "reputationReward": 10,
-      "riskLevel": "High",
-      "daysRequired": 3,
-      "isRogueOnly": false,
-      "requiredClanId": null,
-      "storyArcId": null,
-      "storyChapter": 0,
-      "choices": [
-        {
-          "id": "silent_swap",
-          "label": "Use Genjutsu & stealth to swap the scroll for a decoy unnoticed",
-          "statCheck": "genjutsu",
-          "difficulty": 20,
-          "successNarrative": "The courier crosses the border carrying a blank forgery while you deliver the real cipher intact.",
-          "failureNarrative": "The courier breaks your illusion and flees after wounding you with poisoned senbon.",
-          "bonusRyo": 140,
-          "reputationDelta": 8,
-          "bountyDelta": 0,
-          "healthDeltaOnFail": -26
-        },
-        {
-          "id": "direct_intercept",
-          "label": "Ambush the courier directly with Ninjutsu",
-          "statCheck": "ninjutsu",
-          "difficulty": 22,
-          "successNarrative": "A decisive elemental strike disables the courier and secures the cipher before reinforcements arrive.",
-          "failureNarrative": "The courier's escort counterattacks fiercely; you barely escape with partial fragments.",
-          "bonusRyo": 80,
-          "reputationDelta": 4,
-          "bountyDelta": 0,
-          "healthDeltaOnFail": -30
-        }
-      ]
-    },
-    {
-      "id": "a_political_assassination",
-      "title": "Silence the War-Profiteer Lord",
-      "description": "A border warlord is funding rogue ninja raids against village supply lines. Command has authorized lethal neutralization.",
-      "objectives": "Neutralize the threat to village border security.",
-      "rank": "A",
-      "category": "ASSASSINATION",
-      "minRank": "JONIN",
-      "minLevel": 18,
-      "locationName": "Northern Fortress Manor",
-      "participants": "Jonin / ANBU Operative",
-      "ryoReward": 1100,
-      "xpReward": 520,
-      "reputationReward": 15,
-      "riskLevel": "Extreme",
-      "daysRequired": 4,
-      "isRogueOnly": false,
-      "requiredClanId": null,
-      "storyArcId": null,
-      "storyChapter": 0,
-      "choices": [
-        {
-          "id": "clean_elimination",
-          "label": "Execute the order silently from the rafters",
-          "statCheck": "speed",
-          "difficulty": 30,
-          "successNarrative": "The manor wakes to silence. Border raids cease within the week, and Command notes your reliability.",
-          "failureNarrative": "Bodyguards detect your chakra; you fight through a brutal gauntlet to escape alive.",
-          "bonusRyo": 250,
-          "reputationDelta": 10,
-          "bountyDelta": 0,
-          "healthDeltaOnFail": -42
-        },
-        {
-          "id": "expose_instead",
-          "label": "Disobey lethal orders—steal his ledgers to expose him publicly",
-          "statCheck": "intelligence",
-          "difficulty": 28,
-          "successNarrative": "His own feudal patrons arrest him overnight. Elders grumble at your disobedience, but neutral nations respect your restraint.",
-          "failureNarrative": "Guards burn the ledgers and force you into a running retreat.",
-          "bonusRyo": -100,
-          "reputationDelta": 14,
-          "bountyDelta": 0,
-          "healthDeltaOnFail": -32
-        }
-      ]
-    },
     {
       "id": "story_accord_ch1",
       "title": "[Story Ch.1] Whispers at Kannabi Crossing",
@@ -268,14 +21,49 @@
       "requiredClanId": null,
       "storyArcId": "shattered_accord",
       "storyChapter": 1,
+      "preludeScene": {
+        "speakerName": "Captain Kenzo",
+        "speakerRole": "Border Garrison Scout",
+        "settingText": "Rain drums against the timber arches of Kannabi Crossing. Below the bridge, a shuttered ferry warehouse glows with a faint lantern behind bolted crates.",
+        "openingDialogue": "\"Glad you made it. Two hours ago, men wearing no forehead protectors unloaded wax-sealed crates stamped with Kage crests. If those forgeries cross the border, the Five Nations will be at each other's throats by week's end. How do you want to open this?\"",
+        "choices": [
+          {
+            "id": "ch1_ask_intel",
+            "dialogueOption": "\"Describe their chakra signatures and lookout rotation before we move.\"",
+            "responseDialogue": "\"Three lookouts on the north arch, and one older man muttering sealing incantations by the river door. He rotates every ten minutes.\"",
+            "sceneTwist": "Kenzo's lookout timing gives you a clean window beneath the bridge (-1 Climax Difficulty).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 0,
+            "reputationDelta": 2
+          },
+          {
+            "id": "ch1_bluff_ferryman",
+            "dialogueOption": "\"Give me a dockworker's cloak—I'll walk right up and listen to their orders.\"",
+            "responseDialogue": "\"Bold nerve for a rookie. Take my rain-cape and keep your headband hidden.\"",
+            "sceneTwist": "You overhear a courier whisper the name 'Kurogami' and spot their coin lockbox (+1 Climax Difficulty, +60 Bonus Ryō if successful).",
+            "climaxDifficultyDelta": 1,
+            "bonusRyoDelta": 60,
+            "reputationDelta": 0
+          },
+          {
+            "id": "ch1_signal_garrison",
+            "dialogueOption": "\"Hold back and ready a signal flare in case this goes sideways.\"",
+            "responseDialogue": "\"Understood. One red spark in the fog and my border squad closes the bridge.\"",
+            "sceneTwist": "Knowing backup is poised steadies your hand as you close in on the warehouse.",
+            "climaxDifficultyDelta": 0,
+            "bonusRyoDelta": 0,
+            "reputationDelta": 3
+          }
+        ]
+      },
       "choices": [
         {
           "id": "trace_seals",
-          "label": "Analyze the chakra ink signature to identify the rogue seal-master",
+          "label": "Slip inside and analyze the chakra ink signature to identify the rogue seal-master",
           "statCheck": "intelligence",
           "difficulty": 13,
-          "successNarrative": "The ink bears the unmistakable spiral stroke of Kurogami, a disgraced seal-master. You secure proof of the Ash-Vow plot!",
-          "failureNarrative": "A syndicate lookout ignites the crate; you salvage charred fragments pointing toward the Land of Iron.",
+          "successNarrative": "The ink bears the unmistakable spiral stroke of Kurogami, a disgraced seal-master. You secure proof of the Ash-Vow plot before slipping back into the rain!",
+          "failureNarrative": "A syndicate lookout ignites the crate; you salvage charred fragments pointing toward the Land of Iron as they flee.",
           "bonusRyo": 60,
           "reputationDelta": 6,
           "bountyDelta": 0,
@@ -286,7 +74,7 @@
           "label": "Storm the bridge warehouse and interrogate the smugglers directly",
           "statCheck": "ninjutsu",
           "difficulty": 14,
-          "successNarrative": "You overwhelm the smugglers and force their courier to confess: their next target is a Land of Iron mediator!",
+          "successNarrative": "You overwhelm the smugglers in a flash of chakra and force their courier to confess: their next target is a Land of Iron mediator!",
           "failureNarrative": "Smoke bombs blind you as the smugglers scatter, leaving a kunai graze on your shoulder.",
           "bonusRyo": 90,
           "reputationDelta": 4,
@@ -315,13 +103,39 @@
       "requiredClanId": null,
       "storyArcId": "shattered_accord",
       "storyChapter": 2,
+      "preludeScene": {
+        "speakerName": "Samurai Captain Hideo",
+        "speakerRole": "Iron Guard",
+        "settingText": "A howling blizzard buries the stone lanterns of Three-Wolves Summit. Broken samurai blades jut from the snow outside the abandoned shrine where Mediator Takeshi is held.",
+        "openingDialogue": "\"Shinobi! The Ash-Vow struck before dawn and dragged Lord Takeshi into the upper snow-shrine. If the treaty fails at sundown, armies march. Tell me straight—are you here to save the envoy, or to serve your village's own agenda?\"",
+        "choices": [
+          {
+            "id": "ch2_oath_peace",
+            "dialogueOption": "\"My blade is here to bring Takeshi out alive. Point me to the shrine's blind side.\"",
+            "responseDialogue": "\"Spoken with honor. There is a collapsed bell-window on the eastern roof the syndicate overlooked.\"",
+            "sceneTwist": "Captain Hideo's roof route bypasses the front tripwires (-2 Climax Difficulty).",
+            "climaxDifficultyDelta": -2,
+            "bonusRyoDelta": 0,
+            "reputationDelta": 4
+          },
+          {
+            "id": "ch2_demand_bounty",
+            "dialogueOption": "\"Peace is noble, Captain, but shinobi work for coin. What else are they hoarding inside?\"",
+            "responseDialogue": "\"Tch... typical mercenary talk. They hauled two iron strongboxes into the side annex, if greed matters more to you than honor.\"",
+            "sceneTwist": "Hideo refuses to provide distraction cover, tightening the syndicate's patrol (+1 Climax Difficulty, +100 Bonus Ryō).",
+            "climaxDifficultyDelta": 1,
+            "bonusRyoDelta": 100,
+            "reputationDelta": -4
+          }
+        ]
+      },
       "choices": [
         {
           "id": "rescue_mediator",
           "label": "Infiltrate the snow-shrine and extract Mediator Takeshi alive",
           "statCheck": "speed",
           "difficulty": 18,
-          "successNarrative": "You cut Takeshi's restraints and carry him out through the blizzard. He reveals Kurogami is heading to the Valley of the End!",
+          "successNarrative": "You cut Takeshi's restraints and carry him out through the blizzard. Shivering, he reveals Kurogami is heading to the Valley of the End!",
           "failureNarrative": "Syndicate guards wound you during the extraction, though Takeshi manages to slip into samurai hands.",
           "bonusRyo": 120,
           "reputationDelta": 10,
@@ -362,6 +176,32 @@
       "requiredClanId": null,
       "storyArcId": "shattered_accord",
       "storyChapter": 3,
+      "preludeScene": {
+        "speakerName": "Kurogami",
+        "speakerRole": "Ash-Vow Master Seal-Smith",
+        "settingText": "Mist rises from the roaring waterfall at the Valley of the End. On the stone monument's shoulder, Kurogami unrolls a colossal crimson scroll humming with unstable chakra.",
+        "openingDialogue": "\"So the hound finally caught the scent. Look around you, young shinobi—five villages built on broken treaties! One word from me and the great barriers fall. Why do you fight to preserve a cage?\"",
+        "choices": [
+          {
+            "id": "ch3_challenge_resolve",
+            "dialogueOption": "\"Because burning down every village only buries the innocent! I'm ending this here.\"",
+            "responseDialogue": "\"Idealism! Let's see if your hands stay steady when the seal ignites!\"",
+            "sceneTwist": "Your defiance provokes Kurogami into drawing chakra too fast, exposing a flaw in the outer seal ring (-1 Climax Difficulty).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 0,
+            "reputationDelta": 5
+          },
+          {
+            "id": "ch3_stall_dialogue",
+            "dialogueOption": "\"Wait—who funded the Ash-Vow? Talk before you waste that seal!\"",
+            "responseDialogue": "\"Clever... trying to buy seconds while reading my hand signs. Very well—know that council hawks in every nation paid for this!\"",
+            "sceneTwist": "Stalling lets you study the scroll's anchor runes, revealing its exact center (-2 Climax Difficulty).",
+            "climaxDifficultyDelta": -2,
+            "bonusRyoDelta": 50,
+            "reputationDelta": 3
+          }
+        ]
+      },
       "choices": [
         {
           "id": "destroy_scroll",
@@ -390,190 +230,1620 @@
       ]
     },
     {
-      "id": "rogue_black_market_heist",
-      "title": "[Rogue] Intercept Village Supply Convoy",
-      "description": "Underground brokers at Whispering Cavern will pay handsomely for military scrolls taken from a Great Village courier.",
-      "objectives": "Seize the scroll case and vanish before Hunter-nin arrive.",
-      "rank": "B",
-      "category": "ROGUE",
+      "id": "d_perimeter_errand",
+      "title": "Outer Wall Seal Inspection",
+      "description": "Walk the village perimeter walls and inspect weather-worn barrier tags for moisture damage.",
+      "objectives": "Inspect all 4 barrier towers and report anomalies to the Barrier Corps.",
+      "rank": "D",
+      "category": "TRAINING",
       "minRank": "ACADEMY_STUDENT",
-      "minLevel": 3,
-      "locationName": "Whispering Cavern Hideout",
-      "participants": "Rogue Operative",
-      "ryoReward": 450,
-      "xpReward": 180,
-      "reputationReward": -10,
-      "riskLevel": "High",
-      "daysRequired": 2,
-      "isRogueOnly": true,
+      "minLevel": 1,
+      "locationName": "Village Perimeter",
+      "participants": "Solo or Academy Pair",
+      "ryoReward": 95,
+      "xpReward": 60,
+      "reputationReward": 3,
+      "riskLevel": "Low",
+      "daysRequired": 1,
+      "isRogueOnly": false,
       "requiredClanId": null,
       "storyArcId": null,
       "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Barrier Chunin Sato",
+        "speakerRole": "Perimeter Watch",
+        "settingText": "Dawn mist clings to the high timber watchtowers along the village wall. Fresh storm rain has soaked dozens of paper barrier tags.",
+        "openingDialogue": "\"Morning, kid. Four towers, forty seals. Most trainees just glance at the paper and call it a day—but last night the east tower hummed out of tune. Want my spare chakra-ink brush or are you just logging hours?\"",
+        "choices": [
+          {
+            "id": "d_wall_take_brush",
+            "dialogueOption": "\"Hand me the brush and show me what a tampered tag looks like.\"",
+            "responseDialogue": "\"Good ear. Look for smudged outer corners—rain blurs top-down, fingers smudge sideways.\"",
+            "sceneTwist": "Sato's tip sharpens your eye for subtle seal tampering (-1 Climax Difficulty).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 15,
+            "reputationDelta": 2
+          },
+          {
+            "id": "d_wall_hurry",
+            "dialogueOption": "\"I've got training later—I'll run the wall fast and report anything obvious.\"",
+            "responseDialogue": "\"Suit yourself. Just don't slip on the mossy stones.\"",
+            "sceneTwist": "You set a brisk pace along the slick battlements.",
+            "climaxDifficultyDelta": 0,
+            "bonusRyoDelta": 0,
+            "reputationDelta": 0
+          }
+        ]
+      },
       "choices": [
         {
-          "id": "clean_heist",
-          "label": "Pick off the rear wagon silently under cover of mist",
+          "id": "thorough_check",
+          "label": "Inspect every tag carefully using chakra sensing",
+          "statCheck": "perception",
+          "difficulty": 10,
+          "successNarrative": "You spot two subtly tampered barrier tags near the east gate and report them immediately. The Barrier Corps commends your vigilance.",
+          "failureNarrative": "You finish the rounds safely, though a cracked tag slips past your notice until a senior chunin corrects it.",
+          "bonusRyo": 35,
+          "reputationDelta": 4,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": 0
+        },
+        {
+          "id": "fast_sprint",
+          "label": "Sprint the perimeter to finish ahead of schedule",
           "statCheck": "speed",
+          "difficulty": 11,
+          "successNarrative": "You complete the circuit in record time with crisp reports, earning praise for your conditioning.",
+          "failureNarrative": "Moving too fast, you slip on wet stone and scrape your knee before finishing the patrol.",
+          "bonusRyo": 15,
+          "reputationDelta": 1,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -8
+        }
+      ]
+    },
+    {
+      "id": "d_academy_courier",
+      "title": "Urgent Antidote Dispatch",
+      "description": "A field medic needs a temperature-sensitive antidote vial delivered across the crowded market district before noon.",
+      "objectives": "Deliver the sealed vial intact to the Hospital Triage Wing.",
+      "rank": "D",
+      "category": "ESCORT",
+      "minRank": "ACADEMY_STUDENT",
+      "minLevel": 1,
+      "locationName": "Village Market & Hospital",
+      "participants": "Solo Runner",
+      "ryoReward": 105,
+      "xpReward": 65,
+      "reputationReward": 4,
+      "riskLevel": "Low",
+      "daysRequired": 1,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Apothecary Mei",
+        "speakerRole": "Herbalist",
+        "settingText": "The scent of bitter sage fills the cramped apothecary. Mei presses a frost-cooled glass tube wrapped in cloth into your palms.",
+        "openingDialogue": "\"A border scout was stung by a marsh viper—this serum spoils if it warms up or shatters! The main avenue is packed with festival carts. How are you getting this to the hospital?\"",
+        "choices": [
+          {
+            "id": "d_cour_roofs",
+            "dialogueOption": "\"I'll take the rooftops above the crowd and channel a steady grip.\"",
+            "responseDialogue": "\"Watch the clay tiles near the tea-house—they're loose after yesterday's wind!\"",
+            "sceneTwist": "Mei's warning keeps you off the crumbling gable tiles (-1 Climax Difficulty).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 10,
+            "reputationDelta": 1
+          },
+          {
+            "id": "d_cour_alley",
+            "dialogueOption": "\"I'll weave through the back alleys—fewer eyes and cooler shade.\"",
+            "responseDialogue": "\"Smart thinking on the shade! Just watch out for stray hounds by the butcher's lane.\"",
+            "sceneTwist": "The shaded alleys keep the vial icy cold, earning a small freshness bonus if delivered cleanly.",
+            "climaxDifficultyDelta": 0,
+            "bonusRyoDelta": 25,
+            "reputationDelta": 1
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "rooftop_dash",
+          "label": "Vault across the rooftops at top speed",
+          "statCheck": "speed",
+          "difficulty": 11,
+          "successNarrative": "You touch down at the hospital courtyard with minutes to spare. The triage medic stabilizes the scout immediately!",
+          "failureNarrative": "A startled pigeon makes you stumble on a ridge beam; the vial survives, but you arrive bruised and late.",
+          "bonusRyo": 30,
+          "reputationDelta": 3,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -7
+        },
+        {
+          "id": "steady_chakra_wrap",
+          "label": "Cushion the glass vial with a thin film of Chakra Control while weaving through traffic",
+          "statCheck": "chakraControl",
+          "difficulty": 11,
+          "successNarrative": "Your chakra cushion absorbs every jolt. The medic marvels at the crystal-clear serum!",
+          "failureNarrative": "Your focus slips mid-stride and a cart clips your elbow, cracking the outer wax seal.",
+          "bonusRyo": 40,
+          "reputationDelta": 4,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -5
+        }
+      ]
+    },
+    {
+      "id": "d_herb_gathering",
+      "title": "Medicinal Herb Harvest",
+      "description": "The village hospital needs fresh silver-leaf roots from the outer woodland before dusk.",
+      "objectives": "Gather 12 intact roots without disturbing territorial beasts.",
+      "rank": "D",
+      "category": "SURVIVAL",
+      "minRank": "GENIN",
+      "minLevel": 2,
+      "locationName": "Outer Woodland",
+      "participants": "Genin Operative",
+      "ryoReward": 130,
+      "xpReward": 80,
+      "reputationReward": 4,
+      "riskLevel": "Low",
+      "daysRequired": 1,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Woodcutter Genji",
+        "speakerRole": "Forest Timberman",
+        "settingText": "Sunlight filters through towering cedars at the woodland edge. A frantic woodcutter waves you down beside a broken handcart.",
+        "openingDialogue": "\"Shinobi! Thank goodness! A scarred tusk-boar chased my apprentice up an oak tree near the silver-leaf hollow. I know you're here for hospital herbs, but could you check on him?\"",
+        "choices": [
+          {
+            "id": "d_herb_help",
+            "dialogueOption": "\"Point the way—no villager gets left behind while I'm on duty.\"",
+            "responseDialogue": "\"Bless you! Take my iron whistle—one sharp blast usually rattles the boar's nerves.\"",
+            "sceneTwist": "Genji's whistle helps distract the beast if you confront it (-1 Climax Difficulty, +2 Reputation).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 0,
+            "reputationDelta": 2
+          },
+          {
+            "id": "d_herb_focus",
+            "dialogueOption": "\"I'll keep an eye out, but the hospital's herbs come first.\"",
+            "responseDialogue": "\"I understand, young ninja. Just be quiet near the mossy creek—that's where the silver-leaf grows thick.\"",
+            "sceneTwist": "Genji's creek tip points you straight to a lush patch of silver-leaf roots.",
+            "climaxDifficultyDelta": 0,
+            "bonusRyoDelta": 20,
+            "reputationDelta": 0
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "careful_harvest",
+          "label": "Extract roots delicately with Chakra Control",
+          "statCheck": "chakraControl",
+          "difficulty": 13,
+          "successNarrative": "Every root arrives pristine. The medical chief pays a bonus for the high potency.",
+          "failureNarrative": "Several roots bruise during extraction, reducing the hospital's gratitude.",
+          "bonusRyo": 45,
+          "reputationDelta": 3,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": 0
+        },
+        {
+          "id": "rescue_woodcutter",
+          "label": "Detour to drive off the wild boar and rescue the trapped apprentice",
+          "statCheck": "taijutsu",
+          "difficulty": 13,
+          "successNarrative": "You drive off the beast with crisp strikes and escort the grateful apprentice home along with the herbs!",
+          "failureNarrative": "The boar clips your ribs before fleeing, though the apprentice escapes unharmed.",
+          "bonusRyo": 20,
+          "reputationDelta": 8,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -14
+        }
+      ]
+    },
+    {
+      "id": "d_lost_ninken",
+      "title": "Track the Runaway Ninken Pup",
+      "description": "A spirited young ninja hound slipped its collar near the training fields and bolted into the Bamboo Grove.",
+      "objectives": "Locate and safely return the pup before nightfall.",
+      "rank": "D",
+      "category": "INVESTIGATION",
+      "minRank": "GENIN",
+      "minLevel": 2,
+      "locationName": "Bamboo Grove",
+      "participants": "Genin Tracker",
+      "ryoReward": 135,
+      "xpReward": 85,
+      "reputationReward": 5,
+      "riskLevel": "Low",
+      "daysRequired": 1,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Inuzuka Taro",
+        "speakerRole": "Kennel Handler",
+        "settingText": "Muddy pawprints lead away from the kennel fence toward the swaying green stalks of the Bamboo Grove.",
+        "openingDialogue": "\"Kuro-maru's barely six months old and thinks he's already a tracking hound! He bolted after a pheasant and won't come to strangers who chase him loudly. How will you coax him out?\"",
+        "choices": [
+          {
+            "id": "d_pup_jerky",
+            "dialogueOption": "\"Give me a strip of smoked jerky from his usual ration.\"",
+            "responseDialogue": "\"Hah, smart! Here—wave it low and crouch so you don't look like a predator.\"",
+            "sceneTwist": "The familiar scent calms the nervous pup when you spot him (-1 Climax Difficulty).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 10,
+            "reputationDelta": 1
+          },
+          {
+            "id": "d_pup_scent",
+            "dialogueOption": "\"Let me check the collar first—I'll read the trail myself.\"",
+            "responseDialogue": "\"Look at the frayed twine—he snagged on briar thorns by the stream.\"",
+            "sceneTwist": "Spotting the briar fibers narrows the search area immediately.",
+            "climaxDifficultyDelta": 0,
+            "bonusRyoDelta": 25,
+            "reputationDelta": 1
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "track_prints",
+          "label": "Follow the faint pawprints and snagged fur through the bamboo thickets",
+          "statCheck": "perception",
+          "difficulty": 12,
+          "successNarrative": "You find Kuro-maru tangled in a briar patch, calm him down, and carry him back wagging his tail!",
+          "failureNarrative": "You lose the trail at a gravel stream and spend hours searching before a kennel hound finally barks him out.",
+          "bonusRyo": 35,
+          "reputationDelta": 4,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -4
+        },
+        {
+          "id": "outflank_pup",
+          "label": "Circle ahead silently and scoop him up before he bolts deeper",
+          "statCheck": "dexterity",
+          "difficulty": 13,
+          "successNarrative": "With a nimble leap you catch the pup mid-bound without a single scratch—earning a grin from Taro!",
+          "failureNarrative": "Kuro-maru nips your thumb and darts into a thorn bush before you finally corner him.",
+          "bonusRyo": 45,
+          "reputationDelta": 3,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -8
+        }
+      ]
+    },
+    {
+      "id": "d_bridge_timber",
+      "title": "Clear the Flooded River Weir",
+      "description": "Spring snowmelt jammed massive cedar logs against the village's downstream irrigation weir, threatening rice paddies.",
+      "objectives": "Break the logjam safely before the sluice gates buckle.",
+      "rank": "D",
+      "category": "SURVIVAL",
+      "minRank": "GENIN",
+      "minLevel": 2,
+      "locationName": "South Irrigation Weir",
+      "participants": "Genin Work Detail",
+      "ryoReward": 140,
+      "xpReward": 85,
+      "reputationReward": 5,
+      "riskLevel": "Low",
+      "daysRequired": 1,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Foreman Kenta",
+        "speakerRole": "Irrigation Guild",
+        "settingText": "Foaming white water roars against a tangled wall of wet cedar trunks wedged across the stone sluice.",
+        "openingDialogue": "\"One more hour of pressure and that stone gate snaps! If you hack the wrong log first, the whole pile kicks sideways. Do you want to study the keystone log or haul from the bank?\"",
+        "choices": [
+          {
+            "id": "d_weir_inspect",
+            "dialogueOption": "\"Hold on—let me find the single log locking the whole pile together.\"",
+            "responseDialogue": "\"There—see that forked pine jammed against the center pier? Free that and the current does half the work!\"",
+            "sceneTwist": "Identifying the keystone trunk makes breaking the jam far cleaner (-1 Climax Difficulty).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 20,
+            "reputationDelta": 2
+          },
+          {
+            "id": "d_weir_anchor",
+            "dialogueOption": "\"Tie a hemp line to my waist—I'm stepping onto the jam to heave it loose.\"",
+            "responseDialogue": "\"Brave kid! My crew's got the rope anchored tight—give us the signal!\"",
+            "sceneTwist": "The guild crew's cheers boost your determination as icy spray hits your boots.",
+            "climaxDifficultyDelta": 0,
+            "bonusRyoDelta": 30,
+            "reputationDelta": 3
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "muscle_heave",
+          "label": "Anchor your stance and heave the keystone cedar clear with raw Strength",
+          "statCheck": "strength",
+          "difficulty": 13,
+          "successNarrative": "With a resounding crack, the logjam breaks apart and surges harmlessly downstream. The farmers cheer from the levee!",
+          "failureNarrative": "A rolling log knocks you into the freezing eddy before the crew hauls you back onto the bank.",
+          "bonusRyo": 40,
+          "reputationDelta": 5,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -12
+        },
+        {
+          "id": "chakra_cleave",
+          "label": "Stand on the water's surface and splinter the jammed timber with focused Ninjutsu",
+          "statCheck": "ninjutsu",
+          "difficulty": 13,
+          "successNarrative": "Your controlled burst splits the keystone trunk cleanly without scratching the stone sluice!",
+          "failureNarrative": "The blast chips the sluice masonry and drenches you in muddy backlash.",
+          "bonusRyo": 35,
+          "reputationDelta": 4,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -10
+        }
+      ]
+    },
+    {
+      "id": "d_market_pickpocket",
+      "title": "The Festival Wire-Thief",
+      "description": "A nimble pickpocket using academy-grade ninja wire has been lifting purses in the Lantern Market.",
+      "objectives": "Apprehend the thief and recover the stolen purses without causing a panic.",
+      "rank": "D",
+      "category": "INVESTIGATION",
+      "minRank": "GENIN",
+      "minLevel": 3,
+      "locationName": "Lantern Market Ward",
+      "participants": "Genin Investigator",
+      "ryoReward": 155,
+      "xpReward": 95,
+      "reputationReward": 6,
+      "riskLevel": "Low",
+      "daysRequired": 1,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Merchant Old Woman Fumi",
+        "speakerRole": "Lantern Stall Owner",
+        "settingText": "Red paper lanterns sway over bustling food stalls. Fumi holds up a cleanly sliced coin-pouch drawstring.",
+        "openingDialogue": "\"I didn't even feel a hand, young shinobi—just a glint of wire and my day's earnings vanished! I saw a skinny boy in a patched scarf darting behind the noodle stand. Please, don't hurt him if he's just hungry...\"",
+        "choices": [
+          {
+            "id": "d_thief_mercy",
+            "dialogueOption": "\"I promise I'll bring him in gently and find out who taught him wire tricks.\"",
+            "responseDialogue": "\"Thank you, dear. He always lingers near the roasted chestnut cart when the bell chimes.\"",
+            "sceneTwist": "Fumi's tip pinpoints the thief's exact haunt (-1 Climax Difficulty, +2 Reputation).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 0,
+            "reputationDelta": 2
+          },
+          {
+            "id": "d_thief_bait",
+            "dialogueOption": "\"Lend me a jingling decoy pouch—I'll draw him straight to me.\"",
+            "responseDialogue": "\"Clever! Take this copper-filled bag and walk past the alley arch.\"",
+            "sceneTwist": "Setting a bait pouch lets you control the moment of contact.",
+            "climaxDifficultyDelta": 0,
+            "bonusRyoDelta": 35,
+            "reputationDelta": 1
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "trace_wire",
+          "label": "Spot the glinting ninja wire and trace it back to the thief's perch",
+          "statCheck": "perception",
+          "difficulty": 13,
+          "successNarrative": "You catch the glint of steel thread and gently corner the runaway orphan—recovering every stolen purse and referring him to the Academy!",
+          "failureNarrative": "The thief snaps the wire and bolts across a canopy before you can grab his sleeve.",
+          "bonusRyo": 40,
+          "reputationDelta": 6,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -5
+        },
+        {
+          "id": "outsmart_exit",
+          "label": "Predict his escape alley and cut him off cleanly",
+          "statCheck": "intelligence",
+          "difficulty": 13,
+          "successNarrative": "You step out of the side lane right in front of him; stunned, he surrenders the purses without a fight!",
+          "failureNarrative": "He doubles back through a crowded puppet show and slips away with half the coins.",
+          "bonusRyo": 45,
+          "reputationDelta": 5,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": 0
+        }
+      ]
+    },
+    {
+      "id": "d_watchtower_relief",
+      "title": "Night Watch at Cedar Tower",
+      "description": "Relieve an exhausted sentry on the southern forest watchtower during a moonless fog.",
+      "objectives": "Maintain unbroken vigilance until dawn and verify all approaching lanterns.",
+      "rank": "D",
+      "category": "TRAINING",
+      "minRank": "GENIN",
+      "minLevel": 3,
+      "locationName": "Southern Cedar Tower",
+      "participants": "Solo Sentry",
+      "ryoReward": 150,
+      "xpReward": 95,
+      "reputationReward": 5,
+      "riskLevel": "Low",
+      "daysRequired": 1,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Sentry Daigo",
+        "speakerRole": "Garrison Genin",
+        "settingText": "Thick evening fog swallows the pine canopy below the creaking wooden watchtower. Daigo rubs his bloodshot eyes as he hands over the brass signal horn.",
+        "openingDialogue": "\"Two quiet nights in a row, then ten minutes ago I swore I saw a blue lantern blink twice down by the dry riverbed. Probably fireflies... or smugglers testing our shift change. How do you want to handle the watch?\"",
+        "choices": [
+          {
+            "id": "d_watch_douse",
+            "dialogueOption": "\"Douse the tower brazier so our silhouettes can't be seen from below.\"",
+            "responseDialogue": "\"Good instinct. In the dark, anyone sneaking up will think the tower's unmanned.\"",
+            "sceneTwist": "Your blackened tower lures a scout into revealing his position (-1 Climax Difficulty).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 15,
+            "reputationDelta": 2
+          },
+          {
+            "id": "d_watch_flare",
+            "dialogueOption": "\"Keep the brazier lit and prep a warning chime—deterrence is safer.\"",
+            "responseDialogue": "\"Fair enough. Loud and clear beats getting jumped in the dark.\"",
+            "sceneTwist": "The bright fire keeps wildlife away while you brace for a long, chilly vigil.",
+            "climaxDifficultyDelta": 0,
+            "bonusRyoDelta": 10,
+            "reputationDelta": 1
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "endure_vigil",
+          "label": "Hold iron focus through the freezing night without letting your guard slip",
+          "statCheck": "endurance",
+          "difficulty": 13,
+          "successNarrative": "At 3 a.m. you catch a poacher crew slipping past the river bend and sound the horn in time for garrison guards to intercept them!",
+          "failureNarrative": "Exhaustion clouds your eyes near dawn; you miss the poachers' footprints until morning relief arrives.",
+          "bonusRyo": 45,
+          "reputationDelta": 5,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -6
+        },
+        {
+          "id": "sensory_sweep",
+          "label": "Pulse subtle chakra waves across the treeline to detect movement in the fog",
+          "statCheck": "chakraControl",
+          "difficulty": 14,
+          "successNarrative": "Your chakra sweep maps three intruders beneath the cedars—the garrison captures all three without a scratch!",
+          "failureNarrative": "Your pulse scatters in the damp mist, alerting the intruders to melt back into the woods.",
+          "bonusRyo": 55,
+          "reputationDelta": 6,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": 0
+        }
+      ]
+    },
+    {
+      "id": "c_caravan_escort",
+      "title": "Merchant Caravan Escort to Border Post",
+      "description": "Escort a silk and steel merchant convoy along a bandit-plagued trade highway.",
+      "objectives": "Deliver the caravan and its cargo intact to the border checkpoint.",
+      "rank": "C",
+      "category": "ESCORT",
+      "minRank": "GENIN",
+      "minLevel": 4,
+      "locationName": "Border Trade Highway",
+      "participants": "Genin / Chunin Escort",
+      "ryoReward": 260,
+      "xpReward": 145,
+      "reputationReward": 6,
+      "riskLevel": "Moderate",
+      "daysRequired": 2,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Merchant Jiro",
+        "speakerRole": "Silk & Steel Trader",
+        "settingText": "Four heavy ox-wagons creak along the dusty border road. Merchant Jiro nervously taps a locked iron-bound crate tucked behind bolts of silk.",
+        "openingDialogue": "\"Listen closely, shinobi. You're paid to keep bandits off my wheels—and NOT to poke your nose under the tarps. Understand? There's a steep canyon ahead where highwaymen struck last month.\"",
+        "choices": [
+          {
+            "id": "c_car_question",
+            "dialogueOption": "\"If there's contraband in that crate, enemy shinobi—not bandits—will hit us. Tell me the truth.\"",
+            "responseDialogue": "\"Keep your voice down! Fine—it's chakra-conductive ore, and a rogue buyer may have tipped off hired blades up the ridge.\"",
+            "sceneTwist": "Forcing Jiro's confession warns you that the ambushers have shinobi training (-1 Climax Difficulty).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 0,
+            "reputationDelta": 2
+          },
+          {
+            "id": "c_car_nod",
+            "dialogueOption": "\"Your cargo is your business. Just stay behind me when we enter the canyon.\"",
+            "responseDialogue": "\"Now THAT is professionalism. Keep us whole and I'll remember it at the checkpoint.\"",
+            "sceneTwist": "Jiro relaxes, promising a small tip if you deliver the convoy quietly (+40 Bonus Ryō).",
+            "climaxDifficultyDelta": 0,
+            "bonusRyoDelta": 40,
+            "reputationDelta": 0
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "scout_ambush",
+          "label": "Scout the ridge ahead to spring a counter-ambush",
+          "statCheck": "perception",
           "difficulty": 16,
-          "successNarrative": "You slip away with the sealed chest before the guards realize it's missing. Your Bingo Book notoriety rises.",
-          "failureNarrative": "An alarm flare lights the sky; you escape bruised with half the haul.",
+          "successNarrative": "You spot hired highwaymen crouched above the pass and scatter them before a single wagon is scratched.",
+          "failureNarrative": "A hidden lookout spots you first; you fight through a messy skirmish to protect the wagons.",
+          "bonusRyo": 80,
+          "reputationDelta": 5,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -18
+        },
+        {
+          "id": "inspect_contraband",
+          "label": "Investigate the locked crates—disobeying the merchant's order not to look",
+          "statCheck": "intelligence",
+          "difficulty": 15,
+          "successNarrative": "You uncover smuggled chakra-conductive ore bound for rogue buyers and turn the evidence over to village intelligence!",
+          "failureNarrative": "The merchant catches you prying and files a formal complaint, docking your pay.",
+          "bonusRyo": -40,
+          "reputationDelta": 12,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": 0
+        },
+        {
+          "id": "take_bribe",
+          "label": "Accept a secret hush-fee from the merchant to ignore a hidden passenger",
+          "statCheck": "dexterity",
+          "difficulty": 13,
+          "successNarrative": "You pocket extra coin and keep quiet—though rumors of compromised integrity quietly circulate.",
+          "failureNarrative": "Border guards discover the stowaway anyway and report your negligence to the Mission Desk.",
           "bonusRyo": 180,
-          "reputationDelta": -5,
-          "bountyDelta": 250,
+          "reputationDelta": -12,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": 0
+        }
+      ]
+    },
+    {
+      "id": "c_missing_surveyor",
+      "title": "Vanished Mapmaker of Red-Clay Gorge",
+      "description": "A village cartographer surveying border landslides has been overdue for three days in Red-Clay Gorge.",
+      "objectives": "Locate the mapmaker and recover his terrain survey scrolls.",
+      "rank": "C",
+      "category": "RESCUE",
+      "minRank": "GENIN",
+      "minLevel": 4,
+      "locationName": "Red-Clay Gorge",
+      "participants": "Genin / Chunin Search",
+      "ryoReward": 270,
+      "xpReward": 150,
+      "reputationReward": 7,
+      "riskLevel": "Moderate",
+      "daysRequired": 2,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Scout Captain Ren",
+        "speakerRole": "Cartography Liaison",
+        "settingText": "Red sandstone cliffs tower above a dry ravine littered with fresh rockfall. Halfway down the trail lies a torn leather scroll-case.",
+        "openingDialogue": "\"Old Man Bunta knows these canyons better than anyone—he wouldn't just get lost. Look at that scroll-case: slashed clean with a kunai, not jagged rock. Someone wanted his border maps.\"",
+        "choices": [
+          {
+            "id": "c_surv_check_tracks",
+            "dialogueOption": "\"Look at the bootprints in the red dust—heavy iron soles heading uphill.\"",
+            "responseDialogue": "\"Earth-country scavengers! They'll be holding him in the upper overhang cave until he translates his shorthand.\"",
+            "sceneTwist": "Reading the trail leads you straight above the cave entrance (-1 Climax Difficulty).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 20,
+            "reputationDelta": 2
+          },
+          {
+            "id": "c_surv_smoke",
+            "dialogueOption": "\"I smell pine smoke drifting from the east chimney—I'm moving straight in.\"",
+            "responseDialogue": "\"Careful! If they hear loose scree sliding down the slope, they'll bolt with the maps.\"",
+            "sceneTwist": "You climb swiftly toward the smoke plume before dusk falls.",
+            "climaxDifficultyDelta": 0,
+            "bonusRyoDelta": 30,
+            "reputationDelta": 1
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "silent_extraction",
+          "label": "Drop down from the cliff lip and free Bunta while the captors sleep",
+          "statCheck": "speed",
+          "difficulty": 15,
+          "successNarrative": "You slip past the campfire sentry, cut Bunta's bonds, and whisk him and every survey scroll safely out of the gorge!",
+          "failureNarrative": "A loose pebble wakes the captors; you trade blows in the dust before pulling Bunta clear.",
+          "bonusRyo": 75,
+          "reputationDelta": 7,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -18
+        },
+        {
+          "id": "earth_distraction",
+          "label": "Trigger a controlled rockslide diversion with Ninjutsu to scatter the captors",
+          "statCheck": "ninjutsu",
+          "difficulty": 16,
+          "successNarrative": "The booming diversion sends the scavengers fleeing down-canyon while you calmly escort Bunta to safety!",
+          "failureNarrative": "The scavengers hold their ground and lob shuriken through the dust cloud, grazing your shoulder.",
+          "bonusRyo": 90,
+          "reputationDelta": 5,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -20
+        }
+      ]
+    },
+    {
+      "id": "c_rogue_bandits",
+      "title": "Break the Iron-Fang Toll Bandits",
+      "description": "A band of rogue mercenaries calling themselves the Iron-Fang has seized Pine Pass and is extorting local farmers.",
+      "objectives": "Drive the Iron-Fang out of Pine Pass and reopen the road.",
+      "rank": "C",
+      "category": "SURVIVAL",
+      "minRank": "GENIN",
+      "minLevel": 5,
+      "locationName": "Pine Pass",
+      "participants": "Genin / Chunin",
+      "ryoReward": 290,
+      "xpReward": 160,
+      "reputationReward": 8,
+      "riskLevel": "Moderate",
+      "daysRequired": 2,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Bandit Leader Goro",
+        "speakerRole": "Iron-Fang Chief",
+        "settingText": "A timber barricade blocks the narrow mountain pass. Six armed brigands lounge behind sharpened stakes while their broad-shouldered leader steps forward.",
+        "openingDialogue": "\"Hah! They sent a kid with a shiny headband? Tell you what, little ninja—drop fifty Ryō and turn around, and I'll let you keep your pride. Otherwise, my boys need target practice.\"",
+        "choices": [
+          {
+            "id": "c_bandit_intimidate",
+            "dialogueOption": "\"Count the explosive tags I already planted along your timber stakes, Goro.\"",
+            "responseDialogue": "\"W-what?! Boys, check the—wait, you're bluffing! Aren't you?!\"",
+            "sceneTwist": "Your icy bluff rattles his men's formation before the fight even starts (-2 Climax Difficulty).",
+            "climaxDifficultyDelta": -2,
+            "bonusRyoDelta": 0,
+            "reputationDelta": 3
+          },
+          {
+            "id": "c_bandit_duel",
+            "dialogueOption": "\"Save your men's blood. You and me, right here—winner takes the pass.\"",
+            "responseDialogue": "\"Hmph! Now that's got some spine! Boys, step back—I'll flatten this runt myself!\"",
+            "sceneTwist": "Goro's pride turns a six-on-one brawl into a clean showdown (-1 Climax Difficulty, +50 Bonus Ryō from his wager).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 50,
+            "reputationDelta": 4
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "vanguard_breach",
+          "label": "Smash straight through their line with relentless Taijutsu",
+          "statCheck": "taijutsu",
+          "difficulty": 16,
+          "successNarrative": "You floor Goro in three crisp exchanges; seeing their chief down, the Iron-Fang scatter into the pines!",
+          "failureNarrative": "A flanking brigand catches your blind side with an iron club before you manage to disengage.",
+          "bonusRyo": 85,
+          "reputationDelta": 6,
+          "bountyDelta": 0,
           "healthDeltaOnFail": -20
         },
         {
-          "id": "double_cross_broker",
-          "label": "Sell the scrolls to a rival black-market bidder instead",
+          "id": "illusion_rout",
+          "label": "Weave a terrifying Genjutsu of approaching ANBU reinforcements",
+          "statCheck": "genjutsu",
+          "difficulty": 15,
+          "successNarrative": "Convinced masked ANBU are descending from the ridge, the entire gang drops their weapons and flees!",
+          "failureNarrative": "Goro shakes off the mirage and hurls a cleaver that slices your sleeve as you retreat.",
+          "bonusRyo": 70,
+          "reputationDelta": 7,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -16
+        }
+      ]
+    },
+    {
+      "id": "c_smuggled_kunai",
+      "title": "Counterfeit Blades at River Docks",
+      "description": "Defective steel kunai stamped with the village smithy's crest have been snapping mid-mission. The trail leads to the River Docks.",
+      "objectives": "Uncover the counterfeit supplier and seize the faulty shipments.",
+      "rank": "C",
+      "category": "INVESTIGATION",
+      "minRank": "GENIN",
+      "minLevel": 5,
+      "locationName": "River Trade Docks",
+      "participants": "Genin / Chunin",
+      "ryoReward": 280,
+      "xpReward": 155,
+      "reputationReward": 7,
+      "riskLevel": "Moderate",
+      "daysRequired": 2,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Master Smith Tetsu",
+        "speakerRole": "Village Armorer",
+        "settingText": "Lanterns reflect off black river water beside Warehouse 4. Master Smith Tetsu holds two halves of a snapped kunai in his scarred hand.",
+        "openingDialogue": "\"Some rat is selling brittle pig-iron blades with MY hammer-mark! A Genin nearly died when one shattered on patrol. The barge docking tonight belongs to a river factor named Kamo. How do you want to corner him?\"",
+        "choices": [
+          {
+            "id": "c_kunai_ledger",
+            "dialogueOption": "\"Let me inspect the harbor master's manifests first—paperwork never lies.\"",
+            "responseDialogue": "\"Smart. Look for crates labeled 'plowshares' weighing twice what they should.\"",
+            "sceneTwist": "Checking the manifests identifies the exact smuggling barge (-1 Climax Difficulty).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 25,
+            "reputationDelta": 2
+          },
+          {
+            "id": "c_kunai_confront",
+            "dialogueOption": "\"I'll board the barge as it ties up and catch Kamo red-handed.\"",
+            "responseDialogue": "\"Watch his deckhands—rumor says he hired a disgraced swordsman as muscle.\"",
+            "sceneTwist": "You crouch on the pier pilings waiting for the gangplank to drop.",
+            "climaxDifficultyDelta": 0,
+            "bonusRyoDelta": 40,
+            "reputationDelta": 1
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "expose_scheme",
+          "label": "Trace the stamped crates and present ironclad proof to the Dock Guard",
           "statCheck": "intelligence",
-          "difficulty": 18,
-          "successNarrative": "A rival syndicate pays double—though Whispering Cavern brokers will remember the betrayal.",
-          "failureNarrative": "Both syndicates catch wind of the double-cross and ambush you on the ridge.",
-          "bonusRyo": 340,
-          "reputationDelta": -15,
-          "bountyDelta": 400,
+          "difficulty": 16,
+          "successNarrative": "Your manifest audit catches Kamo cold; the guards confiscate twelve crates of defective steel and clear Tetsu's name!",
+          "failureNarrative": "Kamo dumps the incriminating crates into the river before the guards arrive.",
+          "bonusRyo": 85,
+          "reputationDelta": 8,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": 0
+        },
+        {
+          "id": "disarm_muscle",
+          "label": "Board the barge and disarm Kamo's hired swordsman directly",
+          "statCheck": "kenjutsu",
+          "difficulty": 16,
+          "successNarrative": "You knock the hired blade into the river in a shower of sparks, forcing Kamo to surrender on the spot!",
+          "failureNarrative": "The hired swordsman nicks your forearm and buys Kamo time to cut the mooring lines.",
+          "bonusRyo": 100,
+          "reputationDelta": 6,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -18
+        }
+      ]
+    },
+    {
+      "id": "c_hot_spring_envoy",
+      "title": "Shield the Tea-Country Envoy",
+      "description": "A minor noble from the Land of Tea suspects an assassin is hiding among the guests at Steam-Valley Inn.",
+      "objectives": "Keep the envoy safe through the night and unmask the would-be killer.",
+      "rank": "C",
+      "category": "POLITICAL",
+      "minRank": "GENIN",
+      "minLevel": 6,
+      "locationName": "Steam-Valley Inn",
+      "participants": "Bodyguard Detail",
+      "ryoReward": 310,
+      "xpReward": 170,
+      "reputationReward": 8,
+      "riskLevel": "Moderate",
+      "daysRequired": 2,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Envoy Lady Ayame",
+        "speakerRole": "Tea-Country Diplomat",
+        "settingText": "Sulfurous steam drifts across cedar screens at the mountain inn. Lady Ayame lowers her teacup, her voice barely above a whisper.",
+        "openingDialogue": "\"Three guests arrived right after my palanquin: a quiet monk, a laughing sake merchant, and a bandaged traveler. One of them slipped a warning needle into my hairpin box. Tell me—how will you keep me breathing until dawn?\"",
+        "choices": [
+          {
+            "id": "c_inn_decoy",
+            "dialogueOption": "\"Switch rooms with your attendant's quarters—leave a chakra-wired decoy behind the screen.\"",
+            "responseDialogue": "\"Ingenious... and dramatic. Very well, I trust your judgment, shinobi.\"",
+            "sceneTwist": "The room swap forces the assassin to reveal themselves striking an empty futon (-2 Climax Difficulty).",
+            "climaxDifficultyDelta": -2,
+            "bonusRyoDelta": 30,
+            "reputationDelta": 3
+          },
+          {
+            "id": "c_inn_mingle",
+            "dialogueOption": "\"Serve dinner as usual while I watch their hands and breathing from the veranda.\"",
+            "responseDialogue": "\"Cool nerves. I'll keep the conversation lively so you can read them.\"",
+            "sceneTwist": "Watching the dining hall reveals subtle calluses on the 'monk's' thumb (-1 Climax Difficulty).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 50,
+            "reputationDelta": 2
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "unmask_poisoner",
+          "label": "Intercept the disguised killer's poisoned senbon mid-flight",
+          "statCheck": "shurikenjutsu",
+          "difficulty": 17,
+          "successNarrative": "Your kunai deflects the senbon into a ceiling beam and pins the disguised monk's sleeve to the wall! Lady Ayame rewards you handsomely.",
+          "failureNarrative": "The killer grazes your cheek with a smoke-needle before leaping through the steam bath window.",
+          "bonusRyo": 110,
+          "reputationDelta": 8,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -18
+        },
+        {
+          "id": "read_chakra",
+          "label": "Sense the killer's suppressed chakra and lock them down before they draw",
+          "statCheck": "perception",
+          "difficulty": 16,
+          "successNarrative": "You step behind the 'monk' before a single weapon is drawn, capturing him intact for interrogation!",
+          "failureNarrative": "A flash-pellet blinds the hall; Lady Ayame survives unscathed, though the assassin vanishes into the gorge.",
+          "bonusRyo": 90,
+          "reputationDelta": 7,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -14
+        }
+      ]
+    },
+    {
+      "id": "c_shrine_haunting",
+      "title": "Ghost Lanterns of Old Cedar Shrine",
+      "description": "Villagers swear spectral blue flames and weeping voices have driven pilgrims away from the mountain shrine.",
+      "objectives": "Investigate the phenomenon and restore safe passage to the shrine.",
+      "rank": "C",
+      "category": "INVESTIGATION",
+      "minRank": "GENIN",
+      "minLevel": 5,
+      "locationName": "Old Cedar Shrine",
+      "participants": "Genin / Chunin",
+      "ryoReward": 265,
+      "xpReward": 150,
+      "reputationReward": 7,
+      "riskLevel": "Moderate",
+      "daysRequired": 2,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Shrine Keeper Haru",
+        "speakerRole": "Caretaker",
+        "settingText": "Mossy stone steps wind beneath ancient torii gates. Blue willow-lights flicker eerily behind the shuttered bell tower.",
+        "openingDialogue": "\"Three nights running, those blue lanterns float through the cedars and a voice warns everyone to flee! Yet when I checked the offering box at noon, someone had pried loose the floorboards underneath...\"",
+        "choices": [
+          {
+            "id": "c_shrine_genjutsu",
+            "dialogueOption": "\"Ghosts don't pry floorboards—that's a Genjutsu smoke-screen for smugglers.\"",
+            "responseDialogue": "\"Shinobi smugglers in a sacred shrine?! Show them no mercy—just spare the old wooden bell!\"",
+            "sceneTwist": "Expecting an illusion primes your mind to break their visual trap (-2 Climax Difficulty).",
+            "climaxDifficultyDelta": -2,
+            "bonusRyoDelta": 20,
+            "reputationDelta": 2
+          },
+          {
+            "id": "c_shrine_cellar",
+            "dialogueOption": "\"Show me the loose floorboards—I'll slip beneath the shrine and flank them.\"",
+            "responseDialogue": "\"There's a root cellar behind the incense shed that connects straight under the altar.\"",
+            "sceneTwist": "The root cellar bypasses the shrine's outer bells completely (-1 Climax Difficulty, +35 Bonus Ryō).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 35,
+            "reputationDelta": 1
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "shatter_illusion",
+          "label": "Dispel the blue-flame Genjutsu and capture the rogue smugglers hiding inside",
+          "statCheck": "chakraControl",
+          "difficulty": 16,
+          "successNarrative": "With a sharp 'Kai!' you shatter the phantom lanterns, catching two rogue Genjutsu users red-handed beside a stash of stolen temple relics!",
+          "failureNarrative": "The layered illusion disorients you long enough for the smugglers to escape out the back ridge.",
+          "bonusRyo": 90,
+          "reputationDelta": 8,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -14
+        },
+        {
+          "id": "ambush_cellar",
+          "label": "Burst up through the altar trapdoor and subdue them in close quarters",
+          "statCheck": "taijutsu",
+          "difficulty": 16,
+          "successNarrative": "You erupt through the floorboards before they can weave a single sign, securing the shrine intact!",
+          "failureNarrative": "A trip-seal scorches your boot as you emerge, letting one smuggler slip into the trees.",
+          "bonusRyo": 80,
+          "reputationDelta": 6,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -18
+        }
+      ]
+    },
+    {
+      "id": "b_intel_extraction",
+      "title": "Intercept Cipher Courier in Rain Marshes",
+      "description": "A foreign intelligence runner carries encrypted troop movements across the Weeping Border Marshes.",
+      "objectives": "Recover the cipher scroll without triggering a diplomatic incident.",
+      "rank": "B",
+      "category": "INTELLIGENCE",
+      "minRank": "CHUNIN",
+      "minLevel": 9,
+      "locationName": "Weeping Border Marshes",
+      "participants": "Chunin Specialist",
+      "ryoReward": 520,
+      "xpReward": 270,
+      "reputationReward": 10,
+      "riskLevel": "High",
+      "daysRequired": 3,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Intel Officer Shiori",
+        "speakerRole": "Cipher Division",
+        "settingText": "Cold rain pelts knee-deep reeds across the Weeping Marshes. Shiori hands you a blank scroll tube sealed with identical red wax.",
+        "openingDialogue": "\"The runner passes the sunken causeway in twenty minutes with two flankers. If we kill them openly, their village cries treaty violation. Swap the tube cleanly, or strike fast enough that no witness reports our colors.\"",
+        "choices": [
+          {
+            "id": "b_int_decoy",
+            "dialogueOption": "\"Give me the weighted decoy tube—I'll trade it without them feeling a thing.\"",
+            "responseDialogue": "\"Filled with river sand to match the exact ounce. Don't blink when he leaps the log bridge.\"",
+            "sceneTwist": "The weighted decoy makes a silent Genjutsu swap far more convincing (-1 Climax Difficulty).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 40,
+            "reputationDelta": 3
+          },
+          {
+            "id": "b_int_ambush",
+            "dialogueOption": "\"Forget subtlety—drop a fog-bank on the causeway and I'll take the scroll by force.\"",
+            "responseDialogue": "\"Cold and clean. Wear an unmarked mask so nothing traces back to the village.\"",
+            "sceneTwist": "Shiori's fog-bank covers your opening burst (+50 Bonus Ryō if successful).",
+            "climaxDifficultyDelta": 0,
+            "bonusRyoDelta": 50,
+            "reputationDelta": 0
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "silent_swap",
+          "label": "Use Genjutsu & stealth to swap the scroll for a decoy unnoticed",
+          "statCheck": "genjutsu",
+          "difficulty": 20,
+          "successNarrative": "The courier crosses the border carrying a blank forgery while you deliver the real cipher intact.",
+          "failureNarrative": "The courier breaks your illusion and flees after wounding you with poisoned senbon.",
+          "bonusRyo": 140,
+          "reputationDelta": 8,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -26
+        },
+        {
+          "id": "direct_intercept",
+          "label": "Ambush the courier directly with decisive Ninjutsu",
+          "statCheck": "ninjutsu",
+          "difficulty": 22,
+          "successNarrative": "A decisive elemental strike disables the courier and secures the cipher before reinforcements arrive.",
+          "failureNarrative": "The courier's escort counterattacks fiercely; you barely escape with partial fragments.",
+          "bonusRyo": 80,
+          "reputationDelta": 4,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -30
+        }
+      ]
+    },
+    {
+      "id": "b_poison_antidote",
+      "title": "Harvest Venom for the Medical Corps",
+      "description": "A rare neurotoxin has struck border patrollers. Only venom glands from the cave vipers of Obsidian Hollow can synthesize the cure.",
+      "objectives": "Extract intact venom glands and return before the patrollers worsen.",
+      "rank": "B",
+      "category": "SURVIVAL",
+      "minRank": "CHUNIN",
+      "minLevel": 9,
+      "locationName": "Obsidian Hollow",
+      "participants": "Chunin Field Team",
+      "ryoReward": 500,
+      "xpReward": 265,
+      "reputationReward": 11,
+      "riskLevel": "High",
+      "daysRequired": 3,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Dr. Kaede Shinohara",
+        "speakerRole": "Medical Division",
+        "settingText": "Volcanic vents hiss along the black basalt mouth of Obsidian Hollow. Dr. Kaede hands you three insulated glass vials.",
+        "openingDialogue": "\"Three wounded Chunin have less than seventy-two hours. Inside that cavern, the air itself carries faint spore-toxins, and the vipers strike at heat signatures. How are you going in?\"",
+        "choices": [
+          {
+            "id": "b_ven_mask",
+            "dialogueOption": "\"Give me a soaked charcoal cloth and teach me the extraction incision.\"",
+            "responseDialogue": "\"Clean cut behind the fang sac—never squeeze directly or it ruptures. Stay calm and breathe slow.\"",
+            "sceneTwist": "Kaede's surgical instructions sharpen your precision (-2 Climax Difficulty).",
+            "climaxDifficultyDelta": -2,
+            "bonusRyoDelta": 0,
+            "reputationDelta": 3
+          },
+          {
+            "id": "b_ven_torch",
+            "dialogueOption": "\"I'll toss a flare deeper into the cave to draw the vipers toward a single choke point.\"",
+            "responseDialogue": "\"Risky—you'll face the whole nest at once, though you'll gather extra glands for hospital reserves.\"",
+            "sceneTwist": "Luring the nest raises the danger but yields surplus venom (+1 Climax Difficulty, +120 Bonus Ryō).",
+            "climaxDifficultyDelta": 1,
+            "bonusRyoDelta": 120,
+            "reputationDelta": 2
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "medical_extract",
+          "label": "Use steady Medical Ninjutsu & Chakra Control to subdue and harvest cleanly",
+          "statCheck": "chakraControl",
+          "difficulty": 20,
+          "successNarrative": "You extract three crystal-pure venom vials without a scratch. All three border patrollers make a full recovery!",
+          "failureNarrative": "A viper strikes your forearm through your wrap; you limp back with only one usable vial.",
+          "bonusRyo": 120,
+          "reputationDelta": 10,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -26
+        },
+        {
+          "id": "endure_fumes",
+          "label": "Power through the toxic cavern air and pin the broodmother by sheer Endurance",
+          "statCheck": "endurance",
+          "difficulty": 21,
+          "successNarrative": "Your iron constitution shrugs off the fumes as you secure the largest venom sac the hospital has ever seen!",
+          "failureNarrative": "The cavern fumes sap your strength, forcing a staggered retreat with heavy bruises.",
+          "bonusRyo": 100,
+          "reputationDelta": 8,
+          "bountyDelta": 0,
           "healthDeltaOnFail": -28
         }
       ]
     },
     {
-      "id": "clan_uchiha_watch",
-      "title": "[Uchiha Clan] District Night Patrol",
-      "description": "Uchiha elders request a discreet night sweep of the southern district after reports of foreign sensors.",
-      "objectives": "Identify any intruders without alarming civilian households.",
-      "rank": "C",
-      "category": "CLAN",
-      "minRank": "GENIN",
-      "minLevel": 3,
-      "locationName": "Hidden Leaf Village",
-      "participants": "Uchiha Clan Operative",
-      "ryoReward": 250,
-      "xpReward": 135,
-      "reputationReward": 8,
-      "riskLevel": "Moderate",
-      "daysRequired": 1,
-      "isRogueOnly": false,
-      "requiredClanId": "uchiha",
-      "storyArcId": null,
-      "storyChapter": 0,
-      "choices": [
-        {
-          "id": "rooftop_intercept",
-          "label": "Shadow the intruder from rooftops and pin them with shuriken wire",
-          "statCheck": "shurikenjutsu",
-          "difficulty": 14,
-          "successNarrative": "You capture a foreign scout cleanly; Uchiha elders commend your discipline.",
-          "failureNarrative": "The scout drops a flash tag and slips over the outer wall.",
-          "bonusRyo": 75,
-          "reputationDelta": 5,
-          "bountyDelta": 0,
-          "healthDeltaOnFail": -10
-        },
-        {
-          "id": "trace_handler",
-          "label": "Let the scout leave while tagging their cloak to trace their handler",
-          "statCheck": "intelligence",
-          "difficulty": 15,
-          "successNarrative": "Your chakra tag exposes an entire dead-drop network across the border!",
-          "failureNarrative": "They notice the tag at the gate and burn their trail.",
-          "bonusRyo": 110,
-          "reputationDelta": 8,
-          "bountyDelta": 0,
-          "healthDeltaOnFail": 0
-        }
-      ]
-    },
-    {
-      "id": "clan_hyuga_vault",
-      "title": "[Hyuga Clan] Guard the Branch Scroll Pavilion",
-      "description": "Foreign intelligence agents have been spotted probing the Hyuga compound perimeter.",
-      "objectives": "Protect the clan scrolls through the night shift.",
-      "rank": "C",
-      "category": "CLAN",
-      "minRank": "GENIN",
-      "minLevel": 3,
-      "locationName": "Hidden Leaf Village",
-      "participants": "Hyuga Guard",
-      "ryoReward": 260,
-      "xpReward": 140,
-      "reputationReward": 8,
-      "riskLevel": "Moderate",
-      "daysRequired": 1,
-      "isRogueOnly": false,
-      "requiredClanId": "hyuga",
-      "storyArcId": null,
-      "storyChapter": 0,
-      "choices": [
-        {
-          "id": "gentle_fist_defense",
-          "label": "Hold the courtyard threshold with Gentle Fist forms",
-          "statCheck": "taijutsu",
-          "difficulty": 14,
-          "successNarrative": "You disable two infiltrators before they touch the pavilion lock.",
-          "failureNarrative": "A smoke screen blinds you; they flee empty-handed after grazing your arm.",
-          "bonusRyo": 80,
-          "reputationDelta": 6,
-          "bountyDelta": 0,
-          "healthDeltaOnFail": -12
-        },
-        {
-          "id": "alert_perimeter",
-          "label": "Coordinate a silent trap with senior Hyuga guards",
-          "statCheck": "perception",
-          "difficulty": 13,
-          "successNarrative": "Your calm coordination seals every exit and nets the entire spy cell.",
-          "failureNarrative": "Miscommunication delays the sweep; only one decoy is caught.",
-          "bonusRyo": 60,
-          "reputationDelta": 7,
-          "bountyDelta": 0,
-          "healthDeltaOnFail": 0
-        }
-      ]
-    },
-    {
-      "id": "clan_uzumaki_relics",
-      "title": "[Uzumaki Clan] Salvage Uzushio Shrine Texts",
-      "description": "Rumors point to an intact spiral seal chamber surviving beneath the Ruins of Uzushiogakure.",
-      "objectives": "Recover surviving sealing calligraphy without triggering ancient wards.",
+      "id": "b_defector_escort",
+      "title": "Extract the Defector Scribe",
+      "description": "A logistics scribe from a rival border fort wants to defect with supply ledgers—but Hunter-nin are already closing in.",
+      "objectives": "Meet the scribe at Grass-Border Ruins and escort him safely home.",
       "rank": "B",
-      "category": "CLAN",
-      "minRank": "GENIN",
-      "minLevel": 6,
-      "locationName": "Ruins of Uzushiogakure",
-      "participants": "Uzumaki Seeker",
-      "ryoReward": 440,
-      "xpReward": 240,
-      "reputationReward": 10,
+      "category": "ESCORT",
+      "minRank": "CHUNIN",
+      "minLevel": 10,
+      "locationName": "Grass-Border Ruins",
+      "participants": "Chunin Operative",
+      "ryoReward": 560,
+      "xpReward": 290,
+      "reputationReward": 12,
       "riskLevel": "High",
       "daysRequired": 3,
       "isRogueOnly": false,
-      "requiredClanId": "uzumaki",
+      "requiredClanId": null,
       "storyArcId": null,
       "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Scribe Eiji",
+        "speakerRole": "Defector",
+        "settingText": "Crumbling stone pillars cast long shadows at dusk. A trembling man clutches an oilskin satchel beneath a collapsed arch.",
+        "openingDialogue": "\"A-are you the extraction shinobi? Listen—I lied on the dead-drop note. I didn't just bring supply ledgers... my younger sister is hiding half a mile back at the mill. I won't cross the river without her!\"",
+        "choices": [
+          {
+            "id": "b_def_save_sister",
+            "dialogueOption": "\"Stay low behind me—we're getting your sister AND those ledgers.\"",
+            "responseDialogue": "\"Thank heavens! Take my spare pass-seal—it'll fool the mill patrol for thirty seconds!\"",
+            "sceneTwist": "Detouring to the mill increases hunter pressure, but Eiji's gratitude and village praise are immense (+1 Climax Difficulty, +8 Reputation).",
+            "climaxDifficultyDelta": 1,
+            "bonusRyoDelta": 50,
+            "reputationDelta": 8
+          },
+          {
+            "id": "b_def_mission_first",
+            "dialogueOption": "\"Hunter-nin are five minutes out. Hand me the ledgers now—we cross the river immediately.\"",
+            "responseDialogue": "\"No... please... fine, take them, just don't let them catch me!\"",
+            "sceneTwist": "Moving immediately keeps you ahead of the Hunter-nin sweep (-2 Climax Difficulty, -4 Reputation).",
+            "climaxDifficultyDelta": -2,
+            "bonusRyoDelta": 0,
+            "reputationDelta": -4
+          }
+        ]
+      },
       "choices": [
         {
-          "id": "unravel_ward",
-          "label": "Disarm the spiral ward patiently using Fūinjutsu",
-          "statCheck": "fuinjutsu",
-          "difficulty": 16,
-          "successNarrative": "The ancient stone door slides open, yielding priceless Uzushio sealing notes!",
-          "failureNarrative": "A defensive shock seal blasts you backward before sealing shut.",
-          "bonusRyo": 160,
-          "reputationDelta": 10,
+          "id": "outrun_hunters",
+          "label": "Sprint the river ridges at full speed to shake the Hunter-nin pack",
+          "statCheck": "speed",
+          "difficulty": 21,
+          "successNarrative": "You clear the border river moments before the pursuers reach the bank, delivering Eiji and his intel intact!",
+          "failureNarrative": "A Hunter-nin snare clips your ankle; you fight off the lead tracker and barely make the crossing.",
+          "bonusRyo": 130,
+          "reputationDelta": 8,
           "bountyDelta": 0,
-          "healthDeltaOnFail": -20
+          "healthDeltaOnFail": -28
         },
         {
-          "id": "endure_and_grab",
-          "label": "Endure the barrier pulse and snatch the outer scroll case",
-          "statCheck": "endurance",
-          "difficulty": 15,
-          "successNarrative": "Your Uzumaki resilience shrugs off the barrier shock as you retrieve the scrolls.",
-          "failureNarrative": "The pulse knocks you onto the reef, bruised and exhausted.",
-          "bonusRyo": 90,
-          "reputationDelta": 5,
+          "id": "false_trail",
+          "label": "Lay a deceptive chakra-scent decoy trail to lure the Hunter-nin south",
+          "statCheck": "intelligence",
+          "difficulty": 20,
+          "successNarrative": "The pursuers bite on your false trail completely, allowing a calm, bloodless extraction!",
+          "failureNarrative": "Their lead sensor sees through the decoy and forces a fierce rear-guard clash.",
+          "bonusRyo": 110,
+          "reputationDelta": 10,
           "bountyDelta": 0,
           "healthDeltaOnFail": -24
+        }
+      ]
+    },
+    {
+      "id": "b_sabotage_supply",
+      "title": "Burn the Rogue Forge at Cinder Hills",
+      "description": "Missing-nin have built a hidden explosive-tag workshop inside an abandoned mine in the Cinder Hills.",
+      "objectives": "Destroy the explosive stockpiles and shut down the forge.",
+      "rank": "B",
+      "category": "ASSASSINATION",
+      "minRank": "CHUNIN",
+      "minLevel": 11,
+      "locationName": "Cinder Hills Mine",
+      "participants": "Chunin Saboteur",
+      "ryoReward": 590,
+      "xpReward": 310,
+      "reputationReward": 12,
+      "riskLevel": "High",
+      "daysRequired": 3,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Captive Blacksmith Kazu",
+        "speakerRole": "Pressed Laborer",
+        "settingText": "Orange furnace light spills from a timbered mine shaft. By the slag heap, a soot-stained blacksmith whispers through iron shackles.",
+        "openingDialogue": "\"Shinobi! They kidnapped three of us from the border towns to print paper bombs! If you blow the main shaft right now, the prisoners inside the second tunnel die with it. Can you spare five minutes to unlock their cage?\"",
+        "choices": [
+          {
+            "id": "b_forge_free",
+            "dialogueOption": "\"Tell me where the cage keys hang—nobody dies in that tunnel tonight.\"",
+            "responseDialogue": "\"On the overseer's belt by the bellows! And the main powder kegs sit right beside the ventilation shaft!\"",
+            "sceneTwist": "Kazu's layout lets you free the captives and rig a chain detonation (-1 Climax Difficulty, +6 Reputation).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 40,
+            "reputationDelta": 6
+          },
+          {
+            "id": "b_forge_silent",
+            "dialogueOption": "\"Crawl into the brush now—I'll trigger a warning tremor so the others run out before I blow it.\"",
+            "responseDialogue": "\"Hurry then—the rogue overseer checks the furnace every few minutes!\"",
+            "sceneTwist": "Your warning tremor causes chaos inside the mine, giving you an opening.",
+            "climaxDifficultyDelta": 0,
+            "bonusRyoDelta": 80,
+            "reputationDelta": 2
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "seal_chain_blast",
+          "label": "Rig a delayed Fūinjutsu ignition seal and evacuate the captives first",
+          "statCheck": "fuinjutsu",
+          "difficulty": 21,
+          "successNarrative": "Every captive clears the hillside seconds before the entire rogue forge collapses in a pillar of flame!",
+          "failureNarrative": "The overseer spots your seal early, forcing a frantic brawl through scorching smoke.",
+          "bonusRyo": 140,
+          "reputationDelta": 10,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -28
+        },
+        {
+          "id": "storm_overseer",
+          "label": "Strike the rogue overseer head-on with Ninjutsu and seize the forge",
+          "statCheck": "ninjutsu",
+          "difficulty": 22,
+          "successNarrative": "You overwhelm the overseer in a blazing duel, freeing the smiths and detonating the munitions cleanly!",
+          "failureNarrative": "A stray paper bomb detonates near your feet, battering you as the rogues flee into the hills.",
+          "bonusRyo": 160,
+          "reputationDelta": 7,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -32
+        }
+      ]
+    },
+    {
+      "id": "b_missing_genin_squad",
+      "title": "Rescue Squad 9 in Mist Canyon",
+      "description": "A rookie Genin team sent on a routine border survey triggered a trap and sent up an emergency crimson flare.",
+      "objectives": "Locate Squad 9, treat their wounded, and bring them home alive.",
+      "rank": "B",
+      "category": "RESCUE",
+      "minRank": "CHUNIN",
+      "minLevel": 11,
+      "locationName": "Mist Canyon",
+      "participants": "Chunin Rescue Lead",
+      "ryoReward": 550,
+      "xpReward": 295,
+      "reputationReward": 13,
+      "riskLevel": "High",
+      "daysRequired": 3,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Genin Mika",
+        "speakerRole": "Wounded Squad 9 Member",
+        "settingText": "Gray mist swallows the canyon floor. Half-hidden behind a boulder, a bruised Genin girl grips a kunai with shaking hands.",
+        "openingDialogue": "\"Chunin-senpai! My teammates are pinned in the ravine below by two rogue chakra-wire trappers! One of them took a deep slash to the leg—if we try to carry him up the rope bridge, they'll cut the lines!\"",
+        "choices": [
+          {
+            "id": "b_sq_plan",
+            "dialogueOption": "\"Breathe, Mika. Toss a smoke bomb on my count—I'll sever their wires first, then we lift him together.\"",
+            "responseDialogue": "\"Y-yes, senpai! I have two smoke tags left—just give me the signal!\"",
+            "sceneTwist": "Your calm leadership steadies Mika and creates a synchronized distraction (-2 Climax Difficulty, +4 Reputation).",
+            "climaxDifficultyDelta": -2,
+            "bonusRyoDelta": 0,
+            "reputationDelta": 4
+          },
+          {
+            "id": "b_sq_solo",
+            "dialogueOption": "\"Stay hidden and guard the top ridge—I'll draw both trappers onto myself.\"",
+            "responseDialogue": "\"Be careful! Their wires are coated in numbing paste!\"",
+            "sceneTwist": "Drawing their fire protects the rookies completely, though both trappers focus on you (+1 Climax Difficulty, +100 Bonus Ryō).",
+            "climaxDifficultyDelta": 1,
+            "bonusRyoDelta": 100,
+            "reputationDelta": 5
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "sever_wires",
+          "label": "Slice through the wire web and neutralize the trappers in close combat",
+          "statCheck": "taijutsu",
+          "difficulty": 21,
+          "successNarrative": "You shatter their wire formation, drop both rogues, and carry the wounded Genin all the way back to the village gates!",
+          "failureNarrative": "Numbing wire grazes your arm before you drive them off; Squad 9 survives, though you need medical rest.",
+          "bonusRyo": 120,
+          "reputationDelta": 12,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -28
+        },
+        {
+          "id": "field_triage_escape",
+          "label": "Stabilize the wounded Genin with Medical Ninjutsu and slip out through the fog",
+          "statCheck": "medicalNinjutsu",
+          "difficulty": 19,
+          "successNarrative": "Your swift field triage stops the bleeding and lets the entire squad ghost past the trappers unharmed!",
+          "failureNarrative": "A trapper spots your chakra glow in the mist, forcing a bruising fighting withdrawal.",
+          "bonusRyo": 110,
+          "reputationDelta": 14,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -22
+        }
+      ]
+    },
+    {
+      "id": "a_political_assassination",
+      "title": "Silence the War-Profiteer Lord",
+      "description": "A border warlord is funding rogue ninja raids against village supply lines. Command has authorized lethal neutralization.",
+      "objectives": "Neutralize the threat to village border security.",
+      "rank": "A",
+      "category": "ASSASSINATION",
+      "minRank": "SPECIAL_JONIN",
+      "minLevel": 15,
+      "locationName": "Northern Fortress Manor",
+      "participants": "Special Jonin / Jonin",
+      "ryoReward": 1100,
+      "xpReward": 520,
+      "reputationReward": 15,
+      "riskLevel": "Extreme",
+      "daysRequired": 4,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "ANBU Liaison Crow",
+        "speakerRole": "Covert Command",
+        "settingText": "Moonlight glints off the tiled roofs of Lord Kagemasa's fortified manor. A masked ANBU operative materializes silently on the pine branch beside you.",
+        "openingDialogue": "\"Command's seal is clear: Kagemasa's gold paid for three dead patrols this season. His study is on the third tier, guarded by four hired Jonin-class blades. Kill him cleanly—or if you think you're cleverer than the Council, find another way to ruin him.\"",
+        "choices": [
+          {
+            "id": "a_lord_intel",
+            "dialogueOption": "\"Give me the guard rotation and where he keeps his foreign banking ledgers.\"",
+            "responseDialogue": "\"West eaves open at midnight; his cedar safe sits behind the landscape screen. Don't get sentimental.\"",
+            "sceneTwist": "Crow's blueprint reveals the silent roof entry above Kagemasa's study (-2 Climax Difficulty).",
+            "climaxDifficultyDelta": -2,
+            "bonusRyoDelta": 0,
+            "reputationDelta": 2
+          },
+          {
+            "id": "a_lord_poison",
+            "dialogueOption": "\"I'll slip in through the kitchen courtyard and cut the lanterns when the bells strike.\"",
+            "responseDialogue": "\"Darkness favors the faster blade. Leave no headband traces behind.\"",
+            "sceneTwist": "Cutting the courtyard lanterns throws the manor's outer guards into confusion (-1 Climax Difficulty, +120 Bonus Ryō).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 120,
+            "reputationDelta": 0
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "clean_elimination",
+          "label": "Execute the order silently from the rafters",
+          "statCheck": "speed",
+          "difficulty": 28,
+          "successNarrative": "The manor wakes to silence. Border raids cease within the week, and Command notes your reliability.",
+          "failureNarrative": "Bodyguards detect your chakra; you fight through a brutal gauntlet to escape alive.",
+          "bonusRyo": 250,
+          "reputationDelta": 10,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -42
+        },
+        {
+          "id": "expose_instead",
+          "label": "Disobey lethal orders—steal his ledgers to expose him publicly",
+          "statCheck": "intelligence",
+          "difficulty": 27,
+          "successNarrative": "His own feudal patrons arrest him overnight. Elders grumble at your disobedience, but neutral nations respect your restraint.",
+          "failureNarrative": "Guards burn the ledgers and force you into a running retreat.",
+          "bonusRyo": -100,
+          "reputationDelta": 16,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -32
+        }
+      ]
+    },
+    {
+      "id": "a_rogue_cell_raid",
+      "title": "Dismantle the Crimson-Tide Cell",
+      "description": "A ruthless squad of three A-rank missing-nin has established a coastal hideout to raid merchant ships.",
+      "objectives": "Break the Crimson-Tide leadership and recover stolen village scrolls.",
+      "rank": "A",
+      "category": "ASSASSINATION",
+      "minRank": "SPECIAL_JONIN",
+      "minLevel": 16,
+      "locationName": "Shattered Sea Cliffs",
+      "participants": "Special Jonin / Jonin",
+      "ryoReward": 1200,
+      "xpReward": 560,
+      "reputationReward": 16,
+      "riskLevel": "Extreme",
+      "daysRequired": 4,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Crimson-Tide Captain Suigetsu-Maru",
+        "speakerRole": "A-Rank Missing-Nin",
+        "settingText": "Salt spray lashes the basalt cave mouth. Inside, a scarred missing-nin rests a jagged greatsword across his shoulders as the tide surges in.",
+        "openingDialogue": "\"Well, well—a village hound with enough rank to be worth my blade! My two partners are out counting tribute, so it's just you, me, and a rising tide. Speak your piece before we paint these rocks red!\"",
+        "choices": [
+          {
+            "id": "a_tide_taunt",
+            "dialogueOption": "\"Your partners won't be coming back—I already signaled the harbor patrol to sink their skiff.\"",
+            "responseDialogue": "\"Tch! Lying dog—wait, why hasn't their lantern answered?!\"",
+            "sceneTwist": "Doubt breaks his composure for a crucial heartbeat (-2 Climax Difficulty).",
+            "climaxDifficultyDelta": -2,
+            "bonusRyoDelta": 0,
+            "reputationDelta": 3
+          },
+          {
+            "id": "a_tide_highground",
+            "dialogueOption": "\"Save the speeches. I'll take the upper dry ledges and force you off the water.\"",
+            "responseDialogue": "\"Clever—trying to rob a Mist deserter of his sea! Come try it!\"",
+            "sceneTwist": "Claiming the dry ledges blunts his Water Release reach (-1 Climax Difficulty, +150 Bonus Ryō).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 150,
+            "reputationDelta": 2
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "elemental_duel",
+          "label": "Overwhelm the missing-nin captain with master-tier Ninjutsu",
+          "statCheck": "ninjutsu",
+          "difficulty": 29,
+          "successNarrative": "Your elemental barrage shatters his water wall and drops him unconscious on the wet basalt—ending the Crimson-Tide threat!",
+          "failureNarrative": "A crushing water vortex hurls you against the cliffside before you manage to withdraw.",
+          "bonusRyo": 300,
+          "reputationDelta": 14,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -44
+        },
+        {
+          "id": "blade_clash",
+          "label": "Meet his greatsword head-on with disciplined Kenjutsu & Endurance",
+          "statCheck": "endurance",
+          "difficulty": 28,
+          "successNarrative": "You weather his heaviest strikes until his stamina cracks, disarming him and securing the stolen scrolls!",
+          "failureNarrative": "His heavy blade splinters your guard, forcing a bloody retreat up the sea cliffs.",
+          "bonusRyo": 260,
+          "reputationDelta": 12,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -46
+        }
+      ]
+    },
+    {
+      "id": "a_seal_vault_breach",
+      "title": "Contain the Breached Seal Vault",
+      "description": "An ancient underground sealing vault outside the village cracked during a tremor, leaking volatile chakra storms.",
+      "objectives": "Restore the containment array before the vault ruptures.",
+      "rank": "A",
+      "category": "SURVIVAL",
+      "minRank": "JONIN",
+      "minLevel": 20,
+      "locationName": "Subterranean Seal Vault",
+      "participants": "Jonin / Sealing Specialist",
+      "ryoReward": 1350,
+      "xpReward": 620,
+      "reputationReward": 18,
+      "riskLevel": "Extreme",
+      "daysRequired": 4,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Archivist Hana",
+        "speakerRole": "Chief Sealing Scholar",
+        "settingText": "Violet lightning arcs across a circular stone chamber carved with spiral runes. Half the floor is cracked, pulsing with raw pressure.",
+        "openingDialogue": "\"Thank the founders you're here! The outer containment ring failed ten minutes ago. Either we re-ink the master spiral at the center—which requires nerves of steel—or we collapse the outer pillars to bury the vault forever.\"",
+        "choices": [
+          {
+            "id": "a_vault_restore",
+            "dialogueOption": "\"Hand me the chakra ink—we save the vault and its historical scrolls.\"",
+            "responseDialogue": "\"Careful! Anchor your breathing to the stone's pulse, or the backblast will tear your meridians!\"",
+            "sceneTwist": "Hana channels a stabilizing ward around your wrists (-2 Climax Difficulty, +6 Reputation).",
+            "climaxDifficultyDelta": -2,
+            "bonusRyoDelta": 100,
+            "reputationDelta": 6
+          },
+          {
+            "id": "a_vault_collapse",
+            "dialogueOption": "\"Evacuate the scholars now—I'll trigger the structural fail-safes myself.\"",
+            "responseDialogue": "\"You're right... lives matter more than old ink. Be ready to run the instant the arches drop!\"",
+            "sceneTwist": "Clearing the scholars removes all distractions as you brace for the surge (-1 Climax Difficulty).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 0,
+            "reputationDelta": 4
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "reink_master_seal",
+          "label": "Step into the chakra storm and re-ink the master containment spiral",
+          "statCheck": "chakraControl",
+          "difficulty": 31,
+          "successNarrative": "Stroke by blazing stroke, your chakra steadies the ancient runes until the violet storm collapses into silence!",
+          "failureNarrative": "A violent chakra arc throws you across the stone floor, searing your robes before the backup wards kick in.",
+          "bonusRyo": 320,
+          "reputationDelta": 16,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -45
+        },
+        {
+          "id": "brace_pillars",
+          "label": "Endure the storm and shatter the load-bearing arches to bury the breach",
+          "statCheck": "endurance",
+          "difficulty": 30,
+          "successNarrative": "You withstand the crushing pressure, bring the granite ceiling down cleanly, and leap clear as dust billows out!",
+          "failureNarrative": "Falling rubble clips your shoulder during the collapse, leaving you battered at the tunnel mouth.",
+          "bonusRyo": 220,
+          "reputationDelta": 12,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -48
+        }
+      ]
+    },
+    {
+      "id": "a_hunter_nin_pursuit",
+      "title": "Hunt the Desert Blade Missing-Nin",
+      "description": "An infamous A-rank deserter known as the Desert Blade has crossed into allied territory after ambushing a border garrison.",
+      "objectives": "Track and neutralize the Desert Blade before he reaches neutral ports.",
+      "rank": "A",
+      "category": "INVESTIGATION",
+      "minRank": "JONIN",
+      "minLevel": 21,
+      "locationName": "Sun-Bleached Badlands",
+      "participants": "Jonin Hunter",
+      "ryoReward": 1400,
+      "xpReward": 650,
+      "reputationReward": 18,
+      "riskLevel": "Extreme",
+      "daysRequired": 4,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "The Desert Blade (Kajin)",
+        "speakerRole": "A-Rank Missing-Nin",
+        "settingText": "Heat shimmers across red-stone mesas. Seated calmly atop a sun-bleached monolith, a tall shinobi whets a curved wind-chakra saber.",
+        "openingDialogue": "\"I wondered which village would send someone fast enough to catch my dust. You're a long way from home, Jonin. Before we see whose blood dries first in this sand—why chase a man who only wants to leave the shinobi system behind?\"",
+        "choices": [
+          {
+            "id": "a_kajin_honor",
+            "dialogueOption": "\"You killed garrison kids who never asked for your war. Draw your saber.\"",
+            "responseDialogue": "\"Fair enough. No excuses, then—just steel and wind!\"",
+            "sceneTwist": "Your directness earns his full focus in an honorable duel (-1 Climax Difficulty, +5 Reputation).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 100,
+            "reputationDelta": 5
+          },
+          {
+            "id": "a_kajin_sun",
+            "dialogueOption": "\"Keep talking while I circle to put the desert sun behind my shoulders.\"",
+            "responseDialogue": "\"Heh... sharp eyes. You noticed the glare on my blade.\"",
+            "sceneTwist": "Stealing the sun-angle blinds his opening wind-slash (-2 Climax Difficulty).",
+            "climaxDifficultyDelta": -2,
+            "bonusRyoDelta": 0,
+            "reputationDelta": 2
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "outpace_saber",
+          "label": "Match his blinding wind-saber step for step with Speed & Taijutsu",
+          "statCheck": "speed",
+          "difficulty": 32,
+          "successNarrative": "You slip inside his widest arc and shatter his saber hilt—capturing one of the Bingo Book's most wanted blades!",
+          "failureNarrative": "A razor-sharp wind crescent slashes across your vest, forcing you to disengage behind a sandstone ridge.",
+          "bonusRyo": 350,
+          "reputationDelta": 15,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -48
+        },
+        {
+          "id": "fire_counter",
+          "label": "Overwhelm his Wind-enhanced blade with heavy Ninjutsu",
+          "statCheck": "ninjutsu",
+          "difficulty": 31,
+          "successNarrative": "Your elemental storm breaks his stance and drives him to his knees in the sand!",
+          "failureNarrative": "Kajin slices straight through your opening jutsu and vanishes into a sandstorm after wounding you.",
+          "bonusRyo": 300,
+          "reputationDelta": 14,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -45
         }
       ]
     },
@@ -597,6 +1867,32 @@
       "requiredClanId": null,
       "storyArcId": null,
       "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Samurai General Mifune-Lineage",
+        "speakerRole": "Summit Marshal",
+        "settingText": "Five banners snap in the alpine wind above the frozen iron hall. Inside, envoys from every Great Nation take their seats.",
+        "openingDialogue": "\"Our sensors picked up foreign chakra beneath the frost-drains, and one of the tea-bearers carries a seal that doesn't match Iron registry. We have sixty seconds before the gong strikes. Where do you stand watch?\"",
+        "choices": [
+          {
+            "id": "s_sum_hall",
+            "dialogueOption": "\"Lock the inner doors—I'll expose the disguised infiltrator before the tea is poured.\"",
+            "responseDialogue": "\"Iron guards will seal the gallery on your mark. Do not miss.\"",
+            "sceneTwist": "Sealing the inner hall traps the impostor with nowhere to run (-2 Climax Difficulty).",
+            "climaxDifficultyDelta": -2,
+            "bonusRyoDelta": 150,
+            "reputationDelta": 5
+          },
+          {
+            "id": "s_sum_parapet",
+            "dialogueOption": "\"Keep the Kage inside—I'm meeting the outer strike team on the frozen parapet.\"",
+            "responseDialogue": "\"Spoken like a legend. Hold the bridge until our banners rally!\"",
+            "sceneTwist": "Facing them on the open parapet spares the summit hall from collateral destruction (-1 Climax Difficulty, +200 Bonus Ryō).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 200,
+            "reputationDelta": 6
+          }
+        ]
+      },
       "choices": [
         {
           "id": "intercept_assassins",
@@ -644,6 +1940,32 @@
       "requiredClanId": null,
       "storyArcId": null,
       "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Remnant Commander Shiranui",
+        "speakerRole": "S-Rank Syndicate Warlord",
+        "settingText": "Lantern-lit barges bob inside a cavernous sea-grotto veiled in impenetrable fog. Shiranui stands beside an iron chest overflowing with forbidden scrolls.",
+        "openingDialogue": "\"An Elite from the Great Villages, swimming all the way into my grotto alone? Admirable—or foolish. Half the underworld is bidding on these scrolls tonight. Are you here to claim them for your Kage's vault, or sink them to the bottom of the sea?\"",
+        "choices": [
+          {
+            "id": "s_rem_sink",
+            "dialogueOption": "\"No Kage and no rogue deserves kinjutsu. This grotto becomes their tomb.\"",
+            "responseDialogue": "\"Madness! You'd bury centuries of forbidden power?! Then die trying!\"",
+            "sceneTwist": "Your resolve rattles Shiranui's buyers, who scramble for their boats and abandon him (-2 Climax Difficulty).",
+            "climaxDifficultyDelta": -2,
+            "bonusRyoDelta": 0,
+            "reputationDelta": 8
+          },
+          {
+            "id": "s_rem_blitz",
+            "dialogueOption": "\"Less talk—let's see if your guards can keep up with my opening strike!\"",
+            "responseDialogue": "\"Arrogant shinobi! Seal the sea-gate!\"",
+            "sceneTwist": "Striking mid-auction catches his guards half-deployed (-1 Climax Difficulty, +250 Bonus Ryō).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 250,
+            "reputationDelta": 4
+          }
+        ]
+      },
       "choices": [
         {
           "id": "silent_strike",
@@ -668,6 +1990,517 @@
           "reputationDelta": 18,
           "bountyDelta": 0,
           "healthDeltaOnFail": -45
+        }
+      ]
+    },
+    {
+      "id": "s_rank_shadow_coup",
+      "title": "[S-Rank] Foil the Feudal Capital Coup",
+      "description": "A coalition of rogue shinobi and disgruntled ministers plans to seize the Feudal Lord's palace during the Autumn Lantern Banquet.",
+      "objectives": "Protect the Feudal Lord and break the coup before sunrise.",
+      "rank": "S",
+      "category": "POLITICAL",
+      "minRank": "ELITE_JONIN",
+      "minLevel": 35,
+      "locationName": "Feudal Capital Palace",
+      "participants": "Elite Jonin / Kage Candidate",
+      "ryoReward": 3200,
+      "xpReward": 1500,
+      "reputationReward": 32,
+      "riskLevel": "Extreme",
+      "daysRequired": 6,
+      "isRogueOnly": false,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Lord Chancellor Hideki",
+        "speakerRole": "Palace Steward",
+        "settingText": "Golden screens gleam inside the Feudal Palace while drums thunder across the courtyard. Hideki intercepts you in the dim lacquer corridor.",
+        "openingDialogue": "\"Shinobi! The Minister of War has replaced the inner palace guard with mercenaries—they strike when the banquet toast is raised! If we sound the alarm too soon, hostages die in the main hall. What is your command?\"",
+        "choices": [
+          {
+            "id": "s_coup_protect",
+            "dialogueOption": "\"Escort the Feudal Lord through the tea-garden tunnel—I'll hold the lacquer bridge alone.\"",
+            "responseDialogue": "\"One shinobi against a mercenary platoon?! May the ancestors guard your stance!\"",
+            "sceneTwist": "Narrowing the fight to the lacquer bridge lets you neutralize their numbers (-2 Climax Difficulty, +10 Reputation).",
+            "climaxDifficultyDelta": -2,
+            "bonusRyoDelta": 200,
+            "reputationDelta": 10
+          },
+          {
+            "id": "s_coup_decapitate",
+            "dialogueOption": "\"Take me straight to the Minister of War's balcony—cut off the head and the mercenaries fold.\"",
+            "responseDialogue": "\"Ruthless and brilliant. Up the northern stairwell—strike before he raises his wine cup!\"",
+            "sceneTwist": "Targeting the ringleader directly could end the coup in one decisive stroke (-1 Climax Difficulty, +350 Bonus Ryō).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 350,
+            "reputationDelta": 8
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "hold_lacquer_bridge",
+          "label": "Stand unbroken on the lacquer bridge and crush the mercenary vanguard",
+          "statCheck": "endurance",
+          "difficulty": 40,
+          "successNarrative": "Like a living fortress, you break wave after wave until loyal guards arrive—saving the Feudal Lord and earning legendary fame!",
+          "failureNarrative": "Overwhelmed by coordinated jutsu, you buy the Feudal Lord's escape at the cost of grievous wounds.",
+          "bonusRyo": 800,
+          "reputationDelta": 28,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -65
+        },
+        {
+          "id": "capture_minister",
+          "label": "Blitz the balcony and capture the traitorous Minister before the signal is given",
+          "statCheck": "speed",
+          "difficulty": 41,
+          "successNarrative": "You appear behind the Minister with kunai drawn before his cup leaves the table; the coup collapses without a drop of innocent blood!",
+          "failureNarrative": "His personal bodyguard intercepts you mid-leap, turning the balcony into a fierce running battle.",
+          "bonusRyo": 950,
+          "reputationDelta": 26,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -60
+        }
+      ]
+    },
+    {
+      "id": "clan_ikari_cinder_pass",
+      "title": "[Ikari Clan] Hold the Cinder Pass Barricade",
+      "description": "A band of Stone-country raiders is testing Konoha's eastern pass. Ikari elders call on you to anchor the vanguard line.",
+      "objectives": "Hold the narrow pass until village reinforcements arrive.",
+      "rank": "C",
+      "category": "CLAN",
+      "minRank": "GENIN",
+      "minLevel": 3,
+      "locationName": "Cinder Pass",
+      "participants": "Ikari Vanguard",
+      "ryoReward": 270,
+      "xpReward": 150,
+      "reputationReward": 9,
+      "riskLevel": "Moderate",
+      "daysRequired": 2,
+      "isRogueOnly": false,
+      "requiredClanId": "ikari",
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Ikari Tetsuo",
+        "speakerRole": "Ikari Vanguard Jonin",
+        "settingText": "Ash-dusted boulders flank the narrow throat of Cinder Pass. Tetsuo plants his heavy iron-shod boots beside a blazing brazier.",
+        "openingDialogue": "\"Listen to the canyon, young kin—raiders are probing our eastern line with Earth-wall shields. An Ikari never yields the high ground when villagers live behind us. How do you want to anchor the pass?\"",
+        "choices": [
+          {
+            "id": "ikari_pass_stance",
+            "dialogueOption": "\"I'll take the front choke point and draw their blows while you flank.\"",
+            "responseDialogue": "\"Hah! That's the Ikari blood talking! Keep your knees rooted and let your Fire chakra burn hot!\"",
+            "sceneTwist": "Tetsuo's veteran backing fortifies your frontline stance (-2 Climax Difficulty, +3 Reputation).",
+            "climaxDifficultyDelta": -2,
+            "bonusRyoDelta": 30,
+            "reputationDelta": 3
+          },
+          {
+            "id": "ikari_pass_oil",
+            "dialogueOption": "\"Let's spill brazier pitch across the gravel—one Fire jutsu turns the pass into a wall of flame.\"",
+            "responseDialogue": "\"Clever and fierce! Wait until their shields commit to the slope, then ignite it!\"",
+            "sceneTwist": "The pitch trap amplifies your Fire Release across the canyon (-1 Climax Difficulty, +50 Bonus Ryō).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 50,
+            "reputationDelta": 2
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "unbroken_bulwark",
+          "label": "Plant your feet and weather the raiders' assault with ironclad Endurance",
+          "statCheck": "endurance",
+          "difficulty": 14,
+          "successNarrative": "Blow after blow breaks against your resolute stance until the raiders lose heart and retreat—Ikari elders hail your grit!",
+          "failureNarrative": "A heavy earth-hammer cracks your guard, bruising your ribs before Tetsuo drives them back.",
+          "bonusRyo": 85,
+          "reputationDelta": 8,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -14
+        },
+        {
+          "id": "scorching_counter",
+          "label": "Unleash a roaring Fire Release counter-wave down the narrow pass",
+          "statCheck": "ninjutsu",
+          "difficulty": 15,
+          "successNarrative": "A towering wall of crimson flame sweeps the canyon floor, scattering the raiders in seconds!",
+          "failureNarrative": "Their Earth barrier absorbs half the blast, showering you with stinging gravel as they withdraw.",
+          "bonusRyo": 95,
+          "reputationDelta": 7,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -16
+        }
+      ]
+    },
+    {
+      "id": "clan_uchiha_watch",
+      "title": "[Uchiha Clan] District Night Patrol",
+      "description": "Uchiha elders request a discreet night sweep of the southern district after reports of foreign sensors.",
+      "objectives": "Identify any intruders without alarming civilian households.",
+      "rank": "C",
+      "category": "CLAN",
+      "minRank": "GENIN",
+      "minLevel": 3,
+      "locationName": "Hidden Leaf Village",
+      "participants": "Uchiha Clan Operative",
+      "ryoReward": 250,
+      "xpReward": 140,
+      "reputationReward": 8,
+      "riskLevel": "Moderate",
+      "daysRequired": 1,
+      "isRogueOnly": false,
+      "requiredClanId": "uchiha",
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Uchiha Kenji",
+        "speakerRole": "Clan Watch Captain",
+        "settingText": "Silver moonlight bathes the crest-marked gates of the Uchiha district. Kenji signals silently from a tiled eave.",
+        "openingDialogue": "\"A foreign scout slipped past the outer canal ten minutes ago. Elders want this handled quietly—no panicked civilians, no council excuses to meddle in clan affairs. Will you drop him fast or trace his handler?\"",
+        "choices": [
+          {
+            "id": "uchiha_wire",
+            "dialogueOption": "\"I'll string shuriken wire across the canal bridge to box him in.\"",
+            "responseDialogue": "\"Classic Uchiha precision. Keep the tension invisible in the moonlight.\"",
+            "sceneTwist": "Your wire trap narrows his escape lanes (-1 Climax Difficulty).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 25,
+            "reputationDelta": 2
+          },
+          {
+            "id": "uchiha_tail",
+            "dialogueOption": "\"Hold back—let me slip a faint chakra tag onto his cloak first.\"",
+            "responseDialogue": "\"Ambitious. If you pull that off, we expose his entire cell.\"",
+            "sceneTwist": "Patience sets up a high-value intelligence coup (+40 Bonus Ryō).",
+            "climaxDifficultyDelta": 0,
+            "bonusRyoDelta": 40,
+            "reputationDelta": 3
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "rooftop_intercept",
+          "label": "Shadow the intruder from rooftops and pin them with shuriken wire",
+          "statCheck": "shurikenjutsu",
+          "difficulty": 14,
+          "successNarrative": "You capture a foreign scout cleanly; Uchiha elders commend your discipline.",
+          "failureNarrative": "The scout drops a flash tag and slips over the outer wall.",
+          "bonusRyo": 75,
+          "reputationDelta": 5,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -10
+        },
+        {
+          "id": "trace_handler",
+          "label": "Tag their cloak and trace their dead-drop handler",
+          "statCheck": "intelligence",
+          "difficulty": 15,
+          "successNarrative": "Your chakra tag exposes an entire dead-drop network across the border!",
+          "failureNarrative": "They notice the tag at the gate and burn their trail.",
+          "bonusRyo": 110,
+          "reputationDelta": 8,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": 0
+        }
+      ]
+    },
+    {
+      "id": "clan_hyuga_vault",
+      "title": "[Hyuga Clan] Guard the Branch Scroll Pavilion",
+      "description": "Foreign intelligence agents have been spotted probing the Hyuga compound perimeter.",
+      "objectives": "Protect the clan scrolls through the night shift.",
+      "rank": "C",
+      "category": "CLAN",
+      "minRank": "GENIN",
+      "minLevel": 3,
+      "locationName": "Hidden Leaf Village",
+      "participants": "Hyuga Guard",
+      "ryoReward": 260,
+      "xpReward": 145,
+      "reputationReward": 8,
+      "riskLevel": "Moderate",
+      "daysRequired": 1,
+      "isRogueOnly": false,
+      "requiredClanId": "hyuga",
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Hyuga Elder Masaru",
+        "speakerRole": "Compound Warden",
+        "settingText": "White gravel crunches softly outside the cedar scroll pavilion. Elder Masaru folds his sleeves behind his back.",
+        "openingDialogue": "\"Two shadows crossed the garden wall at the hour of the rat. Our house guards its secrets with grace, not chaos. Will you meet them at the threshold or seal the courtyard quietly?\"",
+        "choices": [
+          {
+            "id": "hyuga_stance",
+            "dialogueOption": "\"I'll hold the pavilion doors—no intruder touches a single scroll.\"",
+            "responseDialogue": "\"Remember your breathing. Gentle Fist punishes reckless momentum.\"",
+            "sceneTwist": "Your centered posture sharpens your close-quarters timing (-1 Climax Difficulty).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 20,
+            "reputationDelta": 2
+          },
+          {
+            "id": "hyuga_net",
+            "dialogueOption": "\"Signal the outer guards to close the garden gates silently on my cue.\"",
+            "responseDialogue": "\"Disciplined thinking. We shall catch them without waking the estate.\"",
+            "sceneTwist": "Coordinating the perimeter guards closes off every escape lane (-1 Climax Difficulty, +2 Reputation).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 0,
+            "reputationDelta": 2
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "gentle_fist_defense",
+          "label": "Hold the courtyard threshold with Gentle Fist forms",
+          "statCheck": "taijutsu",
+          "difficulty": 14,
+          "successNarrative": "You disable two infiltrators before they touch the pavilion lock.",
+          "failureNarrative": "A smoke screen blinds you; they flee empty-handed after grazing your arm.",
+          "bonusRyo": 80,
+          "reputationDelta": 6,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -12
+        },
+        {
+          "id": "alert_perimeter",
+          "label": "Coordinate a silent trap with senior Hyuga guards",
+          "statCheck": "perception",
+          "difficulty": 13,
+          "successNarrative": "Your calm coordination seals every exit and nets the entire spy cell.",
+          "failureNarrative": "Miscommunication delays the sweep; only one decoy is caught.",
+          "bonusRyo": 60,
+          "reputationDelta": 7,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": 0
+        }
+      ]
+    },
+    {
+      "id": "clan_uzumaki_relics",
+      "title": "[Uzumaki Clan] Salvage Uzushio Shrine Texts",
+      "description": "Rumors point to an intact spiral seal chamber surviving beneath the Ruins of Uzushiogakure.",
+      "objectives": "Recover surviving sealing calligraphy without triggering ancient wards.",
+      "rank": "B",
+      "category": "CLAN",
+      "minRank": "GENIN",
+      "minLevel": 6,
+      "locationName": "Ruins of Uzushiogakure",
+      "participants": "Uzumaki Seeker",
+      "ryoReward": 440,
+      "xpReward": 240,
+      "reputationReward": 10,
+      "riskLevel": "High",
+      "daysRequired": 3,
+      "isRogueOnly": false,
+      "requiredClanId": "uzumaki",
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Archivist Hana",
+        "speakerRole": "Uzushio Scholar",
+        "settingText": "Ocean waves crash against tide-worn spiral stone pillars. Behind a half-submerged arch, faint crimson runes glow on a sealed bronze door.",
+        "openingDialogue": "\"Look at that spiral geometry—pure pre-war Uzushio craftsmanship! The ward is still alive after all these decades. Do you want to read the counter-spiral patiently, or test your Uzumaki vitality against the barrier pulse?\"",
+        "choices": [
+          {
+            "id": "uzu_study",
+            "dialogueOption": "\"Show me the starting stroke—I'll unwind the ward cleanly.\"",
+            "responseDialogue": "\"Begin at the outer tide-mark and trace counter-clockwise. Steady chakra!\"",
+            "sceneTwist": "Hana's calligraphy notes decode the first two rings (-2 Climax Difficulty).",
+            "climaxDifficultyDelta": -2,
+            "bonusRyoDelta": 40,
+            "reputationDelta": 3
+          },
+          {
+            "id": "uzu_push",
+            "dialogueOption": "\"The tide is rising fast—I'll brace through the pulse and grab the outer scroll case.\"",
+            "responseDialogue": "\"Stubborn as every Uzumaki I've ever met! Don't drop the case!\"",
+            "sceneTwist": "Moving before high tide saves precious time, though the ward hums fiercely.",
+            "climaxDifficultyDelta": 0,
+            "bonusRyoDelta": 60,
+            "reputationDelta": 1
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "unravel_ward",
+          "label": "Disarm the spiral ward patiently using Fūinjutsu",
+          "statCheck": "fuinjutsu",
+          "difficulty": 16,
+          "successNarrative": "The ancient stone door slides open, yielding priceless Uzushio sealing notes!",
+          "failureNarrative": "A defensive shock seal blasts you backward before sealing shut.",
+          "bonusRyo": 160,
+          "reputationDelta": 10,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -20
+        },
+        {
+          "id": "endure_and_grab",
+          "label": "Endure the barrier pulse and snatch the outer scroll case",
+          "statCheck": "endurance",
+          "difficulty": 15,
+          "successNarrative": "Your Uzumaki resilience shrugs off the barrier shock as you retrieve the scrolls.",
+          "failureNarrative": "The pulse knocks you onto the reef, bruised and exhausted.",
+          "bonusRyo": 90,
+          "reputationDelta": 5,
+          "bountyDelta": 0,
+          "healthDeltaOnFail": -24
+        }
+      ]
+    },
+    {
+      "id": "rogue_black_market_heist",
+      "title": "[Rogue] Intercept Village Supply Convoy",
+      "description": "Underground brokers at Whispering Cavern will pay handsomely for military scrolls taken from a Great Village courier.",
+      "objectives": "Seize the scroll case and vanish before Hunter-nin arrive.",
+      "rank": "B",
+      "category": "ROGUE",
+      "minRank": "ACADEMY_STUDENT",
+      "minLevel": 3,
+      "locationName": "Whispering Cavern Hideout",
+      "participants": "Rogue Operative",
+      "ryoReward": 450,
+      "xpReward": 190,
+      "reputationReward": -10,
+      "riskLevel": "High",
+      "daysRequired": 2,
+      "isRogueOnly": true,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Broker Sazuki",
+        "speakerRole": "Black-Market Fixer",
+        "settingText": "Damp torchlight flickers over crates of unmarked weapons inside Whispering Cavern. Sazuki flips a gold Ryō coin across his knuckles.",
+        "openingDialogue": "\"A Great Village courier passes the mist ford at midnight with two sealed supply chests. Bring me the scrolls intact and you'll walk out rich—or cross me, and my bounty hunters will know your trail. What's your angle?\"",
+        "choices": [
+          {
+            "id": "rogue_scout_ford",
+            "dialogueOption": "\"Give me the guard count first—I don't walk into Hunter-nin traps.\"",
+            "responseDialogue": "\"Two Chunin outriders and a sensory hound. Stay downwind of the river bend.\"",
+            "sceneTwist": "Staying downwind blinds the escort's tracking hound (-2 Climax Difficulty).",
+            "climaxDifficultyDelta": -2,
+            "bonusRyoDelta": 0,
+            "reputationDelta": 0
+          },
+          {
+            "id": "rogue_demand_cut",
+            "dialogueOption": "\"Raise the payout by a hundred Ryō or find another rogue.\"",
+            "responseDialogue": "\"Sharp teeth... fine, bring the unbroken wax seal and you get your extra coin.\"",
+            "sceneTwist": "Sazuki agrees to a steeper payout, though he'll watch you like a hawk (+100 Bonus Ryō).",
+            "climaxDifficultyDelta": 0,
+            "bonusRyoDelta": 100,
+            "reputationDelta": -2
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "clean_heist",
+          "label": "Pick off the rear wagon silently under cover of mist",
+          "statCheck": "speed",
+          "difficulty": 16,
+          "successNarrative": "You slip away with the sealed chest before the guards realize it's missing. Your Bingo Book notoriety rises.",
+          "failureNarrative": "An alarm flare lights the sky; you escape bruised with half the haul.",
+          "bonusRyo": 180,
+          "reputationDelta": -5,
+          "bountyDelta": 250,
+          "healthDeltaOnFail": -20
+        },
+        {
+          "id": "double_cross_broker",
+          "label": "Sell the scrolls to a rival black-market bidder instead",
+          "statCheck": "intelligence",
+          "difficulty": 18,
+          "successNarrative": "A rival syndicate pays double—though Whispering Cavern brokers will remember the betrayal.",
+          "failureNarrative": "Both syndicates catch wind of the double-cross and ambush you on the ridge.",
+          "bonusRyo": 340,
+          "reputationDelta": -15,
+          "bountyDelta": 400,
+          "healthDeltaOnFail": -28
+        }
+      ]
+    },
+    {
+      "id": "rogue_bounty_broker_debt",
+      "title": "[Rogue] Collect the Dead-Drop Debt",
+      "description": "A crooked border official skipped out on a black-market arms payment and hired village mercenaries for protection.",
+      "objectives": "Recover the owed gold or make an example that cements your underground reputation.",
+      "rank": "A",
+      "category": "ROGUE",
+      "minRank": "ACADEMY_STUDENT",
+      "minLevel": 10,
+      "locationName": "Border Estate",
+      "participants": "Rogue Enforcer",
+      "ryoReward": 950,
+      "xpReward": 420,
+      "reputationReward": -12,
+      "riskLevel": "Extreme",
+      "daysRequired": 3,
+      "isRogueOnly": true,
+      "requiredClanId": null,
+      "storyArcId": null,
+      "storyChapter": 0,
+      "preludeScene": {
+        "speakerName": "Official Takeda",
+        "speakerRole": "Corrupt Border Magistrate",
+        "settingText": "Behind iron garden gates, Magistrate Takeda paces his veranda flanked by four armed bodyguards.",
+        "openingDialogue": "\"S-stay back! I told Sazuki I'll pay next month! Wait—why work for a cavern rat? Double whatever he offered you and walk away right now!\"",
+        "choices": [
+          {
+            "id": "rogue_extort",
+            "dialogueOption": "\"Keep talking—toss the strongbox key over the rail and nobody gets hurt.\"",
+            "responseDialogue": "\"Tch... guards! Take this rogue's head!\"",
+            "sceneTwist": "Takeda's panic exposes his safe location right behind the screen (-1 Climax Difficulty, +150 Bonus Ryō).",
+            "climaxDifficultyDelta": -1,
+            "bonusRyoDelta": 150,
+            "reputationDelta": -2
+          },
+          {
+            "id": "rogue_ghost",
+            "dialogueOption": "\"I'm not here to negotiate with you—watch the shadows behind your guards.\"",
+            "responseDialogue": "\"W-what's behind us?!\"",
+            "sceneTwist": "Your feint divides the guards' gaze right as you move (-2 Climax Difficulty).",
+            "climaxDifficultyDelta": -2,
+            "bonusRyoDelta": 0,
+            "reputationDelta": 0
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "blitz_guards",
+          "label": "Tear through his hired guards with overwhelming Ninjutsu and seize the vault",
+          "statCheck": "ninjutsu",
+          "difficulty": 24,
+          "successNarrative": "The courtyard erupts in chakra; Takeda surrenders every gold bar and your name spreads through the underworld!",
+          "failureNarrative": "The hired guards hold the veranda and wound you before you melt back into the night.",
+          "bonusRyo": 350,
+          "reputationDelta": -8,
+          "bountyDelta": 450,
+          "healthDeltaOnFail": -34
+        },
+        {
+          "id": "silent_vault_raid",
+          "label": "Slip past the guards via Genjutsu and empty his strongbox unseen",
+          "statCheck": "genjutsu",
+          "difficulty": 23,
+          "successNarrative": "You leave an empty strongbox and a mocking calling card—collecting full payment without a single scratch!",
+          "failureNarrative": "A guard dog snaps the illusion, forcing a tense rooftop escape.",
+          "bonusRyo": 280,
+          "reputationDelta": -6,
+          "bountyDelta": 300,
+          "healthDeltaOnFail": -26
         }
       ]
     }

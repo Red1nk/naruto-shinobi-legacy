@@ -5,6 +5,8 @@ import com.shinobilegacy.rpg.data.local.entity.CharacterProgressionEntity
 import com.shinobilegacy.rpg.domain.model.MissionCategory
 import com.shinobilegacy.rpg.domain.model.MissionDecisionChoice
 import com.shinobilegacy.rpg.domain.model.MissionDefinition
+import com.shinobilegacy.rpg.domain.model.MissionPreludeChoice
+import com.shinobilegacy.rpg.domain.model.MissionPreludeScene
 import com.shinobilegacy.rpg.domain.model.MissionRank
 import com.shinobilegacy.rpg.domain.model.MissionResolutionResult
 import com.shinobilegacy.rpg.domain.model.MissionStatus
@@ -82,19 +84,58 @@ object MissionEngine {
         }
     }
 
+    /**
+     * Returns the mission's authored opening scene & dialogue, or generates a contextual
+     * interactive prelude for procedural sandbox contracts so every mission has dialogue & buildup.
+     */
+    fun getPreludeScene(mission: MissionDefinition): MissionPreludeScene {
+        mission.preludeScene?.let { return it }
+        return MissionPreludeScene(
+            speakerName = if (mission.isRogueOnly) "Broker Sazuki" else "Mission Desk Officer",
+            speakerRole = if (mission.isRogueOnly) "Underground Handler" else "Village Dispatch",
+            settingText = "You arrive at ${mission.locationName}. ${mission.description}",
+            openingDialogue = if (mission.isRogueOnly) {
+                "\"No sloppy trails on '${mission.title}'. How do you want to open this job before the target catches on?\""
+            } else {
+                "\"Stay sharp out there on '${mission.title}'. Before you move on the objective, how will you read the situation?\""
+            },
+            choices = listOf(
+                MissionPreludeChoice(
+                    id = "prelude_recon",
+                    dialogueOption = "\"Give me every patrol detail first—I'll scout the ground before moving.\"",
+                    responseDialogue = "\"Smart shinobi live longer. Here are the latest flank timings and blind spots.\"",
+                    sceneTwist = "Your careful reconnaissance reveals an opening in the enemy's guard (-1 Climax Difficulty).",
+                    climaxDifficultyDelta = -1
+                ),
+                MissionPreludeChoice(
+                    id = "prelude_bold",
+                    dialogueOption = "\"We're wasting daylight. I'll press the initiative and claim hazard pay.\"",
+                    responseDialogue = "\"Confident, aren't you? Bring back results and I'll add a bonus out of the contingency pouch.\"",
+                    sceneTwist = "Moving fast catches them off-balance but leaves less time to prepare (+1 Climax Difficulty, +45 Bonus Ryō).",
+                    climaxDifficultyDelta = 1,
+                    bonusRyoDelta = 45L
+                )
+            )
+        )
+    }
+
     fun resolveChoice(
         mission: MissionDefinition,
         choice: MissionDecisionChoice,
         character: CharacterEntity,
         progression: CharacterProgressionEntity,
         difficultyModifier: Int = 0,
+        preludeChoice: MissionPreludeChoice? = null,
         random: Random = Random.Default
     ): MissionResolutionResult {
         val statValue = readStat(progression, choice.statCheck)
         val roll = random.nextInt(1, 21)
         val total = statValue + (roll / 2) + (character.level / 3)
-        val effectiveDifficulty = (choice.difficulty + difficultyModifier).coerceAtLeast(8)
+        val preludeDiff = preludeChoice?.climaxDifficultyDelta ?: 0
+        val effectiveDifficulty = (choice.difficulty + difficultyModifier + preludeDiff).coerceAtLeast(8)
         val succeeded = total >= effectiveDifficulty
+        val preludeRyo = preludeChoice?.bonusRyoDelta ?: 0L
+        val preludeRep = preludeChoice?.reputationDelta ?: 0
 
         return if (succeeded) {
             MissionResolutionResult(
@@ -102,8 +143,8 @@ object MissionEngine {
                 status = MissionStatus.COMPLETED,
                 chosenLabel = choice.label,
                 xpGained = mission.xpReward,
-                ryoDelta = (mission.ryoReward + choice.bonusRyo).coerceAtLeast(0L),
-                reputationDelta = mission.reputationReward + choice.reputationDelta,
+                ryoDelta = (mission.ryoReward + choice.bonusRyo + preludeRyo).coerceAtLeast(0L),
+                reputationDelta = mission.reputationReward + choice.reputationDelta + preludeRep,
                 bountyDelta = if (character.isRogue) choice.bountyDelta else 0L,
                 healthDelta = 0,
                 daysElapsed = mission.daysRequired,
@@ -124,7 +165,7 @@ object MissionEngine {
                 chosenLabel = choice.label,
                 xpGained = (mission.xpReward / 2).coerceAtLeast(25L),
                 ryoDelta = 0L,
-                reputationDelta = if (mission.storyChapter == 3) -10 else -4,
+                reputationDelta = (if (mission.storyChapter == 3) -10 else -4) + preludeRep,
                 bountyDelta = 0L,
                 healthDelta = choice.healthDeltaOnFail,
                 daysElapsed = mission.daysRequired,

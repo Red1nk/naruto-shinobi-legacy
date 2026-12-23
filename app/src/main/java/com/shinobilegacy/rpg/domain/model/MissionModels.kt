@@ -35,6 +35,26 @@ enum class MissionStatus(val displayName: String) {
 }
 
 @Serializable
+data class MissionPreludeChoice(
+    val id: String,
+    val dialogueOption: String,
+    val responseDialogue: String,
+    val sceneTwist: String,
+    val climaxDifficultyDelta: Int = 0,
+    val bonusRyoDelta: Long = 0L,
+    val reputationDelta: Int = 0
+)
+
+@Serializable
+data class MissionPreludeScene(
+    val speakerName: String,
+    val speakerRole: String,
+    val settingText: String,
+    val openingDialogue: String,
+    val choices: List<MissionPreludeChoice>
+)
+
+@Serializable
 data class MissionDecisionChoice(
     val id: String,
     val label: String,
@@ -69,6 +89,7 @@ data class MissionDefinition(
     val requiredClanId: String? = null,
     val storyArcId: String? = null,
     val storyChapter: Int = 0,
+    val preludeScene: MissionPreludeScene? = null,
     val choices: List<MissionDecisionChoice>
 )
 

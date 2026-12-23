@@ -167,6 +167,15 @@ fun TrainingScreen(
                             .height(6.dp),
                         color = if (p.fatigue >= 75) CrimsonSeal else KonohaAmber
                     )
+                    Text(
+                        text = if (p.trainingAllowance > 0) {
+                            "Training Drills Available: ${p.trainingAllowance} / ${ProgressionEngine.MAX_TRAINING_ALLOWANCE} (Complete Missions or Combat to earn +${ProgressionEngine.FIELD_DRILLS_EARNED})"
+                        } else {
+                            "Drills Depleted (0/${ProgressionEngine.MAX_TRAINING_ALLOWANCE}) — Complete a Mission or Combat encounter to unlock +${ProgressionEngine.FIELD_DRILLS_EARNED} drills!"
+                        },
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (p.trainingAllowance > 0) JadeStamina else CrimsonSeal
+                    )
                     OutlinedButton(
                         onClick = { vm.rest(1) },
                         modifier = Modifier.fillMaxWidth()
